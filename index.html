@@ -26,6 +26,18 @@ p{font-size:20px;color:var(--mute);max-width:48ch;margin:0 auto}
 .banner{background:#c42a20;color:#fff;text-align:center;font-weight:700;font-size:15px;padding:9px 16px}
 .beta{font-size:17px;margin-top:22px}
 .beta a{color:var(--red);font-weight:700}
+.signup{margin:30px auto 0;max-width:460px}
+.signup form{display:flex;gap:8px}
+.signup input{flex:1;min-width:0;font:inherit;font-size:17px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:12px 18px}
+.signup input:focus{outline:2px solid var(--red);outline-offset:1px;border-color:transparent}
+.signup button{font:inherit;font-size:17px;font-weight:700;color:#fff;background:#c42a20;border:0;border-radius:999px;padding:12px 22px;cursor:pointer;white-space:nowrap}
+.signup button:hover{background:#a8231a}
+.signup button:disabled{opacity:.6;cursor:default}
+.signup .note{font-size:14px;margin-top:10px;max-width:none}
+.signup .note a{color:inherit}
+.signup .done{font-size:17px;color:var(--ink);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:480px){.signup form{flex-direction:column}}
 footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute);text-align:center;padding:22px 16px}
 </style>
 </head>
@@ -37,8 +49,33 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute);text-al
 <span class="pill">Free early access opens Tuesday, December 22</span>
 <h1>CAM that explains every cut.</h1>
 <p>camshape is desktop software that turns your parts into toolpaths, shows you each step, and checks the job before you cut. The full site arrives with early access.</p>
+<div class="signup" id="signup">
+<form action="KIT_FORM_ACTION_URL" method="post">
+<label class="sr" for="signup-email">Email address</label>
+<input id="signup-email" type="email" name="email_address" placeholder="you@example.com" autocomplete="email" required>
+<button type="submit">Email me at launch</button>
+</form>
+<p class="note" id="signup-note">Get one email the moment early access opens on December 22. We'll only email you about camshape, never share your address, and every email has an unsubscribe link.</p>
+</div>
 <p class="beta">Want to be a beta tester, with Pro free for life? <a href="mailto:support@camshape.app?subject=camshape%20beta%20tester">Email support@camshape.app</a> and tell us about your machine.</p>
 </div></main>
 <footer>&copy; 2026 camshape</footer>
+<script>
+(function(){
+  var box=document.getElementById('signup'),f=box.querySelector('form'),b=f.querySelector('button'),note=document.getElementById('signup-note');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    b.disabled=true;b.textContent='Sending...';
+    fetch(f.action,{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(f))})
+      .then(function(){
+        box.innerHTML='<p class="done" role="status">Almost done. Check your inbox and click the link to confirm your email.</p>';
+      })
+      .catch(function(){
+        b.disabled=false;b.textContent='Email me at launch';
+        note.innerHTML='That didn\u2019t go through. Please try again, or email <a href="mailto:support@camshape.app">support@camshape.app</a>.';
+      });
+  });
+})();
+</script>
 </body>
 </html>
