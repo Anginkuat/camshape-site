@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>camshape guide</title>
+<meta name="description" content="How to use camshape: install it, open a part, set up the stock, plan the job with Shape it, simulate, export G-code and run it on a CNC router or laser.">
+<link rel="icon" href="../img/camshape-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../page.css">
+<style>
+header nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header .links{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
+header .links a{color:var(--mute);text-decoration:none}
+header .links a:hover,header .links a[aria-current]{color:var(--ink)}
+.guide{flex:1;width:100%;max-width:1180px;margin:0 auto;padding:clamp(28px,5vw,56px) max(5vw,16px);display:grid;grid-template-columns:230px minmax(0,1fr);gap:56px}
+.toc{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;font-size:15px}
+.toc b{display:block;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.toc a{display:block;color:var(--mute);text-decoration:none;padding:4px 0 4px 12px;border-left:2px solid var(--line)}
+.toc a:hover{color:var(--ink);border-left-color:var(--red)}
+.doc{max-width:760px;margin:0;padding:0}
+.doc h2{font-size:28px;margin:56px 0 10px;scroll-margin-top:16px}
+.doc h3{font-size:19px;font-weight:800;margin:28px 0 6px;scroll-margin-top:16px}
+.doc .intro{font-size:19px;color:var(--mute)}
+.doc img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);margin:14px 0 4px}
+.doc .cap{font-size:14px;color:var(--mute);margin:0 0 18px}
+.doc table{width:100%;border-collapse:collapse;font-size:15.5px;margin:12px 0 18px}
+.doc th,.doc td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+.doc th{font-size:13px;color:var(--mute);font-weight:700}
+.doc kbd,.doc .ui{font:700 .92em Manrope,sans-serif;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:1px 6px;white-space:nowrap}
+.doc .box{background:var(--soft);border-left:3px solid var(--red);border-radius:8px;padding:12px 16px;margin:16px 0}
+.doc .box p{margin:0}
+.doc ol li,.doc ul li{margin:6px 0}
+@media (max-width:860px){.guide{grid-template-columns:1fr;gap:8px}.toc{position:static;max-height:none;columns:2;margin-bottom:8px}.toc b{column-span:all}}
+@media (max-width:480px){.toc{columns:1}}
+</style>
+</head>
+<body>
+<header><nav><a class="logo" href="../"><img src="../img/camshape-mark.svg" width="30" height="30" alt="">camshape</a>
+<div class="links"><a href="../#features">Features</a><a href="../#pricing">Pricing</a><a href="../#download">Download</a><a href="./" aria-current="page">Guide</a></div></nav></header>
+<div class="guide">
+<nav class="toc" aria-label="In this guide"><b>In this guide</b>
+<a href="#start">Getting started</a>
+<a href="#screen">Around the screen</a>
+<a href="#open">Open a part</a>
+<a href="#setup">Set up the stock</a>
+<a href="#shape">Shape it</a>
+<a href="#router">Router operations</a>
+<a href="#feeds">Speeds and feeds</a>
+<a href="#laser">Laser jobs</a>
+<a href="#simulate">Simulate</a>
+<a href="#export">Check and export</a>
+<a href="#machine">At the machine</a>
+<a href="#machines">Your machines</a>
+<a href="#tools">Your tools</a>
+<a href="#calibrate">Calibrate</a>
+<a href="#settings">Settings and updates</a>
+<a href="#help">Problems and help</a>
+<a href="#safety">Safety</a>
+</nav>
+<main class="doc">
+<h1>camshape guide</h1>
+<p>For camshape 0.4.2</p>
+<p class="intro">camshape is made to explain itself as you go, and most buttons tell you what they do when you hover over them. This guide is for when you want the whole picture: what each part of the app does, and how to get from a part to a finished job on your machine.</p>
+
+<h2 id="start">Getting started</h2>
+<h3>Install</h3>
+<p>Download camshape from the <a href="../#download">download section</a>. The installers aren't code-signed by Microsoft or Apple yet, so your computer warns you the first time.</p>
+<ul>
+<li><strong>Windows:</strong> run the installer and accept the license agreement. If Windows says it protected your PC, click <span class="ui">More info</span>, then <span class="ui">Run anyway</span>.</li>
+<li><strong>Mac:</strong> drag camshape into Applications and open it. Close the message macOS shows, then go to System Settings, Privacy &amp; Security, scroll down and click <span class="ui">Open Anyway</span>. On macOS 14 and older you can instead right-click camshape and choose Open.</li>
+</ul>
+<p>After the first launch it opens normally. It needs Windows 10 (April 2018 update or later) or 11, 64-bit, or macOS 11 Big Sur or later on Apple silicon or Intel, and 3D graphics with WebGL 2.</p>
+<h3>Your first job in five steps</h3>
+<ol>
+<li>Click <span class="ui">Open file…</span> or <span class="ui">From Onshape…</span> and pick your part.</li>
+<li>Under <strong>Setup</strong>, pick your machine and material, and enter the stock size you measured.</li>
+<li>Press <span class="ui">✨ Shape it</span>. camshape plans every cut and tells you why.</li>
+<li>Press <span class="ui">Simulate</span> and watch the job.</li>
+<li>Press <span class="ui">Export G-code</span>, and air cut it before you cut material.</li>
+</ol>
+<p>The rest of this guide goes through each of those steps in more detail.</p>
+
+<h2 id="screen">Around the screen</h2>
+<img src="../img/main.jpg" alt="camshape with a part open: Setup and Operations on the left, the 3D view on the right" loading="lazy">
+<p class="cap">The sample part with its toolpaths.</p>
+<ul>
+<li><strong>The top bar</strong> has opening and saving, <span class="ui">Report a problem</span> (the speech bubble), <span class="ui">Settings</span> (the gear) and, when a new version is ready, <span class="ui">Update ready</span>.</li>
+<li><strong>Setup</strong> holds the machine, material, stock and where zero is.</li>
+<li><strong>Operations</strong> holds <span class="ui">✨ Shape it</span> and the list of cuts in the order they run.</li>
+<li><strong>The 3D view</strong> shows the part, the stock and the toolpaths. By default it moves like Onshape: right drag rotates, middle drag pans, and the wheel zooms toward the pointer. You can switch to SolidWorks, Fusion, Blender or camshape's original controls in Settings.</li>
+</ul>
+<p>Every change can be undone and redone.</p>
+
+<h2 id="open">Open a part</h2>
+<p>camshape opens <strong>STEP</strong> and <strong>STL</strong> 3D parts, <strong>DXF</strong> and <strong>SVG</strong> drawings, and Part Studios from <strong>Onshape</strong>.</p>
+<ul>
+<li><strong>3D parts:</strong> camshape works out which face goes down on the bed. If it picked the wrong one, change <span class="ui">Which face goes down on the bed?</span> Every flat face of the part becomes an outline you can click.</li>
+<li><strong>Drawings:</strong> check <span class="ui">File units</span>, so a drawing made in inches doesn't come in a twenty-fifth of its size.</li>
+</ul>
+<h3>From Onshape</h3>
+<ol>
+<li>In Onshape, click your name, then My account, Developer, and Create new API key, with read permission. Personal accounts can have two keys.</li>
+<li>In camshape, click <span class="ui">From Onshape…</span>, enter the access key and secret key, and paste a link to the Part Studio.</li>
+<li>Pick the part. You can bring several parts onto one sheet.</li>
+</ol>
+<p>Your keys stay on your computer. Onshape limits how many API calls each account makes per year, for example 2,500 on the Standard plan. Importing a part uses 2 calls and refreshing it uses 1, and the Onshape dialog shows how many camshape has used. <span class="ui">Refresh from Onshape</span> brings in your latest changes, tells you what changed, and keeps your operations on the same outlines.</p>
+
+<h2 id="setup">Set up the stock</h2>
+<p>Setup tells camshape what you're cutting and where it sits on the machine.</p>
+<table>
+<tr><th>Setting</th><th>What it's for</th></tr>
+<tr><td><strong>Machine</strong></td><td>Which of your machines runs the job. Its limits, tools and G-code style come with it. See <a href="#machines">Your machines</a>.</td></tr>
+<tr><td><strong>Material</strong></td><td>Sets the starting speeds and feeds, or for a laser, the power and speed.</td></tr>
+<tr><td><strong>Stock size</strong></td><td>Measure it. Measure the thickness with calipers in a couple of places, because cuts that go through the stock follow the thickness you enter.</td></tr>
+<tr><td><strong>Part position</strong></td><td>Where the part sits in the stock. You can drag the part in the 3D view.</td></tr>
+<tr><td><strong>XY zero</strong></td><td>The corner (or centre) of the stock you'll zero the machine on.</td></tr>
+<tr><td><strong>Z zero</strong></td><td>The top of the stock, or the spoilboard. With the spoilboard, the stock must really be the thickness you entered.</td></tr>
+</table>
+<p>Setup also has:</p>
+<ul>
+<li><strong>Machine both sides:</strong> for parts cut from the front and back. camshape adds dowel holes so the stock lines up when you turn it over. Cut side 1, then press <span class="ui">Go to side 2</span>.</li>
+<li><strong>Make several copies (nesting):</strong> lays out as many copies as fit, or the number you ask for, with a gap between them.</li>
+<li><strong>Stock price</strong> and <strong>Machine cost per hour:</strong> camshape works out what the job costs.</li>
+</ul>
+
+<h2 id="shape">Shape it</h2>
+<p><span class="ui">✨ Shape it</span> plans the whole job from the part, your tools and your machine: holes and pockets first at their depth, the cut-out last with tabs so the part stays put, in a safe order. Each operation comes with a plain reason for the choice, and you get advice on holding the stock down.</p>
+<img src="../img/plan.jpg" alt="The job plan, with a reason next to every operation" loading="lazy">
+<p class="cap">Every operation comes with the reason for it.</p>
+<p>On a laser, Shape it cuts only outlines that go all the way through, and cuts the holes before the outside so the part doesn't move.</p>
+<div class="box"><p>Shape it is a starting point, not a guarantee. Look over every operation before you cut.</p></div>
+
+<h2 id="router">Router operations</h2>
+<p>Add operations yourself, or change the ones Shape it made. Drag them into the order you want them cut.</p>
+<table>
+<tr><th>Operation</th><th>What it's for</th></tr>
+<tr><td><strong>Profile</strong></td><td>Cuts along outlines. "Outside part" keeps the bit off the part, around its outer edge and inside its holes. Adaptive clearing cuts parts out of solid stock in deep passes without burying the bit.</td></tr>
+<tr><td><strong>Pocket</strong></td><td>Clears everything inside a closed shape down to a depth.</td></tr>
+<tr><td><strong>Drill / bore</strong></td><td>Drills each selected circle, or bores it in a spiral with an end mill when the hole is bigger than the bit.</td></tr>
+<tr><td><strong>Facing</strong></td><td>Flattens the top of the stock, or your spoilboard.</td></tr>
+<tr><td><strong>Chamfer</strong></td><td>Bevels the edge of the part with a V-bit.</td></tr>
+<tr><td><strong>V-carve</strong></td><td>Lettering and shapes with a V-bit. Outline cuts one V-groove along each line; Fill carves the whole shape, deeper where it's wider and sharp in the corners.</td></tr>
+<tr><td><strong>Form carve</strong></td><td>Carves with any bit shape. Follow line cuts a groove along a line, Edge shapes the part's edge like a router table, and Fill carves the whole shape. A round nose bit gives a rounded channel, an ogee bit the groove on a cabinet door.</td></tr>
+<tr><td><strong>V-bit inlay</strong></td><td>A matching pocket and plug for inlaying one wood into another. The plug comes out mirrored so it fits upside down.</td></tr>
+<tr><td><strong>3D rough / finish</strong></td><td>Shaped surfaces, roughed with a flat end mill and finished with a ball end mill, in parallel lines, waterline loops round steep walls, or both.</td></tr>
+</table>
+<h3>Choosing outlines</h3>
+<p>Click <span class="ui">Select outlines…</span> on an operation. The stock gets out of the way, and you click outlines in the 3D view. The selected ones stand out. Click <span class="ui">Change outlines…</span> to change them later.</p>
+<h3>Tabs</h3>
+<p>Tabs hold a part in the stock while it's cut out. camshape puts them on flat edges. To place them yourself, click a selected outline to add a tab, or click a tab (orange) to remove it. Setting tabs to 0 turns them off. If a part is cut through without tabs, the Machine checklist reminds you to screw or tape it down.</p>
+<h3>Sharp inside corners</h3>
+<p>A round bit can't cut a square inside corner. When an outline has one, camshape warns you. If something square has to fit there, turn on <strong>Dogbone</strong> corners (relief into the corner) or <strong>T-bone</strong> corners (relief into the shorter side). If rounded corners are fine, you can ignore the warning.</p>
+
+<h2 id="feeds">Speeds and feeds</h2>
+<p>Each operation starts with speeds and feeds worked out for its tool, your material and your machine's limits. You can change any of them.</p>
+<ul>
+<li><span class="ui">Suggest speeds &amp; feeds for this tool</span> works them out again.</li>
+<li><span class="ui">Use automatic settings</span> goes back to camshape's numbers after you've typed your own.</li>
+<li>After a cut, the <strong>How did it cut?</strong> buttons (Clean, Chatter, Burning, Fuzzy edges and others) adjust the settings for next time.</li>
+<li>Save settings you like for that tool, in that material, on that machine. New operations then start with them.</li>
+</ul>
+
+<h2 id="laser">Laser jobs</h2>
+<p>Pick a laser as the machine under Setup, and the operations, settings and checks change to suit it.</p>
+<img src="../img/laser.jpg" alt="A plywood coaster set up for a diode laser, with a fill engrave and a cut-out" loading="lazy">
+<h3>Set up your laser</h3>
+<p>Under <span class="ui">Machines…</span>, tell camshape about your laser. Its automatic settings are worked out from these.</p>
+<ul>
+<li><strong>Kind of laser:</strong> blue diode (about 450 nm), infrared diode (1,064 nm), CO2 tube (10,600 nm) or fiber (1,064 nm).</li>
+<li><strong>Laser power (W)</strong> and <strong>Dot size</strong>.</li>
+<li><strong>Air assist:</strong> a pump blowing air at the cut. It clears the smoke so the beam cuts faster, and keeps flames off the edges. Without it, automatic cutting speeds are about 30% slower. If the pump is wired to the controller's coolant output, set <span class="ui">Air assist switched</span> to M8 (flood) or M7 (mist), and the program turns it on and off.</li>
+<li><strong>Kerf</strong> and <strong>Scan offset:</strong> measured with <a href="#calibrate">Calibrate…</a>.</li>
+</ul>
+<p>Turn on laser mode in the controller (<kbd>$32=1</kbd>). Power scales with speed (M4), so corners burn less where the laser slows down.</p>
+<h3>Materials</h3>
+<p>Pick the material under Setup. Each one has its own settings and safety rating.</p>
+<ul>
+<li><strong>camshape won't export</strong> for PVC or vinyl, ABS, fibreglass or carbon fibre, or faux leather, which is usually PVC. They give off harmful fumes.</li>
+<li><strong>It warns you</strong> about materials to avoid, like polycarbonate, HDPE and chrome-tanned leather, and about ones that catch fire easily, like softwood, cardboard, paper, cork and felt.</li>
+<li><strong>Some are engraving only,</strong> like anodised aluminium and slate.</li>
+</ul>
+<h3>Laser operations</h3>
+<table>
+<tr><th>Operation</th><th>What it's for</th></tr>
+<tr><td><strong>Laser cut / line</strong></td><td>Traces each selected outline, for cutting or scoring. Set <strong>Passes</strong> for thick material. <strong>Bridges</strong> hold parts in the sheet so they can't drop through the bed or tip up into the beam; snap or cut them free afterwards.</td></tr>
+<tr><td><strong>Laser fill engrave</strong></td><td>Fills closed shapes with back-and-forth lines. <strong>Overscan</strong> runs the head past the ends of each line with the laser off, so it's at full speed where it burns. <strong>Crosshatch</strong> fills a second time at 90° for a more even burn, and takes twice as long. <strong>Trace the outline too</strong> goes round the edge after filling, for a crisp edge.</td></tr>
+<tr><td><strong>Laser picture</strong></td><td>Engraves a photo or picture: the darker each spot, the more power. Click <span class="ui">Load picture…</span>, drag it in the view to move it, and drag a corner to resize it. The preview shows how it will burn at these settings.</td></tr>
+</table>
+<p>If the left and right edges of a fill come out jagged, run the scan offset test under Calibrate. When a setting works, save it, and new operations on that material and thickness start with it. <span class="ui">Use my saved setting</span> brings it back.</p>
+
+<h2 id="simulate">Simulate</h2>
+<img src="../img/simulate.jpg" alt="The simulation partway through the job" loading="lazy">
+<p class="cap">The simulation carves a model of the stock.</p>
+<p>Press <span class="ui">Simulate</span> to watch the bit carve a model of your stock, at real speed or up to 1000 times faster, so you can see what will be left. The run time is worked out from your machine's own speed and acceleration settings.</p>
+
+<h2 id="export">Check and export</h2>
+<p>Before you export, camshape checks the job.</p>
+<ul>
+<li><strong>Export is blocked</strong> if a cut would go into the finished part or too deep into the spoilboard, or if two tools share a tool number. camshape tells you why.</li>
+<li><strong>Warnings</strong>, such as speeds and feeds outside your machine's limits, must be ticked off before you can export.</li>
+</ul>
+<p>Then press <span class="ui">Export G-code</span>. Options:</p>
+<ul>
+<li><strong>Air cut</strong> (router): every move lifted clear of the stock, so you can check the zero point and that nothing hits the clamps.</li>
+<li><strong>One file per tool</strong> (router): for changing bits by hand.</li>
+<li><strong>Dry run</strong> (laser): the whole job with the laser off.</li>
+<li><span class="ui">Save framing file…</span> (laser): the head goes round the edge of everything it will burn, so you can check the job lands on the material. It can glow at 1% power so you can see the dot, but even 1% can mark paper, card and dark materials.</li>
+<li><span class="ui">Save &amp; open in sender</span>: saves the file and opens it in the sender you use, such as gSender, UGS or ioSender. camshape doesn't stream G-code to the machine itself.</li>
+</ul>
+
+<h2 id="machine">At the machine</h2>
+<p><span class="ui">Machine checklist</span> walks you through the job step by step, worked out from your project. <span class="ui">Setup sheet</span> prints the same on one page.</p>
+<img src="../img/checklist.jpg" alt="The Machine checklist, step by step" loading="lazy">
+<p class="cap">The Machine checklist.</p>
+<p>For a router it covers getting and measuring the stock, holding it down clear of the cuts, putting in each bit and how far it must stick out, setting zero, the air cut, starting the job and each tool change. For a laser it covers placing the material, air assist and extraction, focusing, framing the job and staying with it.</p>
+<ul>
+<li><strong>Touch plate:</strong> if your machine has one turned on, the job pauses at the start so you can put the plate under the bit, then probes and sets Z itself.</li>
+<li><strong>Tool changes by hand:</strong> the job pauses and parks the spindle. Change the bit and re-zero Z only, not X or Y.</li>
+<li><strong>Automatic tool changer:</strong> the checklist lists the bits to check in the rack.</li>
+</ul>
+
+<h2 id="machines">Your machines</h2>
+<p>Open <span class="ui">Machines…</span> under Setup to add, copy or remove machines. Adding one starts a short setup that goes through the settings that matter most. You can change them, and the rest, later.</p>
+<ul>
+<li><strong>Post processor:</strong> the G-code style for your controller.</li>
+<li><strong>Travel</strong>, <strong>max feed</strong>, <strong>rapid speed</strong> and <strong>acceleration:</strong> your machine's limits. Paste your controller's <kbd>$$</kbd> settings from gSender, UGS or ioSender into <span class="ui">Controller settings ($$)</span> to fill them in.</li>
+<li><strong>Units</strong>, <strong>Smooth curves (arcs)</strong> and <strong>Spoilboard allowance</strong>.</li>
+<li><strong>Tool changes:</strong> T# M6 if your sender handles it, or an M0 pause. Tick <span class="ui">Automatic tool changer</span> if you have one.</li>
+<li><strong>Touch plate:</strong> sets Z automatically, with the plate's thickness.</li>
+<li><strong>Add my own lines to the program:</strong> at the start, the end and each tool change.</li>
+</ul>
+<p>Outputs for grblHAL and grbl 1.1, FluidNC, Carbide Motion, Mach3 and Mach4, LinuxCNC, Masso, Onefinity and Buildbotics, Centroid Acorn, ShopBot, the Laguna SmartShop with its tool changer, and lasers on grblHAL. <a href="../#machines">See which have run on a real machine.</a></p>
+
+<h2 id="tools">Your tools</h2>
+<p>Each machine has its own tool library, under <span class="ui">Edit tools…</span>: end mills, V-bits, ball and bull nose bits, and form bits (Roman ogee, ogee, classical, cove, round nose). Type the sizes off the packaging, or read a bit's shape from the maker's drawing (DXF) or 3D model (STEP, STL).</p>
+<p>If parts come out tight or loose, measure what the bit really cuts with the bit width test and enter it as <strong>Measured cut width</strong>.</p>
+
+<h2 id="calibrate">Calibrate</h2>
+<p><span class="ui">Calibrate…</span> has small test programs that make your parts come out the right size.</p>
+<ul>
+<li><strong>Bit width test</strong> and <strong>Size check (X and Y):</strong> cut a slot and a square, measure them, and camshape corrects for it.</li>
+<li><strong>Top speed test</strong> and <strong>Acceleration test</strong> (grblHAL routers): run an axis in the air, faster and faster, to find how fast your machine can go without skipping steps.</li>
+<li><strong>Power and speed grid</strong>, <strong>Kerf test</strong> and <strong>Scan offset test</strong> for the laser.</li>
+</ul>
+<img src="../img/calibrate.jpg" alt="Calibrate: the top speed test" loading="lazy">
+<p class="cap">The top speed test.</p>
+
+<h2 id="settings">Settings and updates</h2>
+<p>Open Settings with the gear at the top.</p>
+<ul>
+<li><strong>Appearance:</strong> light, dark, or Classic, the earlier blue look.</li>
+<li><strong>View controls:</strong> Onshape, SolidWorks, Fusion, Blender or camshape's original.</li>
+<li><strong>Updates:</strong> camshape looks for a new version when it starts, and <span class="ui">Update ready</span> appears at the top when there is one. Every update is signed, and camshape installs it only if the signature checks out. You can turn this off, or check by hand.</li>
+<li><strong>About:</strong> the version, the license agreement and the third-party notices.</li>
+</ul>
+<p>camshape works without the internet and needs no account. It only goes online to check for updates and when you import from Onshape. See the <a href="../privacy/">privacy policy</a>.</p>
+
+<h2 id="help">Problems and help</h2>
+<ul>
+<li><strong>Report a problem:</strong> click the speech bubble at the top, say what happened and save the file, then email it to <a href="mailto:support@camshape.app">support@camshape.app</a>. camshape never sends anything by itself. The file holds the app's version, the kind of computer and the last few errors. Your job goes in only if you tick the box, and your Onshape keys and links never do.</li>
+<li><strong>If camshape crashes,</strong> a screen lets you save your project and report the problem.</li>
+<li><strong>Parts the wrong size:</strong> run the bit width test and size check under Calibrate.</li>
+<li><strong>The machine stops with a travel-limit alarm:</strong> the job needs more room than the machine has from where you set zero. The Machine checklist says how much.</li>
+</ul>
+<p>Questions: <a href="mailto:support@camshape.app">support@camshape.app</a>.</p>
+
+<h2 id="safety">Safety</h2>
+<p>CNC machines and lasers can hurt you and break themselves. camshape checks a lot, but it can't see your machine.</p>
+<ul>
+<li>Air cut every new router job, and frame or dry run every new laser job, before you cut material.</li>
+<li>Measure your stock and enter the real thickness.</li>
+<li>Check every operation camshape suggests.</li>
+<li>Keep a hand near the stop button, and never leave a laser running unattended. Wear eye protection rated for your laser, and run extraction.</li>
+</ul>
+<p>Using camshape means you agree to its <a href="https://github.com/Anginkuat/camshape-releases/blob/main/EULA.md">license agreement</a>, which includes important safety terms.</p>
+</main>
+</div>
+<footer><nav class="foot" aria-label="Site"><a href="../#pricing">Pricing</a><a href="./">Guide</a><a href="../terms/">Terms</a><a href="../refunds/">Refunds</a><a href="../privacy/">Privacy</a><a href="mailto:support@camshape.app">support@camshape.app</a></nav>&copy; 2026 CAMSHAPE LLC</footer>
+</body>
+</html>

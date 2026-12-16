@@ -3,67 +3,239 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>camshape: free early access opens Dec 22</title>
-<meta name="description" content="camshape is desktop CAM software that plans your toolpaths and explains every cut. Free early access opens Tuesday, December 22.">
+<title>camshape: CAM for CNC routers and lasers, easy for beginners and capable for pros</title>
+<meta name="description" content="camshape is desktop CAM software for CNC routers and lasers. Open a part, press Shape it, watch the simulation and export G-code. Free early access opens Tuesday, December 22.">
 <link rel="icon" href="img/camshape-mark.svg" type="image/svg+xml">
 <style>
 @font-face{font-family:Manrope;src:url(fonts/Manrope-latin.woff2) format("woff2");font-weight:200 800;font-display:swap}
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#111315);--ink:light-dark(#121417,#eeeef0);--mute:light-dark(#5a6068,#a6abb2);
---red:light-dark(#e0362c,#ff5a4f);--soft:light-dark(#f4f3f1,#1a1c1f);--line:light-dark(#e3e3e6,#2a2d31)}
-*{box-sizing:border-box}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;display:flex;flex-direction:column}
-header{border-bottom:1px solid var(--line)}
-nav{max-width:1180px;margin:0 auto;padding:14px max(5vw,16px)}
-.logo{font:800 24px Manrope,sans-serif;letter-spacing:-.03em;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
-main{flex:1;display:grid;place-items:center;padding:clamp(48px,9vw,120px) max(5vw,16px);text-align:center}
-.mark{width:clamp(96px,14vw,140px);height:auto;margin:0 auto 28px;display:block}
-.pill{display:inline-block;background:var(--soft);color:var(--red);font-weight:700;font-size:15px;border-radius:999px;padding:8px 18px;margin-bottom:22px}
-h1{font-size:clamp(38px,6vw,64px);line-height:1.05;font-weight:800;letter-spacing:-.025em;margin:0 auto 18px;max-width:15ch}
-p{font-size:20px;color:var(--mute);max-width:48ch;margin:0 auto}
-
+--red:light-dark(#e0362c,#ff5a4f);--soft:light-dark(#f4f3f1,#1a1c1f);--line:light-dark(#e3e3e6,#2a2d31);
+--dark:light-dark(#121417,#0a0b0c);--hl:light-dark(#fff2b8,#4a3f12);--card:light-dark(#ffffff,#16181b)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0 0 .45em;font-weight:800;letter-spacing:-.02em}
+h1{font-size:clamp(36px,5.4vw,56px)}
+h2{font-size:clamp(28px,3.6vw,42px)}
+h3{font-size:20px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+p{margin:0 0 1em;max-width:62ch}
+a{color:var(--red)}
 .banner{background:#c42a20;color:#fff;text-align:center;font-weight:700;font-size:15px;padding:9px 16px}
-.beta{font-size:17px;margin-top:22px}
-.beta a{color:var(--red);font-weight:700}
-.signup{margin:30px auto 0;max-width:460px}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.center{text-align:center}.center p{margin-inline:auto}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:20px;max-width:1180px;margin:0 auto;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{font:800 24px Manrope,sans-serif;letter-spacing:-.03em;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px}
+.links{display:flex;gap:22px;flex-wrap:wrap;align-items:center;margin-left:auto}
+.links a{color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;padding:10px 0}
+.links a:hover{color:var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 26px;border-radius:999px;font:700 16px Manrope,sans-serif;text-decoration:none;border:2px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer}
+.btn.main{background:var(--red);border-color:var(--red);color:#fff}
+.links .btn{min-height:42px;padding:8px 20px;color:#fff}
+.btn:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.pill{display:inline-block;background:var(--soft);color:var(--red);font-weight:700;font-size:15px;border-radius:999px;padding:8px 18px;margin-bottom:22px}
+.hero{padding-bottom:0}
+.hero h1{max-width:16ch;margin-inline:auto}
+.hero p.lead{font-size:20px;color:var(--mute);max-width:58ch}
+.cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:26px 0 12px}
+.small{font-size:14px;color:var(--mute)}
+.shot{max-width:980px;margin:40px auto 0;filter:drop-shadow(0 30px 40px rgba(0,0,0,.16))}
+.shot img,.shots img{border-radius:14px;display:block;width:100%;height:auto}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;margin-top:40px;text-align:left}
+.shots figure{margin:0}
+.shots figcaption{margin-top:10px}
+svg{display:block;max-width:100%;height:auto}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:40px;margin-top:40px;text-align:left}
+.why b{display:block;font-size:44px;line-height:1;color:var(--red);font-weight:800;letter-spacing:-.03em;margin-bottom:10px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:36px 40px;margin-top:40px}
+.feat svg{width:36px;height:36px;margin-bottom:12px;color:var(--ink)}
+.how{background:var(--dark);color:#eeeef0}
+.how .small{color:#a6abb2}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin-top:32px}
+.steps div{padding:20px 22px 20px 0;border-top:2px solid #33373c;position:relative}
+.steps div::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:#ff5a4f}
+.steps b{font-size:20px;display:block;margin:6px 0}
+.auds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px;margin-top:36px}
+.aud{background:var(--soft);border-radius:18px;padding:30px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px;margin:36px auto 0;max-width:1000px;text-align:left}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px;display:flex;flex-direction:column}
+.plan.pro{border:2px solid var(--red)}
+.plan .when{font-weight:700;color:var(--red);font-size:15px;margin-bottom:6px}
+.price{font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1;margin:8px 0 4px}
+.price span{font-size:16px;font-weight:600;color:var(--mute);letter-spacing:0}
+.plan ul{padding:0;margin:18px 0 24px;list-style:none;flex:1}
+.plan li,.ticks li{padding:8px 0 8px 26px;border-bottom:1px solid var(--line);position:relative}
+.plan li::before,.ticks li::before{content:"";position:absolute;left:2px;top:15px;width:12px;height:7px;border-left:2.5px solid var(--red);border-bottom:2.5px solid var(--red);transform:rotate(-45deg)}
+.ticks{list-style:none;padding:0;margin:0}
+.mtable{width:100%;border-collapse:collapse;margin-top:28px;text-align:left;font-size:16px}
+.mtable th,.mtable td{padding:12px 14px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.mtable th{font-size:14px;color:var(--mute);font-weight:700}
+.yes{color:var(--red);font-weight:700}
+.os{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin:32px auto 0;max-width:760px;text-align:left}
+.os>div{display:flex;flex-direction:column;gap:6px;padding:26px;border-radius:18px;background:var(--card);border:2px solid var(--line)}
+.os b{font-size:22px}
+.os .btn{margin-top:10px;align-self:flex-start}
+#soon{border:1px solid var(--line);border-radius:18px;padding:28px;max-width:420px;width:calc(100% - 40px);background:var(--card);color:var(--ink);text-align:left}
+#soon::backdrop{background:rgba(0,0,0,.5)}
+#soon h3{margin:0 0 10px}#soon p{margin:0 0 18px;color:var(--mute)}#soon .row{display:flex;gap:10px;flex-wrap:wrap}
+.os ol{margin:4px 0 0;padding-left:20px;font-size:15px;color:var(--mute)}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:700;font-size:18px;min-height:30px}
+details p{margin:10px 0 0}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+.signup{margin:16px 0 0;max-width:460px}
 .signup form{display:flex;gap:8px}
 .signup input{flex:1;min-width:0;font:inherit;font-size:17px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:12px 18px}
 .signup input:focus{outline:2px solid var(--red);outline-offset:1px;border-color:transparent}
 .signup button{font:inherit;font-size:17px;font-weight:700;color:#fff;background:#c42a20;border:0;border-radius:999px;padding:12px 22px;cursor:pointer;white-space:nowrap}
 .signup button:hover{background:#a8231a}
 .signup button:disabled{opacity:.6;cursor:default}
-.signup .note{font-size:14px;margin-top:10px;max-width:none}
+.signup .note{font-size:14px;margin-top:10px;color:var(--mute)}
 .signup .note a{color:inherit}
-.signup .done{font-size:17px;color:var(--ink);font-weight:700}
+.signup .done{font-size:17px;font-weight:700}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+footer{background:var(--dark);color:#c3c6cb;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:28px}
+footer a{color:#eeeef0;text-decoration:none;display:block;padding:4px 0}
+footer h3{color:#fff;font-size:16px}
+.legal{max-width:1180px;margin:32px auto 0;font-size:13px;color:#8d9299;border-top:1px solid #2a2d31;padding-top:18px}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}.links{margin-left:0;width:100%;gap:16px}}
 @media (max-width:480px){.signup form{flex-direction:column}}
-main>div{width:100%}
-.prices{margin:64px auto 0;max-width:900px;text-align:center}
-.prices h2{font-size:clamp(28px,4vw,38px);font-weight:800;letter-spacing:-.02em;margin:0 0 8px}
-.prices .lead{font-size:17px}
-.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:26px 0 18px;text-align:left}
-.plan{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
-.plan h3{margin:0 0 4px;font-size:17px;font-weight:700}
-.plan .amt{font-size:32px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
-.plan .amt small{font-size:16px;font-weight:600;color:var(--mute)}
-.plan p{font-size:15px;margin:6px 0 0;max-width:none}
-.prices .fine{font-size:15px;max-width:62ch}
-.prices .fine a{color:var(--red)}
-.foot{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px;margin-bottom:8px}
-.foot a{color:var(--mute)}
-.foot a:hover{color:var(--ink)}
-footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute);text-align:center;padding:22px 16px}
 </style>
 </head>
 <body>
 <div class="banner">Early adopters: lifetime Pro licenses are 50% off from January 12 to April 12, 2027.</div>
-<header><nav><a class="logo" href="/"><img src="img/camshape-mark.svg" width="30" height="30" alt="">camshape</a></nav></header>
-<main><div>
-<img class="mark" src="img/camshape-mark.svg" width="140" height="140" alt="camshape logo">
+<header><nav aria-label="Main">
+<a class="logo" href="#top"><img src="img/camshape-mark.svg" width="30" height="30" alt="">camshape</a>
+<div class="links"><a href="#features">Features</a><a href="#laser">Laser</a><a href="#machines">Machines</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="guide/">Guide</a><a href="#download" class="btn main">Download</a></div>
+</nav></header>
+
+<main id="top">
+<section class="band hero center"><div class="wrap">
 <span class="pill">Free early access opens Tuesday, December 22</span>
-<h1>CAM that explains every cut.</h1>
-<p>camshape is desktop software that turns your parts into toolpaths, shows you each step, and checks the job before you cut. The full site arrives with early access.</p>
+<h1>CAM that's easy for beginners and capable for pros</h1>
+<p class="lead">Open a part from Onshape or a STEP, STL, DXF or SVG file, press Shape it, watch the simulation, and export G-code for your router or laser. camshape explains every choice in plain words and checks the job before you cut.</p>
+<div class="cta"><a class="btn main" href="#download">Download for Windows or Mac</a><a class="btn" href="#how">See how it works</a></div>
+<p class="small">Version 0.4.2 for Windows and Mac. Free during early access. Runs on your own computer, with no account.</p>
+<figure class="shot">
+<img src="img/main.jpg" width="1600" height="1000" alt="camshape in dark mode with the built-in sample part: the part and stock panel on the left, the part and its toolpaths in 3D in the middle, and the settings for a bore operation on the right" loading="eager">
+<figcaption class="small" style="margin-top:10px">The built-in sample part, ready to export.</figcaption>
+</figure>
+</div></section>
+
+<section class="band center"><div class="wrap">
+<h2>CAM, done differently</h2>
+<p>Most hobby CAM starts from a flat drawing, and you set up every cut yourself. camshape starts from the model you already have and plans the cuts for you.</p>
+<div class="why">
+<div><b>Click</b><h3>Shape it plans the job</h3><p>Holes and pockets first, the cut-out last with tabs, and a plain reason for every step. Every flat face of a 3D part is an outline you can click.</p></div>
+<div><b>Check</b><h3>It won't cut your part</h3><p>Export is blocked if a cut would go into the finished part, too deep into the spoilboard, or if two tools share a number. Inside corners a round bit can't reach get a warning, with dogbone or T-bone corners one click away.</p></div>
+<div><b>Cut</b><h3>Help at the machine</h3><p>A step-by-step machine checklist, a printable setup sheet, and calibration cuts that make parts come out the right size.</p></div>
+</div>
+<div class="shots">
+<figure><img src="img/plan.jpg" width="1600" height="1000" alt="The job plan from Shape it: each operation with a plain-English reason" loading="lazy"><figcaption class="small">Shape it's plan, with a reason for every step.</figcaption></figure>
+<figure><img src="img/simulate.jpg" width="1600" height="1000" alt="The simulation partway through the job, with the bit cutting the stock" loading="lazy"><figcaption class="small">The simulation carves the stock as the bit will.</figcaption></figure>
+<figure><img src="img/checklist.jpg" width="1600" height="1000" alt="The machine checklist, step by step at the machine" loading="lazy"><figcaption class="small">The machine checklist walks you through the job.</figcaption></figure>
+</div>
+</div></section>
+
+<section class="band" style="background:var(--soft)" id="features"><div class="wrap">
+<h2>Everything a router job needs</h2>
+<p>Built in a working shop by someone who found the big CAM suites too much for everyday jobs.</p>
+<div class="feat">
+<div><svg viewBox="0 0 40 40"><rect x="4" y="8" width="32" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="10" y="14" width="20" height="12" fill="none" stroke="#d7322a" stroke-width="2"/><rect x="15" y="18" width="10" height="4" fill="none" stroke="#d7322a" stroke-width="2"/></svg><h3>Profile, pocket and drill</h3><p>Profiles stay on the waste side of every edge and hole, with tabs on flat edges. Adaptive clearing for deep cuts and pockets, dogbone and T-bone corners, and holes drilled or bored in a spiral.</p></div>
+<div><svg viewBox="0 0 40 40"><path d="M8 10 L20 32 L32 10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 10 L20 22 L26 10" fill="none" stroke="#d7322a" stroke-width="2"/></svg><h3>V-carve, inlay and form carve</h3><p>Lettering and shapes with a V-bit, matching V-bit inlays, and form carving with bull nose, round nose, ogee or cove bits.</p></div>
+<div><svg viewBox="0 0 40 40"><rect x="15" y="3" width="10" height="12" fill="currentColor"/><rect x="17" y="15" width="6" height="20" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M17 20l6 4M17 27l6 4" stroke="#d7322a" stroke-width="2"/></svg><h3>3D, two-sided and nesting</h3><p>3D roughing and finishing in parallel lines or waterline loops, two-sided jobs with dowel holes, and several copies nested on a sheet.</p></div>
+<div><svg viewBox="0 0 40 40"><path d="M4 28 Q12 10 20 22 T36 14" fill="none" stroke="#d7322a" stroke-width="2.5"/><rect x="4" y="30" width="32" height="5" fill="currentColor"/></svg><h3>Simulation you can trust</h3><p>Watch the bit carve the stock at real speed or up to 1000 times faster. On the author's own router, the run-time estimate came within about 1% of the stopwatch.</p></div>
+<div><svg viewBox="0 0 40 40"><rect x="6" y="5" width="22" height="30" rx="2" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M11 13h12M11 19h9M11 25h12" stroke="#d7322a" stroke-width="2"/><path d="M30 20h7M33 16l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2.5"/></svg><h3>Onshape, kept in step</h3><p>Paste a Part Studio link to import a part, or lay out several parts on a sheet. Refresh brings in design changes and keeps your operations on the same outlines.</p></div>
+<div><svg viewBox="0 0 40 40"><rect x="4" y="10" width="32" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="12" y="15" width="12" height="10" fill="none" stroke="#d7322a" stroke-width="2"/><path d="M28 20h6M31 17l3 3-3 3" fill="none" stroke="#d7322a" stroke-width="2"/></svg><h3>Your machines, set up in minutes</h3><p>Add a machine with a short setup: pick the controller, the working area and speeds, and paste its settings from gSender, UGS or ioSender. Each machine keeps its own bits. Drag the part around the stock right in the 3D view.</p></div>
+<div><svg viewBox="0 0 40 40"><rect x="15" y="3" width="10" height="12" fill="currentColor"/><rect x="17" y="15" width="6" height="20" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M17 20l6 4M17 27l6 4" stroke="#d7322a" stroke-width="2"/></svg><h3>Add a bit from its 3D model</h3><p>Open the maker's STEP or STL file for a bit and camshape reads its diameter, tip shape, flute length, flute count and cut direction, so there's nothing to measure or type in. A DXF outline works for form bits.</p></div>
+<div><svg viewBox="0 0 40 40"><circle cx="20" cy="22" r="14" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M20 22 L29 13" stroke="#d7322a" stroke-width="3" stroke-linecap="round"/></svg><h3>Beginner and Advanced modes</h3><p>New users start in Beginner mode, which hides settings like ramping, leads and stock to leave behind safe defaults. Switch to Advanced when you want them. Nothing changes when you switch.</p></div>
+<div><svg viewBox="0 0 40 40"><path d="M20 6v28M6 20h28" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="20" cy="20" r="6" fill="none" stroke="#d7322a" stroke-width="2"/></svg><h3>And plenty more</h3><p>Facing and chamfers, touch-plate probing, one file per tool for manual tool changes, undo, speeds and feeds that learn from "How did it cut?", 3D view controls like Onshape, SolidWorks, Fusion or Blender, and a light or dark look. New updates come out every two weeks. Don't see a feature you need? <a href="mailto:support@camshape.app?subject=camshape%20feature%20idea">Let us know!</a></p></div>
+</div>
+</div></section>
+
+<section class="band" id="laser"><div class="wrap">
+<h2>A laser that knows the material</h2>
+<p>Tell camshape what laser you have and what's under it, and it works out the rest. The same parts, the same Shape it button, the same checks.</p>
+<figure class="shot">
+<img src="img/laser.jpg" width="1600" height="1000" alt="camshape set up for a diode laser on 3 mm plywood: a coaster with mountains and a sun to fill engrave and an outline to cut out, with the engraving's power and speed worked out on the right" loading="lazy">
+<figcaption class="small" style="margin-top:10px">A plywood coaster on a diode laser, with power and speed worked out for you.</figcaption>
+</figure>
+<div class="feat">
+<div><h3>Shape it for lasers</h3><p>It cuts what goes all the way through, holes first, and leaves small bridges so parts don't drop or tip into the beam. Steps and pocket floors are left out, with a note on engraving them instead.</p></div>
+<div><h3>Settings worked out for you</h3><p>Power, speed and passes come from your kind of laser (blue diode, infrared diode, CO2 or fiber), its power, its dot size, air assist, the material and its thickness. Save the settings that work for you, and new jobs on that material start with them.</p></div>
+<div><h3>Safety ratings for every material</h3><p>PVC, vinyl, ABS, fibreglass and most faux leather are blocked, with the reason. Materials that catch fire easily, or a cut with far more energy than your saved setting, get a warning. It also says when your laser can't cut or mark a material, like clear acrylic on a diode.</p></div>
+<div><h3>Pictures you can see before you burn</h3><p>Engraved pictures are drawn as they'll burn, on the colour of the material. Drag a picture to move it and drag a corner to resize it.</p></div>
+<div><h3>Clean fills</h3><p>Fill engraving with automatic overscan, scan offset to line up the two directions, crosshatch, and an outline traced round the fill.</p></div>
+<div><h3>Check before you fire</h3><p>A framing file runs the head round everything that will burn, with the laser off. A dry run plays the whole job at zero power. Air assist can be switched by the program.</p></div>
+</div>
+</div></section>
+
+<section class="band how" id="how"><div class="wrap">
+<h2>How a job goes</h2>
+<p class="small">Four steps from a model to a finished part.</p>
+<div class="steps">
+<div><b>Open a part</b><span>STEP, STL, DXF or SVG, or an Onshape link. camshape picks which face goes down on the bed.</span></div>
+<div><b>Set up the stock</b><span>Machine, material, stock size, where the part sits and where zero is. Drag the part into place if you like.</span></div>
+<div><b>Press Shape it</b><span>camshape plans the whole job and explains each step. Change anything you like.</span></div>
+<div><b>Simulate and export</b><span>Watch the cut, then export G-code. Anything unsafe is blocked, with the reason, and the machine checklist takes you through the job.</span></div>
+</div>
+</div></section>
+
+<section class="band" id="who"><div class="wrap">
+<h2>Made for your first cut and your thousandth</h2>
+<div class="auds">
+<div class="aud"><h3>Hobbyists</h3><p>Make parts without learning a CAM package. Plain words, a plan for every job, and checks that stop the expensive mistakes.</p></div>
+<div class="aud"><h3>Small shops</h3><p>Your own machines and tool libraries, a run-time estimate from your controller's real limits, and a checklist and setup sheet for every job.</p></div>
+<div class="aud"><h3>Professionals</h3><p>Adaptive clearing, 3D finishing, two-sided jobs, nesting and a tool-changer post when the work gets serious.</p></div>
+</div>
+</div></section>
+
+<section class="band" style="background:var(--soft)" id="machines"><div class="wrap">
+<h2>Works with the machine you have</h2>
+<p>camshape makes G-code files. Send them with the program you already use, such as gSender, UGS, ioSender or CNCjs. Save &amp; open in sender saves the file and opens it there.</p>
+<table class="mtable">
+<thead><tr><th>Machine</th><th>Run on a real machine?</th></tr></thead>
+<tbody>
+<tr><td><b>grblHAL routers</b></td><td><span class="yes">Yes:</span> air cuts and a clean real cut</td></tr>
+<tr><td><b>Laguna SmartShop BR-ATC</b>, with its automatic tool changer</td><td><span class="yes">Yes:</span> an air cut and a real cut</td></tr>
+<tr><td><b>Lasers on grblHAL</b> (laser mode on): blue and infrared diodes, CO2 and fiber</td><td><span class="yes">Yes:</span> cuts, fills and pictures on a diode laser. CO2 and fiber not yet.</td></tr>
+<tr><td><b>grbl 1.1</b> (3018 machines, older Shapeoko and X-Carve)</td><td><span class="yes">Yes:</span> an air cut and a clean real cut on a FoxAlien 3020</td></tr>
+<tr><td><b>Other controllers:</b> FluidNC, Carbide Motion (Shapeoko, Nomad), Mach3 and Mach4, LinuxCNC, Masso, Onefinity and Buildbotics, Centroid Acorn, ShopBot</td><td>Not yet. Each follows its maker's own documentation.</td></tr>
+</tbody>
+</table>
+<p class="small" style="margin-top:18px">Always air cut a new job first. If you run an output that hasn't run on a machine yet, please tell us how it went at <a href="mailto:support@camshape.app">support@camshape.app</a>. It's the most useful thing an early tester can do.</p>
+</div></section>
+
+<section class="band center" id="pricing"><div class="wrap">
+<h2>Free in early access. Pro from January 12.</h2>
+<p>Everything is free from December 22, with every update as it comes out. Pro goes on sale on January 12, 2027, and these prices start then.</p>
+<div class="plans">
+<div class="plan"><div class="when">From January 12, 2027</div><h3>Pro monthly</h3><div class="price">$14.99 <span>/ month</span></div><ul><li>One-month free trial</li><li>Then billed monthly</li><li>Cancel any time</li></ul></div>
+<div class="plan"><div class="when">From January 12, 2027</div><h3>Pro yearly</h3><div class="price">$129 <span>/ year</span></div><ul><li>One-month free trial</li><li>Then billed yearly</li><li>Cancel any time</li></ul></div>
+<div class="plan pro"><div class="when">Early adopters: $199 until April 12, 2027</div><h3>Pro lifetime</h3><div class="price">$399 <span>once</span></div><ul><li>$199 for early adopters from January 12 to April 12, 2027</li><li>Paid once, no renewals</li><li>Includes future Pro updates</li></ul></div>
+</div>
+<p class="small" style="margin:18px auto 0;max-width:62ch">Prices are in US dollars, and sales tax or VAT may be added at checkout. One Pro license covers one person on up to 3 computers. Orders are processed by Paddle, our merchant of record. See the <a href="terms/">terms of sale</a> and the <a href="refunds/">14-day refund policy</a>.</p>
+<p class="small" style="margin-top:12px">Beta testers, invited by email, get Pro free for life on up to 3 computers. Want to be one? Email <a href="mailto:support@camshape.app?subject=camshape%20beta%20tester">support@camshape.app</a> and tell us about your machine.</p>
+</div></section>
+
+<section class="band center" id="download" style="background:var(--soft)"><div class="wrap">
+<h2>Download camshape</h2>
+<p>Version 0.4.2. It updates itself: when a new version is ready, Update ready appears at the top, and every update is signed and checked before it's installed.</p>
+<div class="os">
+<div><b>Windows</b><span class="small">Windows 10 (April 2018 update or later) or 11, 64-bit</span><span class="small">The installer isn't code-signed yet, so the first time:</span><ol><li>Run the installer and accept the license agreement.</li><li>If Windows says it protected your PC, click More info, then Run anyway.</li></ol><a class="btn main dl" href="https://github.com/Anginkuat/camshape-releases/releases/latest">Download for Windows</a></div>
+<div><b>Mac</b><span class="small">macOS 11 Big Sur or later, Apple silicon or Intel</span><span class="small">The app isn't signed by Apple yet, so the first time:</span><ol><li>Drag camshape into Applications and open it. Close the message macOS shows.</li><li>Go to System Settings, Privacy &amp; Security, scroll down and click Open Anyway.</li></ol><a class="btn main dl" href="https://github.com/Anginkuat/camshape-releases/releases/latest">Download for Mac</a></div>
+</div>
+<p class="small" style="margin-top:18px">Needs 3D graphics with WebGL 2, which almost every computer from the last ten years has. Always air cut a new job first. <a href="https://github.com/Anginkuat/camshape-releases/blob/main/CHANGELOG.md">What's changed</a></p>
+</div></section>
+
+<section class="band" id="faq"><div class="wrap cols">
+<div>
+<h2>Questions people ask</h2>
+<p>More in the <a href="guide/">camshape guide</a>, or email <a href="mailto:support@camshape.app">support@camshape.app</a>.</p>
+<h3 style="margin-top:32px">Get the launch email</h3>
 <div class="signup" id="signup">
 <form action="https://app.kit.com/forms/10329412/subscriptions" method="post">
 <label class="sr" for="signup-email">Email address</label>
@@ -72,19 +244,30 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute);text-al
 </form>
 <p class="note" id="signup-note">Get one email the moment early access opens on December 22. We'll only email you about camshape, never share your address, and every email has an unsubscribe link.</p>
 </div>
-<p class="beta">Want to be a beta tester, with Pro free for life? Email <a href="mailto:support@camshape.app?subject=camshape%20beta%20tester">support@camshape.app</a> and tell us about your machine.</p>
-<section class="prices" id="pricing" aria-labelledby="pricing-title">
-<h2 id="pricing-title">camshape Pro pricing</h2>
-<p class="lead">camshape is free until Pro goes on sale on January 12, 2027. These prices start then.</p>
-<div class="plans">
-<div class="plan"><h3>Pro monthly</h3><div class="amt">$14.99<small> / month</small></div><p>One-month free trial, then billed monthly. Cancel any time.</p></div>
-<div class="plan"><h3>Pro yearly</h3><div class="amt">$129<small> / year</small></div><p>One-month free trial, then billed yearly. Cancel any time.</p></div>
-<div class="plan"><h3>Pro lifetime</h3><div class="amt">$399<small> once</small></div><p>$199 for early adopters from January 12 to April 12, 2027. Includes future Pro updates.</p></div>
 </div>
-<p class="fine">Prices are in US dollars, and sales tax or VAT may be added at checkout. One Pro license covers one person on up to 3 computers. Orders are processed by Paddle, our merchant of record. See the <a href="/terms/">terms of sale</a> and the <a href="/refunds/">14-day refund policy</a>.</p>
-</section>
-</div></main>
-<footer><nav class="foot" aria-label="Site"><a href="/#pricing">Pricing</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a><a href="/privacy/">Privacy</a><a href="mailto:support@camshape.app">support@camshape.app</a></nav>&copy; 2026 CAMSHAPE LLC</footer>
+<div>
+<details><summary>Is camshape free?</summary><p>Yes, everything is free during early access, from December 22, 2026. Pro goes on sale on January 12, 2027: $14.99 a month or $129 a year after a one-month free trial, or $399 once for life. Early adopters can buy lifetime for $199 until April 12, 2027. <a href="#pricing">See pricing.</a></p></details>
+<details><summary>Can I get a refund?</summary><p>Yes. You can get a full refund within 14 days of your first paid charge, a yearly renewal or a lifetime purchase, with no reason needed. See the <a href="refunds/">refund policy</a>.</p></details>
+<details><summary>Which machines does it work with?</summary><p>grblHAL and grbl 1.1 routers, FluidNC, Carbide Motion (Shapeoko, Nomad), Mach3 and Mach4, LinuxCNC, Masso, Onefinity and Buildbotics, Centroid Acorn, ShopBot, the Laguna SmartShop with its tool changer, and lasers on grblHAL. <a href="#machines">See which have run on a real machine.</a></p></details>
+<details><summary>Does it send G-code to my machine?</summary><p>No. It saves the G-code, and Save &amp; open in sender opens the file in the sender you already use, such as gSender, UGS or ioSender.</p></details>
+<details><summary>Do I need an account or the internet?</summary><p>No account. camshape works without the internet, and your jobs stay on your computer. It only goes online to check for updates when it starts, and when you import from Onshape. You can turn the update check off in Settings.</p></details>
+<details><summary>How does the Onshape import work?</summary><p>You make an Onshape API key with read permission, and it stays on your computer. Importing a part uses 2 of your account's yearly API calls and a refresh uses 1; camshape counts them for you.</p></details>
+<details><summary>Is there a Mac version?</summary><p>Yes. Version 0.4.2 runs on Windows and on Macs with Apple silicon or Intel.</p></details>
+<details><summary>Why does my computer warn me when I install it?</summary><p>The installers aren't code-signed by Microsoft or Apple yet, so Windows and macOS warn you the first time. The steps to get past it are <a href="#download">beside each download</a>.</p></details>
+<details><summary>How do I report a problem?</summary><p>Click Report a problem (the speech bubble at the top of camshape), say what happened and save the file, then email it to support@camshape.app. camshape never sends anything by itself, and your Onshape keys and links are left out.</p></details>
+<details><summary>Is it safe to use on a laser?</summary><p>camshape blocks materials that give off dangerous fumes and warns about ones that catch fire easily, but it can't see your machine. Run the framing file first, try new settings on scrap, use extraction, and stay with the laser while it runs.</p></details>
+</div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+<div><a class="logo" href="#top" style="color:#fff"><img src="img/camshape-mark.svg" width="30" height="30" alt="">camshape</a><p class="small" style="color:#8d9299">CAM for CNC routers and lasers.</p></div>
+<div><h3>Product</h3><a href="#features">Features</a><a href="#laser">Laser</a><a href="#pricing">Pricing</a><a href="#download">Download</a><a href="https://github.com/Anginkuat/camshape-releases/blob/main/CHANGELOG.md">Changelog</a></div>
+<div><h3>Help</h3><a href="guide/">Guide</a><a href="#faq">FAQ</a><a href="mailto:support@camshape.app">support@camshape.app</a></div>
+<div><h3>Company</h3><a href="https://www.instagram.com/camshape.app/">Instagram</a><a href="terms/">Terms of sale</a><a href="refunds/">Refund policy</a><a href="privacy/">Privacy policy</a><a href="https://github.com/Anginkuat/camshape-releases/blob/main/EULA.md">License agreement</a><a href="https://github.com/Anginkuat/camshape-releases/blob/main/THIRD-PARTY-NOTICES.md">Third-party notices</a></div>
+</div>
+<p class="legal">&copy; 2026 CAMSHAPE LLC. Onshape is a trademark of Onshape Inc. camshape is an independent product and is not affiliated with or endorsed by Onshape or PTC.</p>
+</footer>
 <script>
 (function(){
   var box=document.getElementById('signup'),f=box.querySelector('form'),b=f.querySelector('button'),note=document.getElementById('signup-note');
@@ -97,9 +280,28 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute);text-al
       })
       .catch(function(){
         b.disabled=false;b.textContent='Email me at launch';
-        note.innerHTML='That didn\u2019t go through. Please try again, or email <a href="mailto:support@camshape.app">support@camshape.app</a>.';
+        note.innerHTML='That didn’t go through. Please try again, or email <a href="mailto:support@camshape.app">support@camshape.app</a>.';
       });
   });
+})();
+</script>
+<dialog id="soon" aria-labelledby="soon-title">
+<h3 id="soon-title">Downloads open December 22</h3>
+<p>camshape's free early access starts on Tuesday, December 22. Leave your email and we'll send you one note the moment it's ready.</p>
+<div class="row"><a class="btn main" href="#signup" id="soon-signup">Email me at launch</a><button class="btn" type="button" id="soon-close">Close</button></div>
+</dialog>
+<script>
+// Until early access opens (Dec 22, 12:00 AM Mountain), download buttons show this note instead.
+(function(){
+  var opens=Date.parse('2026-12-22T07:00:00Z'),d=document.getElementById('soon');
+  if(Date.now()>=opens||!d)return;
+  var shut=function(){if(d.close)d.close();else d.removeAttribute('open');};
+  document.querySelectorAll('a.dl').forEach(function(a){
+    a.addEventListener('click',function(e){e.preventDefault();if(d.showModal)d.showModal();else d.setAttribute('open','');});
+  });
+  document.getElementById('soon-close').addEventListener('click',shut);
+  document.getElementById('soon-signup').addEventListener('click',function(){shut();setTimeout(function(){var i=document.getElementById('signup-email');if(i)i.focus();},300);});
+  d.addEventListener('click',function(e){if(e.target===d)shut();});
 })();
 </script>
 </body>
