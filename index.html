@@ -62,6 +62,8 @@ svg{display:block;max-width:100%;height:auto}
 .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px;margin:36px auto 0;max-width:1000px;text-align:left}
 .plan{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px;display:flex;flex-direction:column}
 .plan.pro{border:2px solid var(--red)}
+.tiers{max-width:760px}
+.tiers .price{font-size:28px}
 .plan .when{font-weight:700;color:var(--red);font-size:15px;margin-bottom:6px}
 .price{font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1;margin:8px 0 4px}
 .price span{font-size:16px;font-weight:600;color:var(--mute);letter-spacing:0}
@@ -118,7 +120,7 @@ footer h3{color:#fff;font-size:16px}
 <h1>CAM that's easy for beginners and capable for pros</h1>
 <p class="lead">Open a part from Onshape or a STEP, STL, DXF or SVG file, press Shape it, watch the simulation, and export G-code for your router or laser. camshape explains every choice in plain words and checks the job before you cut.</p>
 <div class="cta"><a class="btn main" href="#download">Download for Windows or Mac</a><a class="btn" href="#how">See how it works</a></div>
-<p class="small">Version 0.4.2 for Windows and Mac. Free during early access. Runs on your own computer, with no account.</p>
+<p class="small">Version 0.4.2 for Windows and Mac. Free forever, with Pro free during early access. Runs on your own computer, with no account.</p>
 <figure class="shot">
 <img src="img/main.jpg" width="1600" height="1000" alt="camshape in dark mode with the built-in sample part: the part and stock panel on the left, the part and its toolpaths in 3D in the middle, and the settings for a bore operation on the right" loading="eager">
 <figcaption class="small" style="margin-top:10px">The built-in sample part, ready to export.</figcaption>
@@ -210,8 +212,13 @@ footer h3{color:#fff;font-size:16px}
 </div></section>
 
 <section class="band center" id="pricing"><div class="wrap">
-<h2>Free in early access. Pro from January 12.</h2>
-<p>Everything is free from December 22, with every update as it comes out. Pro goes on sale on January 12, 2027, and these prices start then.</p>
+<h2>Free forever. Pro from January 12.</h2>
+<p>camshape has a free version that stays free for good, with everything you need to take a part from model to G-code. Only the professional features cost money, from January 12, 2027. Until then, those are free for everyone too, from December 22.</p>
+<div class="plans tiers">
+<div class="plan"><div class="when">Free, forever</div><h3>camshape</h3><div class="price">$0</div><ul><li>Open Onshape parts and your own files</li><li>Profile, pocket, drill and facing cuts</li><li>Shape it, safety checks and simulation</li><li>G-code for grblHAL routers and lasers</li><li>Machine calibration</li><li>Every update to the free version</li></ul></div>
+<div class="plan pro"><div class="when">Free in early access, paid from January 12</div><h3>camshape Pro</h3><div class="price">Everything free, plus</div><ul><li>Adaptive clearing</li><li>3D carving</li><li>V-carving and inlays</li><li>Nesting parts on a sheet</li><li>Two-sided jobs</li><li>Machines with tool changers</li><li>Feeds that learn from your cuts</li></ul></div>
+</div>
+<h3 style="margin-top:44px">Pro plans</h3>
 <div class="plans">
 <div class="plan"><div class="when">From January 12, 2027</div><h3>Pro monthly</h3><div class="price">$14.99 <span>/ month</span></div><ul><li>One-month free trial</li><li>Then billed monthly</li><li>Cancel any time</li></ul></div>
 <div class="plan"><div class="when">From January 12, 2027</div><h3>Pro yearly</h3><div class="price">$129 <span>/ year</span></div><ul><li>One-month free trial</li><li>Then billed yearly</li><li>Cancel any time</li></ul></div>
@@ -246,7 +253,7 @@ footer h3{color:#fff;font-size:16px}
 </div>
 </div>
 <div>
-<details><summary>Is camshape free?</summary><p>Yes, everything is free during early access, from December 22, 2026. Pro goes on sale on January 12, 2027: $14.99 a month or $129 a year after a one-month free trial, or $399 once for life. Early adopters can buy lifetime for $199 until April 12, 2027. <a href="#pricing">See pricing.</a></p></details>
+<details><summary>Is camshape free?</summary><p>Yes. The free version stays free for good, with every update to it. Pro adds the professional features, like adaptive clearing, 3D and V-carving, and those are free too during early access, from December 22, 2026. Pro goes on sale on January 12, 2027: $14.99 a month or $129 a year after a one-month free trial, or $399 once for life. Early adopters can buy lifetime for $199 until April 12, 2027. <a href="#pricing">See pricing.</a></p></details>
 <details><summary>Can I get a refund?</summary><p>Yes. You can get a full refund within 14 days of your first paid charge, a yearly renewal or a lifetime purchase, with no reason needed. See the <a href="refunds/">refund policy</a>.</p></details>
 <details><summary>Which machines does it work with?</summary><p>grblHAL and grbl 1.1 routers, FluidNC, Carbide Motion (Shapeoko, Nomad), Mach3 and Mach4, LinuxCNC, Masso, Onefinity and Buildbotics, Centroid Acorn, ShopBot, the Laguna SmartShop with its tool changer, and lasers on grblHAL. <a href="#machines">See which have run on a real machine.</a></p></details>
 <details><summary>Does it send G-code to my machine?</summary><p>No. It saves the G-code, and Save &amp; open in sender opens the file in the sender you already use, such as gSender, UGS or ioSender.</p></details>
