@@ -139,6 +139,8 @@ footer h3{color:#fff;font-size:16px}
 .legal{max-width:1180px;margin:32px auto 0;font-size:13px;color:#8d9299;border-top:1px solid #2a2d31;padding-top:18px}
 @media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}.links{margin-left:0;width:100%;gap:16px}}
 @media (max-width:480px){.signup form{flex-direction:column}}
+.phone-note{display:none}
+@media (max-width:600px){.phone-note{display:block;margin:24px auto 0;max-width:460px;padding:22px;border-radius:18px;background:var(--card);border:2px solid var(--red)}.phone-note p{margin:0 0 14px}}
 </style>
 </head>
 <body>
@@ -279,6 +281,7 @@ footer h3{color:#fff;font-size:16px}
 <section class="band center" id="download" style="background:var(--soft)"><div class="wrap">
 <h2>Download camshape</h2>
 <p>Version 0.4.2. It updates itself: when a new version is ready, Update ready appears at the top, and every update is signed and checked before it's installed.</p>
+<div class="phone-note"><p><b>On your phone?</b> camshape runs on Windows and Mac. Pop in your email and open camshape.app on your computer to download.</p><a class="btn main" href="#signup">Leave my email</a></div>
 <div class="os">
 <div><b>Windows</b><span class="small">Windows 10 (April 2018 update or later) or 11, 64-bit</span><span class="small">The installer isn't code-signed yet, so the first time:</span><ol><li>Run the installer and accept the license agreement.</li><li>If Windows says it protected your PC, click More info, then Run anyway.</li></ol><a class="btn main dl" href="https://github.com/Anginkuat/camshape-releases/releases/latest">Download for Windows</a></div>
 <div><b>Mac</b><span class="small">macOS 11 Big Sur or later, Apple silicon or Intel</span><span class="small">The app isn't signed by Apple yet, so the first time:</span><ol><li>Drag camshape into Applications and open it. Close the message macOS shows.</li><li>Go to System Settings, Privacy &amp; Security, scroll down and click Open Anyway.</li></ol><a class="btn main dl" href="https://github.com/Anginkuat/camshape-releases/releases/latest">Download for Mac</a></div>
