@@ -113,9 +113,6 @@ svg{display:block;max-width:100%;height:auto}
 .os>div{display:flex;flex-direction:column;gap:6px;padding:26px;border-radius:18px;background:var(--card);border:2px solid var(--line)}
 .os b{font-size:22px}
 .os .btn{margin-top:10px;align-self:flex-start}
-#soon{border:1px solid var(--line);border-radius:18px;padding:28px;max-width:420px;width:calc(100% - 40px);background:var(--card);color:var(--ink);text-align:left}
-#soon::backdrop{background:rgba(0,0,0,.5)}
-#soon h3{margin:0 0 10px}#soon p{margin:0 0 18px;color:var(--mute)}#soon .row{display:flex;gap:10px;flex-wrap:wrap}
 .os ol{margin:4px 0 0;padding-left:20px;font-size:15px;color:var(--mute)}
 details{border-bottom:1px solid var(--line);padding:16px 0}
 summary{cursor:pointer;font-weight:700;font-size:18px;min-height:30px}
@@ -152,7 +149,7 @@ footer h3{color:#fff;font-size:16px}
 
 <main id="top">
 <section class="band hero center"><div class="wrap">
-<span class="pill">Free early access opens Tuesday, December 22</span>
+<span class="pill">Free early access is open now</span>
 <h1>CAM that's easy for beginners and capable for pros</h1>
 <p class="lead">Open a part from Onshape or a STEP, STL, DXF or SVG file, press Shape it, watch the simulation, and export G-code for your router or laser. camshape explains every choice in plain words and checks the job before you cut.</p>
 <div class="cta"><a class="btn main" href="#download">Download for Windows or Mac</a><a class="btn" href="#how">See how it works</a></div>
@@ -281,7 +278,7 @@ footer h3{color:#fff;font-size:16px}
 <section class="band center" id="download" style="background:var(--soft)"><div class="wrap">
 <h2>Download camshape</h2>
 <p>Version 0.4.2. It updates itself: when a new version is ready, Update ready appears at the top, and every update is signed and checked before it's installed.</p>
-<div class="phone-note"><p><b>On your phone?</b> camshape runs on Windows and Mac. Pop in your email and open camshape.app on your computer to download.</p><a class="btn main" href="#signup">Leave my email</a></div>
+<div class="phone-note"><p><b>On your phone?</b> camshape runs on Windows and Mac. Leave your email and we'll send you the download link to open on your computer.</p><a class="btn main" href="#signup">Email me the link</a></div>
 <div class="os">
 <div><b>Windows</b><span class="small">Windows 10 (April 2018 update or later) or 11, 64-bit</span><span class="small">The installer isn't code-signed yet, so the first time:</span><ol><li>Run the installer and accept the license agreement.</li><li>If Windows says it protected your PC, click More info, then Run anyway.</li></ol><a class="btn main dl" href="https://github.com/Anginkuat/camshape-releases/releases/latest">Download for Windows</a></div>
 <div><b>Mac</b><span class="small">macOS 11 Big Sur or later, Apple silicon or Intel</span><span class="small">The app isn't signed by Apple yet, so the first time:</span><ol><li>Drag camshape into Applications and open it. Close the message macOS shows.</li><li>Go to System Settings, Privacy &amp; Security, scroll down and click Open Anyway.</li></ol><a class="btn main dl" href="https://github.com/Anginkuat/camshape-releases/releases/latest">Download for Mac</a></div>
@@ -293,14 +290,14 @@ footer h3{color:#fff;font-size:16px}
 <div>
 <h2>Questions people ask</h2>
 <p>More in the <a href="guide/">camshape guide</a>, or email <a href="mailto:support@camshape.app">support@camshape.app</a>.</p>
-<h3 style="margin-top:32px">Get the launch email</h3>
+<h3 style="margin-top:32px">Get the download link by email</h3>
 <div class="signup" id="signup">
 <form action="https://app.kit.com/forms/10329412/subscriptions" method="post">
 <label class="sr" for="signup-email">Email address</label>
 <input id="signup-email" type="email" name="email_address" placeholder="you@example.com" autocomplete="email" required>
-<button type="submit">Email me at launch</button>
+<button type="submit">Email me the link</button>
 </form>
-<p class="note" id="signup-note">Get one email the moment early access opens on December 22. We'll only email you about camshape, never share your address, and every email has an unsubscribe link.</p>
+<p class="note" id="signup-note">We'll email you the download link to open on your computer. We'll only email you about camshape, never share your address, and every email has an unsubscribe link.</p>
 </div>
 </div>
 <div>
@@ -335,32 +332,13 @@ footer h3{color:#fff;font-size:16px}
     b.disabled=true;b.textContent='Sending...';
     fetch(f.action,{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(f))})
       .then(function(){
-        box.innerHTML='<p class="done" role="status">Almost done. Check your inbox and click the link to confirm your email.</p>';
+        box.innerHTML='<p class="done" role="status">Almost done. Check your inbox for the email from camshape with your download link. If it isn’t there in a few minutes, look in your spam folder.</p>';
       })
       .catch(function(){
-        b.disabled=false;b.textContent='Email me at launch';
+        b.disabled=false;b.textContent='Email me the link';
         note.innerHTML='That didn’t go through. Please try again, or email <a href="mailto:support@camshape.app">support@camshape.app</a>.';
       });
   });
-})();
-</script>
-<dialog id="soon" aria-labelledby="soon-title">
-<h3 id="soon-title">Downloads open December 22</h3>
-<p>camshape's free early access starts on Tuesday, December 22. Leave your email and we'll send you one note the moment it's ready.</p>
-<div class="row"><a class="btn main" href="#signup" id="soon-signup">Email me at launch</a><button class="btn" type="button" id="soon-close">Close</button></div>
-</dialog>
-<script>
-// Until early access opens (Dec 22, 12:00 AM Mountain), download buttons show this note instead.
-(function(){
-  var opens=Date.parse('2026-12-22T07:00:00Z'),d=document.getElementById('soon');
-  if(Date.now()>=opens||!d)return;
-  var shut=function(){if(d.close)d.close();else d.removeAttribute('open');};
-  document.querySelectorAll('a.dl').forEach(function(a){
-    a.addEventListener('click',function(e){e.preventDefault();if(d.showModal)d.showModal();else d.setAttribute('open','');});
-  });
-  document.getElementById('soon-close').addEventListener('click',shut);
-  document.getElementById('soon-signup').addEventListener('click',function(){shut();setTimeout(function(){var i=document.getElementById('signup-email');if(i)i.focus();},300);});
-  d.addEventListener('click',function(e){if(e.target===d)shut();});
 })();
 </script>
 <!-- Counts visits (Cloudflare Web Analytics, no cookies). Described in the privacy policy. -->
