@@ -23,8 +23,16 @@
 <header><nav><a class="logo" href="/"><img src="/img/camshape-mark.svg" width="30" height="30" alt="">camshape</a></nav></header>
 <main class="doc">
 <h1>Known issues in camshape 0.4.2</h1>
-<p>Last updated: December 21, 2026</p>
-<p>Thanks for trying camshape early. We ran a big stress test with a lot of odd files, and it turned up some problems in 0.4.2, the version you can download now. Nothing here crashes camshape, and if a toolpath would cut into your part, camshape blocks the export. Most of these are fixed in 0.4.3, which will be out on or before Tuesday, December 29. camshape will offer it as an update. Until you have it, please look over the simulation before you run a job.</p>
+<p>Last updated: December 22, 2026</p>
+<p>Thanks for trying camshape early. We ran a big stress test with a lot of odd files, and it turned up some problems in 0.4.2, the version you can download now. Nothing here crashes camshape, and if a toolpath would cut into your part, camshape blocks the export. Many of these are fixed in 0.4.3, which will be out on or before Tuesday, December 29. camshape will offer it as an update. Until you have it, please look over the simulation before you run a job.</p>
+<h2>Found on December 21, fixed in 0.4.4</h2>
+<p>We found these with a test part after this page first went up. All four are fixed and will come in 0.4.4.</p>
+<ul>
+<li>A counterbore over a through slot isn't cut. Shape it keeps the slot as an island, so the pocket has no moves and says the tool is too big, but a smaller bit won't help, and the export isn't blocked. Take the slot's outline out of the pocket. Round through holes aren't affected.</li>
+<li>When the top edges of a part are rounded over, Shape it adds pieces of the top face to the Cut out, and the export is blocked because the bit would cut into the part. Take those top-face outlines out of the Cut out.</li>
+<li>3D finishing with Parallel or Both can nick the top edge of an upright wall, like the side of a counterbore, and the export is blocked. Use Waterline for that finish.</li>
+<li>When the stock is the same size as the part, 3D finishing can't reach the bottom of a rounded outside edge and leaves up to about 3 mm there, with no warning. Make the stock at least one bit diameter longer and wider than the part.</li>
+</ul>
 <h2>Fixed in 0.4.3, with a workaround until then</h2>
 <ul>
 <li>SVG rounded rectangles come in with square corners. Convert the shape to a path before you export.</li>
