@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>camshape: known issues in 0.4.2</title>
+<meta name="description" content="Known problems in camshape 0.4.2, what 0.4.3 fixes, and how to work around them until then.">
+<link rel="canonical" href="https://camshape.app/known-issues/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="camshape">
+<meta property="og:title" content="camshape: known issues in 0.4.2">
+<meta property="og:description" content="Known problems in camshape 0.4.2, what 0.4.3 fixes, and how to work around them until then.">
+<meta property="og:url" content="https://camshape.app/known-issues/">
+<meta property="og:image" content="https://camshape.app/img/main.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="1000">
+<meta property="og:image:alt" content="camshape with a part and its toolpaths in 3D">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/camshape-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/page.css">
+</head>
+<body>
+<header><nav><a class="logo" href="/"><img src="/img/camshape-mark.svg" width="30" height="30" alt="">camshape</a></nav></header>
+<main class="doc">
+<h1>Known issues in camshape 0.4.2</h1>
+<p>Last updated: December 21, 2026</p>
+<p>Thanks for trying camshape early. We ran a big stress test with a lot of odd files, and it turned up some problems in 0.4.2, the version you can download now. Nothing here crashes camshape, and if a toolpath would cut into your part, camshape blocks the export. Most of these are fixed in 0.4.3, which will be out on or before Tuesday, December 29. camshape will offer it as an update. Until you have it, please look over the simulation before you run a job.</p>
+<h2>Fixed in 0.4.3, with a workaround until then</h2>
+<ul>
+<li>SVG rounded rectangles come in with square corners. Convert the shape to a path before you export.</li>
+<li>Some SVG optimizers write arcs in a compressed way that camshape reads wrong, so a circle can come in as the wrong curve. Export again without optimizing the path data.</li>
+<li>Hidden shapes and hidden layers in an SVG still get imported and cut. Delete anything you don't want cut.</li>
+<li>SVG clones, nested drawings, sizes in cm or %, stretched pages and small drawings scaled up a lot can come in at the wrong size, place or shape. Check the size and the shapes after import.</li>
+<li>A shape drawn twice, like a fill and an outline, gets cut twice, and an outline with a tiny gap gets left out.</li>
+<li>3D roughing can leave almost a full step down above a flat floor, and the finishing bit then takes that in one pass. Use a smaller step down on roughing.</li>
+<li>3D cuts can leave a strip of material along a straight wall that has a sloped top edge. Check for it in the simulation.</li>
+<li>Shape it skips steps along the outside edge of a part and sloped or curved faces without telling you. In 0.4.3 it tells you what it left, but you still add those cuts yourself (see below).</li>
+<li>STL tops can look rippled in the 3D view. That's only the shading, and the toolpaths are fine.</li>
+<li>An STL with a few extra bytes at the end won't open, a damaged STL just says it isn't an STL file, and an empty STEP file shows a size of -Infinity.</li>
+<li>Shapes under about 2 mm can be taken for holes.</li>
+</ul>
+<h2>Still open after 0.4.3</h2>
+<ul>
+<li>Steps along the outside edge of a part and sloped or curved faces aren't cut by Shape it. Add a pocket, profile or 3D rough / finish for them by hand.</li>
+<li>A hole with the thread modeled in is never made. Model it at the tap drill size, or add the hole by hand.</li>
+<li>SVG text isn't imported. Convert text to paths first.</li>
+<li>STLs with a top that's a tiny bit uneven, parts far from zero, parts slightly out of level, and bodies that touch or overlap get planned wrong. The export is blocked, but the message about removing an outline isn't the real cause. Use STEP if you can.</li>
+<li>A part tilted even half a degree gets stood on its edge, and a hollow part gets stood on its end. Set which way is up by hand.</li>
+<li>3MF files can't be opened yet. Use STEP or STL.</li>
+<li>A 0.3 mm wall between two pockets gets no warning, a coarse curve can be reported as square inside corners, and very large parts are slow to plan.</li>
+</ul>
+<p>If you run into any of these or anything else, email the file and a screenshot to <a href="mailto:support@camshape.app">support@camshape.app</a>. Thanks!</p>
+</main>
+<footer><nav class="foot" aria-label="Site"><a href="/#pricing">Pricing</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a><a href="/privacy/">Privacy</a><a href="mailto:support@camshape.app">support@camshape.app</a></nav>&copy; 2026 CAMSHAPE LLC</footer>
+<!-- Counts visits (Cloudflare Web Analytics, no cookies). Described in the privacy policy. -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c7e4d7d91fe446618e3648fef7d11298"}'></script>
+</body>
+</html>
