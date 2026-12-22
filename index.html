@@ -278,7 +278,7 @@ footer h3{color:#fff;font-size:16px}
 <section class="band center" id="download" style="background:var(--soft)"><div class="wrap">
 <h2>Download camshape</h2>
 <p>Version 0.4.2. It updates itself: when a new version is ready, Update ready appears at the top, and every update is signed and checked before it's installed.</p>
-<div class="phone-note"><p><b>On your phone?</b> camshape runs on Windows and Mac. Leave your email and we'll send you the download link to open on your computer.</p><a class="btn main" href="#signup">Email me the link</a></div>
+<div class="phone-note"><p><b>On your phone?</b> camshape runs on Windows and Mac. Leave your email and we'll send you the download link to open on your computer.</p><a class="btn main" href="#signup-head">Email me the link</a></div>
 <div class="os">
 <div><b>Windows</b><span class="small">Windows 10 (April 2018 update or later) or 11, 64-bit</span><span class="small">The installer isn't code-signed yet, so the first time:</span><ol><li>Run the installer and accept the license agreement.</li><li>If Windows says it protected your PC, click More info, then Run anyway.</li></ol><a class="btn main dl" href="https://github.com/Anginkuat/camshape-releases/releases/latest">Download for Windows</a></div>
 <div><b>Mac</b><span class="small">macOS 11 Big Sur or later, Apple silicon or Intel</span><span class="small">The app isn't signed by Apple yet, so the first time:</span><ol><li>Drag camshape into Applications and open it. Close the message macOS shows.</li><li>Go to System Settings, Privacy &amp; Security, scroll down and click Open Anyway.</li></ol><a class="btn main dl" href="https://github.com/Anginkuat/camshape-releases/releases/latest">Download for Mac</a></div>
@@ -290,7 +290,7 @@ footer h3{color:#fff;font-size:16px}
 <div>
 <h2>Questions people ask</h2>
 <p>More in the <a href="guide/">camshape guide</a>, or email <a href="mailto:support@camshape.app">support@camshape.app</a>.</p>
-<h3 style="margin-top:32px">Get the download link by email</h3>
+<h3 style="margin-top:32px" id="signup-head">Get the download link by email</h3>
 <div class="signup" id="signup">
 <form action="https://app.kit.com/forms/10329412/subscriptions" method="post">
 <label class="sr" for="signup-email">Email address</label>
@@ -324,6 +324,14 @@ footer h3{color:#fff;font-size:16px}
 </div>
 <p class="legal">&copy; 2026 CAMSHAPE LLC. Onshape is a trademark of Onshape Inc. camshape is an independent product and is not affiliated with or endorsed by Onshape or PTC.</p>
 </footer>
+<script>
+// On phones the menu wraps, so the sticky header is taller than the 76px gap that page links leave above where they land. Leave room for the real header height.
+(function(){
+  var h=document.querySelector('header');if(!h)return;
+  function fit(){var t=window.innerWidth<=860?h.offsetHeight+12:0;document.documentElement.style.scrollPaddingTop=t>76?t+'px':'';}
+  fit();window.addEventListener('resize',fit);window.addEventListener('load',fit);
+})();
+</script>
 <script>
 (function(){
   var box=document.getElementById('signup'),f=box.querySelector('form'),b=f.querySelector('button'),note=document.getElementById('signup-note');
