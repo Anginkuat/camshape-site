@@ -51,52 +51,124 @@
 <link rel="icon" href="/img/camshape-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/page.css">
 <style>
-.vs{width:100%;border-collapse:collapse;margin:20px 0 8px;font-size:15px}
-.vs th,.vs td{padding:10px 10px 10px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-.vs thead th{font-size:14px;color:var(--mute)}
-.vs tbody th{font-weight:700;width:24%}
-.doc h3{font-size:18px;margin:22px 0 4px}
-.dl{display:inline-flex;align-items:center;min-height:48px;padding:12px 26px;border-radius:999px;background:var(--red);color:#fff!important;font-weight:700;text-decoration:none;margin-top:8px}
-@media(max-width:560px){.vs,.vs tbody,.vs tr,.vs th,.vs td{display:block;width:auto}.vs thead{display:none}.vs tr{border-bottom:1px solid var(--line);padding:10px 0}.vs th,.vs td{border:0;padding:2px 0}.vs td::before{display:block;font-size:13px;font-weight:700;color:var(--mute)}.vs td:nth-of-type(1)::before{content:"camshape"}.vs td:nth-of-type(2)::before{content:"Fusion";margin-top:6px}}
+header nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.navl{display:flex;gap:18px;align-items:center;margin-left:auto;flex-wrap:wrap}
+.navl a{white-space:nowrap;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:8px 0}
+.navl a:hover{color:var(--red)}
+.navl .go{background:var(--red);color:#fff;border-radius:999px;padding:8px 18px}
+.vsdoc{max-width:960px}
+.kicker{display:inline-block;background:var(--soft);color:var(--red);font-weight:700;font-size:14px;border-radius:999px;padding:6px 14px;margin-bottom:14px}
+.doc h1+p.lead{font-size:19px;max-width:62ch;color:var(--ink);margin-top:6px}
+.checked{font-size:14px;color:var(--mute)}
+.rows{display:grid;gap:14px;margin-top:18px}
+.row{border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px}
+.row h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:0 0 12px;font-weight:800}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.side{border-radius:12px;padding:12px 14px;background:var(--soft)}
+.side.us{background:color-mix(in srgb,var(--red) 9%,var(--bg));box-shadow:inset 3px 0 0 var(--red)}
+.who{display:block;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
+.us .who{color:var(--red)}
+.side b{display:block;font-size:19px;line-height:1.25;letter-spacing:-.01em;margin-bottom:6px}
+.side p{margin:0;font-size:15px;line-height:1.5;color:var(--mute)}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.pick{border-radius:18px;padding:20px;background:var(--soft)}
+.pick.us{background:var(--red);color:#fff}
+.pick h3{margin:0 0 6px;font-size:18px;font-weight:800}
+.pick p{margin:0;font-size:16px}
+.steps{list-style:none;padding:0;margin:16px 0 0;counter-reset:s;display:grid;gap:12px}
+.steps li{counter-increment:s;position:relative;padding:2px 0 0 46px;margin:0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
+.steps b{display:block}
+.steps span{color:var(--mute);font-size:16px}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:700;font-size:17px}
+details p{margin:8px 0 0}
+.cta{margin-top:40px;border-radius:22px;padding:28px;background:#121417;color:#eeeef0;text-align:center}
+.cta h2{margin:0 0 6px;color:#fff}
+.cta p{margin:0 auto 16px;color:#a6abb2}
+.dl{display:inline-flex;align-items:center;min-height:48px;padding:12px 26px;border-radius:999px;background:var(--red);color:#fff!important;font-weight:700;text-decoration:none}
+.fine{margin-top:28px;font-size:14px;color:var(--mute)}
+@media(max-width:620px){
+ .navl a:not(.go){display:none}
+ .doc h1+p.lead{font-size:17px}
+ .row{padding:14px 14px 12px;border-radius:16px}
+ .pair{gap:8px}
+ .side{padding:10px 11px}
+ .side b{font-size:16px}
+ .side p{font-size:14px}
+ .picks{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
-<header><nav><a class="logo" href="/"><img src="/img/camshape-mark.svg" width="30" height="30" alt="">camshape</a></nav></header>
-<main class="doc">
+<header><nav><a class="logo" href="/"><img src="/img/camshape-mark.svg" width="30" height="30" alt="">camshape</a><div class="navl"><a href="/#features">Features</a><a href="/#pricing">Pricing</a><a href="/guide/">Guide</a><a class="go" href="/#download">Download</a></div></nav></header>
+<main class="doc vsdoc">
+<span class="kicker">Compare</span>
 <h1>camshape vs Fusion CAM</h1>
-<p>Prices and features checked on each maker's website in December 2026.</p>
-<p>Autodesk Fusion is a full cloud design and manufacturing platform, and its CAM does far more than camshape does. camshape is a desktop program for routers and lasers that works offline and explains every choice in plain words. Here&#x27;s the plain difference.</p>
+<p class="lead">Autodesk Fusion is a full cloud design and manufacturing platform, and its CAM does far more than camshape does. camshape is a desktop program for routers and lasers that works offline and explains every choice in plain words. Here&#x27;s the plain difference.</p>
+<p class="checked">Prices and features checked on each maker's website in December 2026.</p>
 <h2>Side by side</h2>
-<table class="vs">
-<thead><tr><th></th><th>camshape</th><th>Fusion</th></tr></thead>
-<tbody>
-<tr><th scope="row">Price</th><td>Free version, free for good, for any use. Pro from January 12, 2027: $14.99 a month, $129 a year, or $399 once ($199 for early adopters until April 12, 2027).</td><td>Free for personal, non-commercial use for people earning under $1,000 a year from it, with limited CAM. Paid Fusion is $85 a month or $680 a year.</td></tr>
-<tr><th scope="row">Account and internet</th><td>No account. Works without the internet; it goes online to check for updates, to import from Onshape and, with Pro, to check the license now and then. Pro works offline for up to 30 days at a time.</td><td>You sign in with an Autodesk account, and your designs live in Autodesk&#x27;s cloud.</td></tr>
-<tr><th scope="row">Design tools</th><td>None of its own. Open an Onshape link, or a STEP, STL, DXF or SVG file.</td><td>Full 3D CAD built in.</td></tr>
-<tr><th scope="row">Planning the job</th><td>Shape it plans the cuts for you, with a plain reason for every step, and checks the job before you export.</td><td>You set up each operation yourself, with many more options.</td></tr>
-<tr><th scope="row">Machines</th><td>3-axis routers and lasers.</td><td>2- and 3-axis milling for personal use; paid Fusion adds 3+2 milling, mill-turning, probing and more.</td></tr>
-<tr><th scope="row">Tool changes and rapids</th><td>Automatic tool changes are in Pro.</td><td>Automatic tool changes and rapid moves are only in paid Fusion.</td></tr>
-</tbody>
-</table>
+<div class="rows">
+<div class="row">
+<h3>Price</h3>
+<div class="pair">
+<div class="side us"><span class="who">camshape</span><b>Free for any use</b><p>Free version, free for good, for any use. Pro from January 12, 2027: $14.99 a month, $129 a year, or $399 once ($199 for early adopters until April 12, 2027).</p></div>
+<div class="side them"><span class="who">Fusion</span><b>Free for personal use</b><p>Free for personal, non-commercial use for people earning under $1,000 a year from it, with limited CAM. Paid Fusion is $85 a month or $680 a year.</p></div>
+</div>
+</div>
+<div class="row">
+<h3>Account and internet</h3>
+<div class="pair">
+<div class="side us"><span class="who">camshape</span><b>No account, works offline</b><p>Goes online to check for updates, to import from Onshape and, with Pro, to check the license now and then. Pro works offline for up to 30 days at a time.</p></div>
+<div class="side them"><span class="who">Fusion</span><b>Account and cloud</b><p>You sign in with an Autodesk account, and your designs live in Autodesk&#x27;s cloud.</p></div>
+</div>
+</div>
+<div class="row">
+<h3>Design tools</h3>
+<div class="pair">
+<div class="side us"><span class="who">camshape</span><b>Bring your CAD file</b><p>None of its own. Open an Onshape link, or a STEP, STL, DXF or SVG file.</p></div>
+<div class="side them"><span class="who">Fusion</span><b>Full 3D CAD</b><p>Full 3D CAD built in.</p></div>
+</div>
+</div>
+<div class="row">
+<h3>Planning the job</h3>
+<div class="pair">
+<div class="side us"><span class="who">camshape</span><b>Planned for you</b><p>Shape it plans the cuts for you, with a plain reason for every step, and checks the job before you export.</p></div>
+<div class="side them"><span class="who">Fusion</span><b>You set it up</b><p>You set up each operation yourself, with many more options.</p></div>
+</div>
+</div>
+<div class="row">
+<h3>Machines</h3>
+<div class="pair">
+<div class="side us"><span class="who">camshape</span><b>3-axis routers and lasers</b></div>
+<div class="side them"><span class="who">Fusion</span><b>Mills and more</b><p>2- and 3-axis milling for personal use; paid Fusion adds 3+2 milling, mill-turning, probing and more.</p></div>
+</div>
+</div>
+<div class="row">
+<h3>Tool changes and rapids</h3>
+<div class="pair">
+<div class="side us"><span class="who">camshape</span><b>Tool changes in Pro</b><p>Automatic tool changes are in Pro.</p></div>
+<div class="side them"><span class="who">Fusion</span><b>Paid Fusion only</b><p>Automatic tool changes and rapid moves are only in paid Fusion.</p></div>
+</div>
+</div>
+</div>
 <h2>Which one to pick</h2>
-<p>Pick Fusion if you want design and CAM in one program, need multi-axis milling or turning, or already know it well.</p>
-<p>Pick camshape if you want CAM that works offline with no account, explains each step in plain words, and plans and checks the job for you on a router or laser.</p>
+<div class="picks">
+<div class="pick them"><h3>Pick Fusion if</h3><p>you want design and CAM in one program, need multi-axis milling or turning, or already know it well.</p></div>
+<div class="pick us"><h3>Pick camshape if</h3><p>you want CAM that works offline with no account, explains each step in plain words, and plans and checks the job for you on a router or laser.</p></div>
+</div>
 <h2>Switching to camshape</h2>
-<ul>
-<li>Your designs: export parts from Fusion as STEP and open them in camshape. If you also use Onshape, paste a Part Studio link instead.</li>
-<li>Your bits: Fusion&#x27;s tool library doesn&#x27;t come across. In camshape you add each bit once per machine, by typing the sizes off the packaging or by opening the maker&#x27;s STEP, STL or DXF file for it.</li>
-<li>Your machine: pick your controller when you add the machine, and paste its settings from gSender, UGS or ioSender. camshape writes rapid moves and, in Pro, automatic tool changes.</li>
-</ul>
+<ol class="steps">
+<li><b>Your designs</b><span>Export parts from Fusion as STEP and open them in camshape. If you also use Onshape, paste a Part Studio link instead.</span></li>
+<li><b>Your bits</b><span>Fusion&#x27;s tool library doesn&#x27;t come across. In camshape you add each bit once per machine, by typing the sizes off the packaging or by opening the maker&#x27;s STEP, STL or DXF file for it.</span></li>
+<li><b>Your machine</b><span>Pick your controller when you add the machine, and paste its settings from gSender, UGS or ioSender. camshape writes rapid moves and, in Pro, automatic tool changes.</span></li>
+</ol>
 <h2>Questions people ask</h2>
-<h3>Does camshape need an account or the internet?</h3>
-<p>No. camshape works without the internet, and your jobs stay on your computer. It goes online to check for updates when it starts, when you import from Onshape, and, with Pro, to check the license now and then. Pro works offline for up to 30 days at a time.</p>
-<h3>Can I use camshape for paid work?</h3>
-<p>Yes. The free version has no limit on commercial use, and Pro adds the professional features.</p>
-<h3>Can I open my Fusion designs in camshape?</h3>
-<p>Yes. Export the part from Fusion as a STEP file and open it in camshape. Fusion&#x27;s CAM setups and tool library don&#x27;t come across.</p>
-<p style="margin-top:32px">camshape is free to download for Windows and Mac, with no account.</p>
-<a class="dl" href="/#download">Download camshape</a>
-<p style="margin-top:28px;font-size:14px;color:var(--mute)">Carbide Create is a product of Carbide 3D, VCarve of Vectric Ltd, and Fusion of Autodesk, Inc. camshape is independent and isn't affiliated with any of them. See also <a href="/vs/carbide-create/">camshape vs Carbide Create</a>, <a href="/vs/vectric-vcarve/">camshape vs VCarve</a> and <a href="/vs/fusion/">camshape vs Fusion</a>.</p>
+<details><summary>Does camshape need an account or the internet?</summary><p>No. camshape works without the internet, and your jobs stay on your computer. It goes online to check for updates when it starts, when you import from Onshape, and, with Pro, to check the license now and then. Pro works offline for up to 30 days at a time.</p></details>
+<details><summary>Can I use camshape for paid work?</summary><p>Yes. The free version has no limit on commercial use, and Pro adds the professional features.</p></details>
+<details><summary>Can I open my Fusion designs in camshape?</summary><p>Yes. Export the part from Fusion as a STEP file and open it in camshape. Fusion&#x27;s CAM setups and tool library don&#x27;t come across.</p></details>
+<div class="cta"><h2>Try camshape free</h2><p>For Windows and Mac, with no account.</p><a class="dl" href="/#download">Download camshape</a></div>
+<p class="fine">Carbide Create is a product of Carbide 3D, VCarve of Vectric Ltd, and Fusion of Autodesk, Inc. camshape is independent and isn't affiliated with any of them. See also <a href="/vs/carbide-create/">camshape vs Carbide Create</a>, <a href="/vs/vectric-vcarve/">camshape vs VCarve</a>.</p>
 </main>
 <footer><nav class="foot" aria-label="Site"><a href="/#pricing">Pricing</a><a href="/guide/">Guide</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a><a href="/privacy/">Privacy</a><a href="mailto:support@camshape.app">support@camshape.app</a></nav>&copy; 2026 CAMSHAPE LLC</footer>
 <!-- Counts visits (Cloudflare Web Analytics, no cookies). Described in the privacy policy. -->
