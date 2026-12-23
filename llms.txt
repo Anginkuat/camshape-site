@@ -1,0 +1,21 @@
+# camshape
+
+> camshape is desktop CAM software for CNC routers and lasers, for Windows and Mac, made by CAMSHAPE LLC in Utah. Open a part from Onshape or a STEP, STL, DXF or SVG file, press Shape it to plan the job, watch the simulation, and export G-code. It explains every choice in plain words and checks the job before you cut; it can't catch everything, so air cut a new job first. No account; it works without the internet, apart from update checks, Onshape imports and, with Pro, a license check now and then.
+
+## Pricing
+- camshape (free forever): Onshape parts and your own files, profile, pocket, drill and facing cuts, basic V-carving, Shape it, safety checks, simulation, G-code for every supported router and laser, machine calibration, feeds that learn from your cuts.
+- camshape Pro adds adaptive clearing, 3D carving, V-carving with an end mill clearing the floor, inlays and form carving, nesting, two-sided jobs and automatic tool changes (jobs with 2 or more bits). Free during early access. On sale from January 12, 2027: $14.99 a month or $129 a year after a one-month free trial, or $399 once for life. Early adopters pay $199 for lifetime from January 12 to April 12, 2027.
+- 14-day refund on the first paid charge, a yearly renewal or a lifetime purchase. Orders are processed by Paddle.
+
+## Pages
+- [Home, features, machines, pricing and FAQ](https://camshape.app/)
+- [camshape guide](https://camshape.app/guide/): step-by-step use of the app
+- [Known issues](https://camshape.app/known-issues/)
+- [camshape vs Carbide Create](https://camshape.app/vs/carbide-create/)
+- [camshape vs Vectric VCarve](https://camshape.app/vs/vectric-vcarve/)
+- [camshape vs Autodesk Fusion CAM](https://camshape.app/vs/fusion/)
+- [Changelog](https://github.com/Anginkuat/camshape-releases/blob/main/CHANGELOG.md)
+- [Terms of sale](https://camshape.app/terms/), [Refund policy](https://camshape.app/refunds/), [Privacy policy](https://camshape.app/privacy/)
+
+## Contact
+- support@camshape.app
