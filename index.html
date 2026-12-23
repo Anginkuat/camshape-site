@@ -153,7 +153,7 @@ footer h3{color:#fff;font-size:16px}
 <h1>CAM that's easy for beginners and capable for pros</h1>
 <p class="lead">Open a part from Onshape or a STEP, STL, DXF or SVG file, press Shape it, watch the simulation, and export G-code for your router or laser. camshape explains every choice in plain words and checks the job before you cut.</p>
 <div class="cta"><a class="btn main" href="#download">Download for Windows or Mac</a><a class="btn" href="#how">See how it works</a></div>
-<p class="small">Version 0.4.2 for Windows and Mac. Free forever, with Pro free during early access. Runs on your own computer, with no account.</p>
+<p class="small">Version 0.4.4 for Windows and Mac. Free forever, with Pro free during early access. Runs on your own computer, with no account.</p>
 <figure class="shot">
 <img src="img/main.jpg" width="1600" height="1000" alt="camshape in dark mode with the built-in sample part: the part and stock panel on the left, the part and its toolpaths in 3D in the middle, and the settings for a bore operation on the right" loading="eager">
 <figcaption class="small" style="margin-top:10px">The built-in sample part, ready to export.</figcaption>
@@ -165,7 +165,7 @@ footer h3{color:#fff;font-size:16px}
 <p>Most hobby CAM starts from a flat drawing, and you set up every cut yourself. camshape starts from the model you already have and plans the cuts for you.</p>
 <div class="why">
 <div><b>Click</b><h3>Shape it plans the job</h3><p>Holes and pockets first, the cut-out last with tabs, and a plain reason for every step. Every flat face of a 3D part is an outline you can click.</p></div>
-<div><b>Check</b><h3>It won't cut your part</h3><p>Export is blocked if a cut would go into the finished part, too deep into the spoilboard, or if two tools share a number. Inside corners a round bit can't reach get a warning, with dogbone or T-bone corners one click away.</p></div>
+<div><b>Check</b><h3>Checks before you cut</h3><p>For 3D parts, export is blocked if a profile, pocket, drill or 3D cut would go into the finished part. If you chose to cut inside the part, or flipped an outline, you get a warning instead. It's also blocked for cuts too deep into the spoilboard, or if two tools share a number. Inside corners a round bit can't reach get a warning, with dogbone or T-bone corners one click away.</p></div>
 <div><b>Cut</b><h3>Help at the machine</h3><p>A step-by-step machine checklist, a printable setup sheet, and calibration cuts that make parts come out the right size.</p></div>
 </div>
 <div class="shots">
@@ -182,12 +182,12 @@ footer h3{color:#fff;font-size:16px}
 <div><svg viewBox="0 0 40 40"><rect x="4" y="8" width="32" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="10" y="14" width="20" height="12" fill="none" stroke="#d7322a" stroke-width="2"/><rect x="15" y="18" width="10" height="4" fill="none" stroke="#d7322a" stroke-width="2"/></svg><h3>Profile, pocket and drill</h3><p>Profiles stay on the waste side of every edge and hole, with tabs on flat edges. Adaptive clearing for deep cuts and pockets, dogbone and T-bone corners, and holes drilled or bored in a spiral.</p></div>
 <div><svg viewBox="0 0 40 40"><path d="M8 10 L20 32 L32 10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 10 L20 22 L26 10" fill="none" stroke="#d7322a" stroke-width="2"/></svg><h3>V-carve, inlay and form carve</h3><p>Lettering and shapes with a V-bit, matching V-bit inlays, and form carving with bull nose, round nose, ogee or cove bits.</p></div>
 <div><svg viewBox="0 0 40 40"><rect x="15" y="3" width="10" height="12" fill="currentColor"/><rect x="17" y="15" width="6" height="20" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M17 20l6 4M17 27l6 4" stroke="#d7322a" stroke-width="2"/></svg><h3>3D, two-sided and nesting</h3><p>3D roughing and finishing in parallel lines or waterline loops, two-sided jobs with dowel holes, and several copies nested on a sheet.</p></div>
-<div><svg viewBox="0 0 40 40"><path d="M4 28 Q12 10 20 22 T36 14" fill="none" stroke="#d7322a" stroke-width="2.5"/><rect x="4" y="30" width="32" height="5" fill="currentColor"/></svg><h3>Simulation you can trust</h3><p>Watch the bit carve the stock at real speed or up to 1000 times faster. On the author's own router, the run-time estimate came within about 1% of the stopwatch.</p></div>
+<div><svg viewBox="0 0 40 40"><path d="M4 28 Q12 10 20 22 T36 14" fill="none" stroke="#d7322a" stroke-width="2.5"/><rect x="4" y="30" width="32" height="5" fill="currentColor"/></svg><h3>See the cut before you make it</h3><p>Watch the bit carve the stock at real speed or up to 1000 times faster. On the author's own router, the run-time estimate came within about 1% of the stopwatch.</p></div>
 <div><svg viewBox="0 0 40 40"><rect x="6" y="5" width="22" height="30" rx="2" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M11 13h12M11 19h9M11 25h12" stroke="#d7322a" stroke-width="2"/><path d="M30 20h7M33 16l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2.5"/></svg><h3>Onshape, kept in step</h3><p>Paste a Part Studio link to import a part, or lay out several parts on a sheet. Refresh brings in design changes and keeps your operations on the same outlines.</p></div>
 <div><svg viewBox="0 0 40 40"><rect x="4" y="10" width="32" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="12" y="15" width="12" height="10" fill="none" stroke="#d7322a" stroke-width="2"/><path d="M28 20h6M31 17l3 3-3 3" fill="none" stroke="#d7322a" stroke-width="2"/></svg><h3>Your machines, set up in minutes</h3><p>Add a machine with a short setup: pick the controller, the working area and speeds, and paste its settings from gSender, UGS or ioSender. Each machine keeps its own bits. Drag the part around the stock right in the 3D view.</p></div>
 <div><svg viewBox="0 0 40 40"><rect x="15" y="3" width="10" height="12" fill="currentColor"/><rect x="17" y="15" width="6" height="20" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M17 20l6 4M17 27l6 4" stroke="#d7322a" stroke-width="2"/></svg><h3>Add a bit from its 3D model</h3><p>Open the maker's STEP or STL file for a bit and camshape reads its diameter, tip shape, flute length, flute count and cut direction, so there's nothing to measure or type in. A DXF outline works for form bits.</p></div>
-<div><svg viewBox="0 0 40 40"><circle cx="20" cy="22" r="14" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M20 22 L29 13" stroke="#d7322a" stroke-width="3" stroke-linecap="round"/></svg><h3>Beginner and Advanced modes</h3><p>New users start in Beginner mode, which hides settings like ramping, leads and stock to leave behind safe defaults. Switch to Advanced when you want them. Nothing changes when you switch.</p></div>
-<div><svg viewBox="0 0 40 40"><path d="M20 6v28M6 20h28" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="20" cy="20" r="6" fill="none" stroke="#d7322a" stroke-width="2"/></svg><h3>And plenty more</h3><p>Facing and chamfers, touch-plate probing, one file per tool for manual tool changes, undo, speeds and feeds that learn from "How did it cut?", 3D view controls like Onshape, SolidWorks, Fusion or Blender, and a light or dark look. New updates come out every two weeks. Don't see a feature you need? <a href="mailto:support@camshape.app?subject=camshape%20feature%20idea">Let us know!</a></p></div>
+<div><svg viewBox="0 0 40 40"><circle cx="20" cy="22" r="14" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M20 22 L29 13" stroke="#d7322a" stroke-width="3" stroke-linecap="round"/></svg><h3>Beginner and Advanced modes</h3><p>New users start in Beginner mode, which hides settings like ramping, leads and stock to leave behind sensible starting settings. Switch to Advanced when you want them. Nothing changes when you switch.</p></div>
+<div><svg viewBox="0 0 40 40"><path d="M20 6v28M6 20h28" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="20" cy="20" r="6" fill="none" stroke="#d7322a" stroke-width="2"/></svg><h3>And plenty more</h3><p>Facing and chamfers, touch-plate probing, one file per tool for manual tool changes, undo, speeds and feeds that learn from "How did it cut?", 3D view controls like Onshape, SolidWorks, Fusion or Blender, and a light or dark look. We aim for a new update every two weeks. Don't see a feature you need? <a href="mailto:support@camshape.app?subject=camshape%20feature%20idea">Let us know!</a></p></div>
 </div>
 </div></section>
 
@@ -215,14 +215,14 @@ footer h3{color:#fff;font-size:16px}
 <div><b>Open a part</b><span>STEP, STL, DXF or SVG, or an Onshape link. camshape picks which face goes down on the bed.</span></div>
 <div><b>Set up the stock</b><span>Machine, material, stock size, where the part sits and where zero is. Drag the part into place if you like.</span></div>
 <div><b>Press Shape it</b><span>camshape plans the whole job and explains each step. Change anything you like.</span></div>
-<div><b>Simulate and export</b><span>Watch the cut, then export G-code. Anything unsafe is blocked, with the reason, and the machine checklist takes you through the job.</span></div>
+<div><b>Simulate and export</b><span>Watch the cut, then export G-code. camshape checks the job and blocks the problems it can detect, with the reason. It can't catch everything, so air cut a new job first. The machine checklist takes you through it.</span></div>
 </div>
 </div></section>
 
 <section class="band" id="who"><div class="wrap">
 <h2>Made for your first cut and your thousandth</h2>
 <div class="auds">
-<div class="aud"><h3>Hobbyists</h3><p>Make parts without learning a CAM package. Plain words, a plan for every job, and checks that stop the expensive mistakes.</p></div>
+<div class="aud"><h3>Hobbyists</h3><p>Make parts without learning a CAM package. Plain words, a plan for every job, and checks that catch many common mistakes.</p></div>
 <div class="aud"><h3>Small shops</h3><p>Your own machines and tool libraries, a run-time estimate from your controller's real limits, and a checklist and setup sheet for every job.</p></div>
 <div class="aud"><h3>Professionals</h3><p>Adaptive clearing, 3D finishing, two-sided jobs, nesting and a tool-changer post when the work gets serious.</p></div>
 </div>
@@ -249,15 +249,15 @@ footer h3{color:#fff;font-size:16px}
 <p>camshape has a free version that stays free for good, with everything you need to take a part from model to G-code. Only the professional features cost money, from January 12, 2027. Until then, those are free for everyone too, from December 22.</p>
 <div class="plans tiers">
 <div class="plan"><div class="when">Free, forever</div><h3>camshape</h3><div class="price">$0</div><ul><li>Open Onshape parts and your own files</li><li>Profile, pocket, drill and facing cuts</li><li>Basic V-carving</li><li>Shape it, safety checks and simulation</li><li>G-code for every supported router and laser</li><li>Machine calibration</li><li>Feeds that learn from your cuts</li><li>Every update to the free version</li></ul></div>
-<div class="plan pro"><div class="when">Free in early access, paid from January 12</div><h3>camshape Pro</h3><div class="price">Everything free, plus</div><ul><li>Adaptive clearing</li><li>3D carving</li><li>Advanced V-carving and inlays</li><li>Nesting parts on a sheet</li><li>Two-sided jobs</li><li>Machines with tool changers</li></ul></div>
+<div class="plan pro"><div class="when">Free in early access, paid from January 12</div><h3>camshape Pro</h3><div class="price">Everything free, plus</div><ul><li>Adaptive clearing</li><li>3D carving</li><li>V-carving with an end mill clearing the floor</li><li>Inlays and form carving</li><li>Nesting parts on a sheet</li><li>Two-sided jobs</li><li>Automatic tool changes (jobs with 2 or more bits)</li></ul></div>
 </div>
 <h3 style="margin-top:44px">Pro plans</h3>
 <div class="plans">
-<div class="plan"><div class="when">From January 12, 2027</div><h3>Pro monthly</h3><div class="price">$14.99 <span>/ month</span></div><ul><li>One-month free trial</li><li>Then billed monthly</li><li>Cancel any time</li></ul></div>
-<div class="plan"><div class="when">From January 12, 2027</div><h3>Pro yearly</h3><div class="price">$129 <span>/ year</span></div><ul><li>One-month free trial</li><li>Then billed yearly</li><li>Cancel any time</li></ul></div>
+<div class="plan"><div class="when">From January 12, 2027</div><h3>Pro monthly</h3><div class="price">$14.99 <span>/ month</span></div><ul><li>One-month free trial, card needed</li><li>Then billed monthly until you cancel</li><li>Cancel any time</li></ul></div>
+<div class="plan"><div class="when">From January 12, 2027</div><h3>Pro yearly</h3><div class="price">$129 <span>/ year</span></div><ul><li>One-month free trial, card needed</li><li>Then billed yearly until you cancel</li><li>Cancel any time</li></ul></div>
 <div class="plan pro"><div class="when">Early adopters: $199 until April 12, 2027</div><h3>Pro lifetime</h3><div class="price">$399 <span>once</span></div><ul><li>$199 for early adopters from January 12 to April 12, 2027</li><li>Paid once, no renewals</li><li>Includes future Pro updates</li></ul></div>
 </div>
-<p class="small" style="margin:18px auto 0;max-width:62ch">Prices are in US dollars, and sales tax or VAT may be added at checkout. One Pro license covers one person on up to 3 computers. Orders are processed by Paddle, our merchant of record. See the <a href="terms/">terms of sale</a> and the <a href="refunds/">14-day refund policy</a>.</p>
+<p class="small" style="margin:18px auto 0;max-width:62ch">Prices are in US dollars. Tax may be added at checkout, depending on where you live; you see the full price before you pay. You're buying a license to use camshape Pro, not ownership of the software. It covers one person on up to 3 computers, and needs the internet now and then to check it. Orders are processed by Paddle, our merchant of record. See the <a href="terms/">terms of sale</a> and the <a href="refunds/">14-day refund policy</a>.</p>
 <p class="small" style="margin-top:12px">Beta testers, invited by email, get Pro free for life on up to 3 computers. Want to be one? Email <a href="mailto:support@camshape.app?subject=camshape%20beta%20tester">support@camshape.app</a> and tell us about your machine.</p>
 </div></section>
 
@@ -268,7 +268,7 @@ footer h3{color:#fff;font-size:16px}
 </div>
 <ul class="ticks">
 <li><b>Your work doesn't depend on us:</b> your projects are saved on your computer, and camshape writes standard G-code your machine runs with or without camshape.</li>
-<li><b>Updates in the open:</b> a new release every two weeks, each one listed with its date in the <a href="https://github.com/Anginkuat/camshape-releases/blob/main/CHANGELOG.md">changelog</a>.</li>
+<li><b>Updates in the open:</b> we aim for a new release every two weeks, each one listed with its date in the <a href="https://github.com/Anginkuat/camshape-releases/blob/main/CHANGELOG.md">changelog</a>.</li>
 <li><b>Tested on real machines:</b> every release passes hundreds of automated tests and runs on my own router and laser before it ships.</li>
 <li><b>A real company:</b> camshape is made by CAMSHAPE LLC in Utah, and <a href="mailto:support@camshape.app">support@camshape.app</a> comes straight to me.</li>
 <li><b>If camshape ever stops:</b> I'll release a final version that works without a license, so your copy keeps running.</li>
@@ -277,13 +277,14 @@ footer h3{color:#fff;font-size:16px}
 
 <section class="band center" id="download" style="background:var(--soft)"><div class="wrap">
 <h2>Download camshape</h2>
-<p>Version 0.4.2. It updates itself: when a new version is ready, Update ready appears at the top, and every update is signed and checked before it's installed.</p>
+<p>Version 0.4.4. It updates itself: when a new version is ready, Update ready appears at the top, and every update is signed and checked before it's installed.</p>
 <div class="phone-note"><p><b>On your phone?</b> camshape runs on Windows and Mac. Leave your email and we'll send you the download link to open on your computer.</p><a class="btn main" href="#signup-head">Email me the link</a></div>
 <div class="os">
 <div><b>Windows</b><span class="small">Windows 10 (April 2018 update or later) or 11, 64-bit</span><span class="small">The installer isn't code-signed yet, so the first time:</span><ol><li>Run the installer and accept the license agreement.</li><li>If Windows says it protected your PC, click More info, then Run anyway.</li></ol><a class="btn main dl" href="https://github.com/Anginkuat/camshape-releases/releases/latest">Download for Windows</a></div>
 <div><b>Mac</b><span class="small">macOS 11 Big Sur or later, Apple silicon or Intel</span><span class="small">The app isn't signed by Apple yet, so the first time:</span><ol><li>Drag camshape into Applications and open it. Close the message macOS shows.</li><li>Go to System Settings, Privacy &amp; Security, scroll down and click Open Anyway.</li></ol><a class="btn main dl" href="https://github.com/Anginkuat/camshape-releases/releases/latest">Download for Mac</a></div>
 </div>
-<p class="small" style="margin-top:18px">Needs 3D graphics with WebGL 2, which almost every computer from the last ten years has. Always air cut a new job first. <a href="known-issues/">Known issues</a> &middot; <a href="https://github.com/Anginkuat/camshape-releases/blob/main/CHANGELOG.md">What's changed</a></p>
+<p style="margin-top:18px"><b>Before you cut:</b> CNC machines and lasers can injure people and start fires, and any toolpath can be wrong. Check the simulation, air cut a new job first, and stay with the machine. You're responsible for what you run: see the <a href="https://github.com/Anginkuat/camshape-releases/blob/main/EULA.md">license agreement</a>.</p>
+<p class="small" style="margin-top:12px">Needs 3D graphics with WebGL 2, which almost every computer from the last ten years has. <a href="known-issues/">Known issues</a> &middot; <a href="https://github.com/Anginkuat/camshape-releases/blob/main/CHANGELOG.md">What's changed</a></p>
 </div></section>
 
 <section class="band" id="faq"><div class="wrap cols">
@@ -297,7 +298,7 @@ footer h3{color:#fff;font-size:16px}
 <input id="signup-email" type="email" name="email_address" placeholder="you@example.com" autocomplete="email" required>
 <button type="submit">Email me the link</button>
 </form>
-<p class="note" id="signup-note">We'll email you the download link to open on your computer. We'll only email you about camshape, never share your address, and every email has an unsubscribe link.</p>
+<p class="note" id="signup-note">We'll email you the download link to open on your computer, then camshape news now and then. We'll only email you about camshape, never share your address, and every email has an unsubscribe link.</p>
 </div>
 </div>
 <div>
@@ -306,12 +307,12 @@ footer h3{color:#fff;font-size:16px}
 <details><summary>Can I get a refund?</summary><p>Yes. You can get a full refund within 14 days of your first paid charge, a yearly renewal or a lifetime purchase, with no reason needed. See the <a href="refunds/">refund policy</a>.</p></details>
 <details><summary>Which machines does it work with?</summary><p>grblHAL and grbl 1.1 routers, FluidNC, Carbide Motion (Shapeoko, Nomad), Mach3 and Mach4, LinuxCNC, Masso, Onefinity and Buildbotics, Centroid Acorn, ShopBot, the Laguna SmartShop with its tool changer, and lasers on grblHAL. <a href="#machines">See which have run on a real machine.</a></p></details>
 <details><summary>Does it send G-code to my machine?</summary><p>No. It saves the G-code, and Save &amp; open in sender opens the file in the sender you already use, such as gSender, UGS or ioSender.</p></details>
-<details><summary>Do I need an account or the internet?</summary><p>No account. camshape works without the internet, and your jobs stay on your computer. It only goes online to check for updates when it starts, and when you import from Onshape. You can turn the update check off in Settings.</p></details>
+<details><summary>Do I need an account or the internet?</summary><p>No account. camshape works without the internet, and your jobs stay on your computer. It only goes online to check for updates when it starts, when you import from Onshape, and, if you use a Pro license, to check it from time to time. You can turn the update check off in Settings. Pro works offline for up to 30 days at a time, or up to a year with lifetime once you've had it for 30 days. See the <a href="privacy/">privacy policy</a>.</p></details>
 <details><summary>How does the Onshape import work?</summary><p>You make an Onshape API key with read permission, and it stays on your computer. Importing a part uses 2 of your account's yearly API calls and a refresh uses 1; camshape counts them for you.</p></details>
-<details><summary>Is there a Mac version?</summary><p>Yes. Version 0.4.2 runs on Windows and on Macs with Apple silicon or Intel.</p></details>
+<details><summary>Is there a Mac version?</summary><p>Yes. Version 0.4.4 runs on Windows and on Macs with Apple silicon or Intel.</p></details>
 <details><summary>Why does my computer warn me when I install it?</summary><p>The installers aren't code-signed by Microsoft or Apple yet, so Windows and macOS warn you the first time. The steps to get past it are <a href="#download">beside each download</a>.</p></details>
-<details><summary>How do I report a problem?</summary><p>Click Report a problem (the speech bubble at the top of camshape), say what happened and save the file, then email it to support@camshape.app. camshape never sends anything by itself, and your Onshape keys and links are left out.</p></details>
-<details><summary>Is it safe to use on a laser?</summary><p>camshape blocks materials that give off dangerous fumes and warns about ones that catch fire easily, but it can't see your machine. Run the framing file first, try new settings on scrap, use extraction, and stay with the laser while it runs.</p></details>
+<details><summary>How do I report a problem?</summary><p>Click Report a problem (the speech bubble at the top of camshape), say what happened and save the file, then email it to support@camshape.app. camshape never sends the file by itself. It includes a short summary of your job, such as the operation types and kind of machine, and your Onshape keys and links are left out.</p></details>
+<details><summary>Is it safe to use on a laser?</summary><p>No laser is completely safe. camshape blocks some materials known to be dangerous, such as PVC and ABS, if you pick the right material, and warns about ones that catch fire easily. It can't see your machine or what's really on it, and almost everything gives off harmful smoke when lasered. Run the framing file first, try new settings on scrap, always use extraction, and stay with the laser while it runs.</p></details>
 </div>
 </div></section>
 </main>
@@ -322,7 +323,7 @@ footer h3{color:#fff;font-size:16px}
 <div><h3>Help</h3><a href="guide/">Guide</a><a href="known-issues/">Known issues</a><a href="#faq">FAQ</a><a href="mailto:support@camshape.app">support@camshape.app</a></div>
 <div><h3>Company</h3><a href="https://www.instagram.com/camshape.app/">Instagram</a><a href="terms/">Terms of sale</a><a href="refunds/">Refund policy</a><a href="privacy/">Privacy policy</a><a href="https://github.com/Anginkuat/camshape-releases/blob/main/EULA.md">License agreement</a><a href="https://github.com/Anginkuat/camshape-releases/blob/main/THIRD-PARTY-NOTICES.md">Third-party notices</a></div>
 </div>
-<p class="legal">&copy; 2026 CAMSHAPE LLC. Onshape is a trademark of Onshape Inc. camshape is an independent product and is not affiliated with or endorsed by Onshape or PTC.</p>
+<p class="legal">&copy; 2026 CAMSHAPE LLC. Onshape is a trademark of Onshape Inc. camshape is an independent product and is not affiliated with or endorsed by Onshape or PTC. Other names belong to their owners.</p>
 </footer>
 <script>
 // On phones the menu wraps, so the sticky header is taller than the 76px gap that page links leave above where they land. Leave room for the real header height.

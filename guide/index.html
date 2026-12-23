@@ -70,7 +70,7 @@ header .links a:hover,header .links a[aria-current]{color:var(--ink)}
 </nav>
 <main class="doc">
 <h1>camshape guide</h1>
-<p>For camshape 0.4.2</p>
+<p>For camshape 0.4.4</p>
 <p class="intro">camshape is made to explain itself as you go, and most buttons tell you what they do when you hover over them. This guide is for when you want the whole picture: what each part of the app does, and how to get from a part to a finished job on your machine.</p>
 
 <h2 id="start">Getting started</h2>
@@ -135,7 +135,7 @@ header .links a:hover,header .links a[aria-current]{color:var(--ink)}
 </ul>
 
 <h2 id="shape">Shape it</h2>
-<p><span class="ui">✨ Shape it</span> plans the whole job from the part, your tools and your machine: holes and pockets first at their depth, the cut-out last with tabs so the part stays put, in a safe order. Each operation comes with a plain reason for the choice, and you get advice on holding the stock down.</p>
+<p><span class="ui">✨ Shape it</span> plans the whole job from the part, your tools and your machine: holes and pockets first at their depth, the cut-out last with tabs so the part stays put, in a sensible order. Each operation comes with a plain reason for the choice, and you get advice on holding the stock down.</p>
 <img src="../img/plan.jpg" alt="The job plan, with a reason next to every operation" loading="lazy">
 <p class="cap">Every operation comes with the reason for it.</p>
 <p>On a laser, Shape it cuts only outlines that go all the way through, and cuts the holes before the outside so the part doesn't move.</p>
@@ -207,7 +207,8 @@ header .links a:hover,header .links a[aria-current]{color:var(--ink)}
 <h2 id="export">Check and export</h2>
 <p>Before you export, camshape checks the job.</p>
 <ul>
-<li><strong>Export is blocked</strong> if a cut would go into the finished part or too deep into the spoilboard, or if two tools share a tool number. camshape tells you why.</li>
+<li><strong>Export is blocked</strong> if a profile, pocket, drill or 3D cut would go into the finished part, if a cut goes too deep into the spoilboard, or if two tools share a tool number. camshape tells you why. If you chose to cut inside the part, or flipped an outline, a cut into the part gives a warning instead.</li>
+<li><strong>It can't catch everything.</strong> The check on the finished part needs a 3D model, so a DXF or SVG job doesn't get it, and chamfers, facing, V-carves, inlays and form carving aren't checked against the part. Always look over the simulation.</li>
 <li><strong>Warnings</strong>, such as speeds and feeds outside your machine's limits, must be ticked off before you can export.</li>
 </ul>
 <p>Then press <span class="ui">Export G-code</span>. Options:</p>
@@ -264,11 +265,11 @@ header .links a:hover,header .links a[aria-current]{color:var(--ink)}
 <li><strong>Updates:</strong> camshape looks for a new version when it starts, and <span class="ui">Update ready</span> appears at the top when there is one. Every update is signed, and camshape installs it only if the signature checks out. You can turn this off, or check by hand.</li>
 <li><strong>About:</strong> the version, the license agreement and the third-party notices.</li>
 </ul>
-<p>camshape works without the internet and needs no account. It only goes online to check for updates and when you import from Onshape. See the <a href="../privacy/">privacy policy</a>.</p>
+<p>camshape works without the internet and needs no account. It only goes online to check for updates, when you import from Onshape and, if you use a Pro license, to check it from time to time. See the <a href="../privacy/">privacy policy</a>.</p>
 
 <h2 id="help">Problems and help</h2>
 <ul>
-<li><strong>Report a problem:</strong> click the speech bubble at the top, say what happened and save the file, then email it to <a href="mailto:support@camshape.app">support@camshape.app</a>. camshape never sends anything by itself. The file holds the app's version, the kind of computer and the last few errors. Your job goes in only if you tick the box, and your Onshape keys and links never do.</li>
+<li><strong>Report a problem:</strong> click the speech bubble at the top, say what happened and save the file, then email it to <a href="mailto:support@camshape.app">support@camshape.app</a>. camshape never sends anything by itself. The file holds the app's version, the kind of computer, the last few errors and a short summary of your job, such as its operation types and kind of machine. The job itself goes in only if you tick the box, and your Onshape keys and links never do.</li>
 <li><strong>If camshape crashes,</strong> a screen lets you save your project and report the problem.</li>
 <li><strong>Parts the wrong size:</strong> run the bit width test and size check under Calibrate.</li>
 <li><strong>The machine stops with a travel-limit alarm:</strong> the job needs more room than the machine has from where you set zero. The Machine checklist says how much.</li>

@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>camshape: known issues in 0.4.2</title>
-<meta name="description" content="Known problems in camshape 0.4.2, what 0.4.4 fixes, and how to work around them until then.">
+<title>camshape: known issues in 0.4.4</title>
+<meta name="description" content="Known problems in camshape 0.4.4, what it fixed from 0.4.2, and how to work around them.">
 <link rel="canonical" href="https://camshape.app/known-issues/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="camshape">
-<meta property="og:title" content="camshape: known issues in 0.4.2">
-<meta property="og:description" content="Known problems in camshape 0.4.2, what 0.4.4 fixes, and how to work around them until then.">
+<meta property="og:title" content="camshape: known issues in 0.4.4">
+<meta property="og:description" content="Known problems in camshape 0.4.4, what it fixed from 0.4.2, and how to work around them.">
 <meta property="og:url" content="https://camshape.app/known-issues/">
 <meta property="og:image" content="https://camshape.app/img/main.jpg">
 <meta property="og:image:width" content="1600">
@@ -22,32 +22,11 @@
 <body>
 <header><nav><a class="logo" href="/"><img src="/img/camshape-mark.svg" width="30" height="30" alt="">camshape</a></nav></header>
 <main class="doc">
-<h1>Known issues in camshape 0.4.2</h1>
+<h1>Known issues in camshape 0.4.4</h1>
 <p>Last updated: December 22, 2026</p>
-<p>Thanks for trying camshape early. We ran a big stress test with a lot of odd files, and it turned up some problems in 0.4.2, the version you can download now. Nothing here crashes camshape, and if a toolpath would cut into your part, camshape blocks the export. Most of these are fixed in 0.4.4, which will be out on or before Tuesday, December 29. camshape will offer it as an update. Until you have it, please look over the simulation before you run a job.</p>
-<h2>Found on December 21, fixed in 0.4.4</h2>
-<p>We found these with a test part after this page first went up. All four are fixed and will come in 0.4.4.</p>
-<ul>
-<li>A counterbore over a through slot isn't cut. Shape it keeps the slot as an island, so the pocket has no moves and says the tool is too big, but a smaller bit won't help, and the export isn't blocked. Take the slot's outline out of the pocket. Round through holes aren't affected.</li>
-<li>When the top edges of a part are rounded over, Shape it adds pieces of the top face to the Cut out, and the export is blocked because the bit would cut into the part. Take those top-face outlines out of the Cut out.</li>
-<li>3D finishing with Parallel or Both can nick the top edge of an upright wall, like the side of a counterbore, and the export is blocked. Use Waterline for that finish.</li>
-<li>When the stock is the same size as the part, 3D finishing can't reach the bottom of a rounded outside edge and leaves up to about 3 mm there, with no warning. Make the stock at least one bit diameter longer and wider than the part.</li>
-</ul>
-<h2>Fixed in 0.4.4, with a workaround until then</h2>
-<ul>
-<li>SVG rounded rectangles come in with square corners. Convert the shape to a path before you export.</li>
-<li>Some SVG optimizers write arcs in a compressed way that camshape reads wrong, so a circle can come in as the wrong curve. Export again without optimizing the path data.</li>
-<li>Hidden shapes and hidden layers in an SVG still get imported and cut. Delete anything you don't want cut.</li>
-<li>SVG clones, nested drawings, sizes in cm or %, stretched pages and small drawings scaled up a lot can come in at the wrong size, place or shape. Check the size and the shapes after import.</li>
-<li>A shape drawn twice, like a fill and an outline, gets cut twice, and an outline with a tiny gap gets left out.</li>
-<li>3D roughing can leave almost a full step down above a flat floor, and the finishing bit then takes that in one pass. Use a smaller step down on roughing.</li>
-<li>3D cuts can leave a strip of material along a straight wall that has a sloped top edge. Check for it in the simulation.</li>
-<li>Shape it skips steps along the outside edge of a part and sloped or curved faces without telling you. In 0.4.4 it tells you what it left, but you still add those cuts yourself (see below).</li>
-<li>STL tops can look rippled in the 3D view. That's only the shading, and the toolpaths are fine.</li>
-<li>An STL with a few extra bytes at the end won't open, a damaged STL just says it isn't an STL file, and an empty STEP file shows a size of -Infinity.</li>
-<li>Shapes under about 2 mm can be taken for holes.</li>
-</ul>
-<h2>Still open after 0.4.4</h2>
+<p>Thanks for trying camshape early. A big stress test with a lot of odd files turned up some problems in 0.4.2. Most are fixed in 0.4.4, which is out now: camshape offers it as an update, or you can <a href="https://github.com/Anginkuat/camshape-releases/releases/latest">download it</a>. The fixed ones are listed below with workarounds, in case you're still on 0.4.2.</p>
+<p>camshape blocks many bad cuts, but it can't catch everything, so always look over the simulation and air cut a new job first.</p>
+<h2>Still open in 0.4.4</h2>
 <ul>
 <li>Steps along the outside edge of a part and sloped or curved faces aren't cut by Shape it. Add a pocket, profile or 3D rough / finish for them by hand.</li>
 <li>A hole with the thread modeled in is never made. Model it at the tap drill size, or add the hole by hand.</li>
@@ -56,6 +35,27 @@
 <li>A part tilted even half a degree gets stood on its edge, and a hollow part gets stood on its end. Set which way is up by hand.</li>
 <li>3MF files can't be opened yet. Use STEP or STL.</li>
 <li>A 0.3 mm wall between two pockets gets no warning, a coarse curve can be reported as square inside corners, and very large parts are slow to plan.</li>
+</ul>
+<h2>Fixed in 0.4.4: found on December 21</h2>
+<ul>
+<li>A counterbore over a through slot isn't cut. Shape it keeps the slot as an island, so the pocket has no moves and says the tool is too big, but a smaller bit won't help, and the export isn't blocked. Take the slot's outline out of the pocket. Round through holes aren't affected.</li>
+<li>When the top edges of a part are rounded over, Shape it adds pieces of the top face to the Cut out, and the export is blocked because the bit would cut into the part. Take those top-face outlines out of the Cut out.</li>
+<li>3D finishing with Parallel or Both can nick the top edge of an upright wall, like the side of a counterbore, and the export is blocked. Use Waterline for that finish.</li>
+<li>When the stock is the same size as the part, 3D finishing can't reach the bottom of a rounded outside edge and leaves up to about 3 mm there, with no warning. Make the stock at least one bit diameter longer and wider than the part.</li>
+</ul>
+<h2>Fixed in 0.4.4: found in the stress test</h2>
+<ul>
+<li>SVG rounded rectangles come in with square corners. Convert the shape to a path before you export.</li>
+<li>Some SVG optimizers write arcs in a compressed way that camshape reads wrong, so a circle can come in as the wrong curve. Export again without optimizing the path data.</li>
+<li>Hidden shapes and hidden layers in an SVG still get imported and cut. Delete anything you don't want cut.</li>
+<li>SVG clones, nested drawings, sizes in cm or %, stretched pages and small drawings scaled up a lot can come in at the wrong size, place or shape. Check the size and the shapes after import.</li>
+<li>A shape drawn twice, like a fill and an outline, gets cut twice, and an outline with a tiny gap gets left out.</li>
+<li>3D roughing can leave almost a full step down above a flat floor, and the finishing bit then takes that in one pass. Use a smaller step down on roughing.</li>
+<li>3D cuts can leave a strip of material along a straight wall that has a sloped top edge. Check for it in the simulation.</li>
+<li>Shape it skips steps along the outside edge of a part and sloped or curved faces without telling you. In 0.4.4 it tells you what it left, but you still add those cuts yourself (see above).</li>
+<li>STL tops can look rippled in the 3D view. That's only the shading, and the toolpaths are fine.</li>
+<li>An STL with a few extra bytes at the end won't open, a damaged STL just says it isn't an STL file, and an empty STEP file shows a size of -Infinity.</li>
+<li>Shapes under about 2 mm can be taken for holes.</li>
 </ul>
 <p>If you run into any of these or anything else, email the file and a screenshot to <a href="mailto:support@camshape.app">support@camshape.app</a>. Thanks!</p>
 </main>
