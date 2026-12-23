@@ -16,6 +16,48 @@
 <meta property="og:image:height" content="1000">
 <meta property="og:image:alt" content="camshape with a part and its toolpaths in 3D">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Organization",
+ "@id": "https://camshape.app/#organization",
+ "name": "camshape",
+ "legalName": "CAMSHAPE LLC",
+ "url": "https://camshape.app/",
+ "logo": "https://camshape.app/img/camshape-mark.svg",
+ "email": "support@camshape.app",
+ "sameAs": [
+  "https://www.instagram.com/camshape.app/",
+  "https://github.com/Anginkuat/camshape-releases"
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "camshape guide: CAM for CNC routers and lasers, step by step",
+ "description": "How to use camshape: install it, open a part, set up the stock, plan the job with Shape it, simulate, export G-code and run it on a CNC router or laser.",
+ "url": "https://camshape.app/guide/",
+ "mainEntityOfPage": "https://camshape.app/guide/",
+ "image": "https://camshape.app/img/main.jpg",
+ "author": {
+  "@type": "Organization",
+  "@id": "https://camshape.app/#organization",
+  "name": "camshape",
+  "url": "https://camshape.app/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://camshape.app/#organization",
+  "name": "camshape",
+  "url": "https://camshape.app/"
+ },
+ "datePublished": "2026-12-16",
+ "dateModified": "2026-12-22",
+ "inLanguage": "en"
+}
+</script>
 <link rel="icon" href="../img/camshape-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../page.css">
 <style>
@@ -92,7 +134,7 @@ header .links a:hover,header .links a[aria-current]{color:var(--ink)}
 <p>The rest of this guide goes through each of those steps in more detail.</p>
 
 <h2 id="screen">Around the screen</h2>
-<img src="../img/main.jpg" alt="camshape with a part open: Setup and Operations on the left, the 3D view on the right" loading="lazy">
+<picture><source type="image/webp" srcset="../img/main-800.webp 800w, ../img/main.webp 1600w" sizes="(max-width: 860px) 90vw, 760px"><img src="../img/main.jpg" srcset="../img/main-800.jpg 800w, ../img/main.jpg 1600w" sizes="(max-width: 860px) 90vw, 760px" width="1600" height="1000" alt="camshape with a part open: Setup and Operations on the left, the 3D view on the right" loading="lazy"></picture>
 <p class="cap">The sample part with its toolpaths.</p>
 <ul>
 <li><strong>The top bar</strong> has opening and saving, <span class="ui">Report a problem</span> (the speech bubble), <span class="ui">Settings</span> (the gear) and, when a new version is ready, <span class="ui">Update ready</span>.</li>
@@ -136,7 +178,7 @@ header .links a:hover,header .links a[aria-current]{color:var(--ink)}
 
 <h2 id="shape">Shape it</h2>
 <p><span class="ui">✨ Shape it</span> plans the whole job from the part, your tools and your machine: holes and pockets first at their depth, the cut-out last with tabs so the part stays put, in a sensible order. Each operation comes with a plain reason for the choice, and you get advice on holding the stock down.</p>
-<img src="../img/plan.jpg" alt="The job plan, with a reason next to every operation" loading="lazy">
+<picture><source type="image/webp" srcset="../img/plan-800.webp 800w, ../img/plan.webp 1600w" sizes="(max-width: 860px) 90vw, 760px"><img src="../img/plan.jpg" srcset="../img/plan-800.jpg 800w, ../img/plan.jpg 1600w" sizes="(max-width: 860px) 90vw, 760px" width="1600" height="1000" alt="The job plan, with a reason next to every operation" loading="lazy"></picture>
 <p class="cap">Every operation comes with the reason for it.</p>
 <p>On a laser, Shape it cuts only outlines that go all the way through, and cuts the holes before the outside so the part doesn't move.</p>
 <div class="box"><p>Shape it is a starting point, not a guarantee. Look over every operation before you cut.</p></div>
@@ -173,7 +215,7 @@ header .links a:hover,header .links a[aria-current]{color:var(--ink)}
 
 <h2 id="laser">Laser jobs</h2>
 <p>Pick a laser as the machine under Setup, and the operations, settings and checks change to suit it.</p>
-<img src="../img/laser.jpg" alt="A plywood coaster set up for a diode laser, with a fill engrave and a cut-out" loading="lazy">
+<picture><source type="image/webp" srcset="../img/laser-800.webp 800w, ../img/laser.webp 1600w" sizes="(max-width: 860px) 90vw, 760px"><img src="../img/laser.jpg" srcset="../img/laser-800.jpg 800w, ../img/laser.jpg 1600w" sizes="(max-width: 860px) 90vw, 760px" width="1600" height="1000" alt="A plywood coaster set up for a diode laser, with a fill engrave and a cut-out" loading="lazy"></picture>
 <h3>Set up your laser</h3>
 <p>Under <span class="ui">Machines…</span>, tell camshape about your laser. Its automatic settings are worked out from these.</p>
 <ul>
@@ -200,7 +242,7 @@ header .links a:hover,header .links a[aria-current]{color:var(--ink)}
 <p>If the left and right edges of a fill come out jagged, run the scan offset test under Calibrate. When a setting works, save it, and new operations on that material and thickness start with it. <span class="ui">Use my saved setting</span> brings it back.</p>
 
 <h2 id="simulate">Simulate</h2>
-<img src="../img/simulate.jpg" alt="The simulation partway through the job" loading="lazy">
+<picture><source type="image/webp" srcset="../img/simulate-800.webp 800w, ../img/simulate.webp 1600w" sizes="(max-width: 860px) 90vw, 760px"><img src="../img/simulate.jpg" srcset="../img/simulate-800.jpg 800w, ../img/simulate.jpg 1600w" sizes="(max-width: 860px) 90vw, 760px" width="1600" height="1000" alt="The simulation partway through the job" loading="lazy"></picture>
 <p class="cap">The simulation carves a model of the stock.</p>
 <p>Press <span class="ui">Simulate</span> to watch the bit carve a model of your stock, at real speed or up to 1000 times faster, so you can see what will be left. The run time is worked out from your machine's own speed and acceleration settings.</p>
 
@@ -222,7 +264,7 @@ header .links a:hover,header .links a[aria-current]{color:var(--ink)}
 
 <h2 id="machine">At the machine</h2>
 <p><span class="ui">Machine checklist</span> walks you through the job step by step, worked out from your project. <span class="ui">Setup sheet</span> prints the same on one page.</p>
-<img src="../img/checklist.jpg" alt="The Machine checklist, step by step" loading="lazy">
+<picture><source type="image/webp" srcset="../img/checklist-800.webp 800w, ../img/checklist.webp 1600w" sizes="(max-width: 860px) 90vw, 760px"><img src="../img/checklist.jpg" srcset="../img/checklist-800.jpg 800w, ../img/checklist.jpg 1600w" sizes="(max-width: 860px) 90vw, 760px" width="1600" height="1000" alt="The Machine checklist, step by step" loading="lazy"></picture>
 <p class="cap">The Machine checklist.</p>
 <p>For a router it covers getting and measuring the stock, holding it down clear of the cuts, putting in each bit and how far it must stick out, setting zero, the air cut, starting the job and each tool change. For a laser it covers placing the material, air assist and extraction, focusing, framing the job and staying with it.</p>
 <ul>
@@ -254,7 +296,7 @@ header .links a:hover,header .links a[aria-current]{color:var(--ink)}
 <li><strong>Top speed test</strong> and <strong>Acceleration test</strong> (grblHAL routers): run an axis in the air, faster and faster, to find how fast your machine can go without skipping steps.</li>
 <li><strong>Power and speed grid</strong>, <strong>Kerf test</strong> and <strong>Scan offset test</strong> for the laser.</li>
 </ul>
-<img src="../img/calibrate.jpg" alt="Calibrate: the top speed test" loading="lazy">
+<picture><source type="image/webp" srcset="../img/calibrate-800.webp 800w, ../img/calibrate.webp 1600w" sizes="(max-width: 860px) 90vw, 760px"><img src="../img/calibrate.jpg" srcset="../img/calibrate-800.jpg 800w, ../img/calibrate.jpg 1600w" sizes="(max-width: 860px) 90vw, 760px" width="1600" height="1000" alt="Calibrate: the top speed test" loading="lazy"></picture>
 <p class="cap">The top speed test.</p>
 
 <h2 id="settings">Settings and updates</h2>

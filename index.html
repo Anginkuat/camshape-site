@@ -4,18 +4,34 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>camshape: free CAM software for CNC routers and lasers</title>
-<meta name="description" content="Free desktop CAM for CNC routers and lasers on Windows and Mac. Open an Onshape part or a STEP, STL, DXF or SVG file, press Shape it, simulate and export G-code.">
+<meta name="description" content="Free desktop CAM for CNC routers and lasers on Windows and Mac. Open an Onshape, STEP, STL, DXF or SVG part, press Shape it, simulate and export G-code.">
 <link rel="canonical" href="https://camshape.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="camshape">
 <meta property="og:title" content="camshape: free CAM software for CNC routers and lasers">
-<meta property="og:description" content="Free desktop CAM for CNC routers and lasers on Windows and Mac. Open an Onshape part or a STEP, STL, DXF or SVG file, press Shape it, simulate and export G-code.">
+<meta property="og:description" content="Free desktop CAM for CNC routers and lasers on Windows and Mac. Open an Onshape, STEP, STL, DXF or SVG part, press Shape it, simulate and export G-code.">
 <meta property="og:url" content="https://camshape.app/">
 <meta property="og:image" content="https://camshape.app/img/main.jpg">
 <meta property="og:image:width" content="1600">
 <meta property="og:image:height" content="1000">
 <meta property="og:image:alt" content="camshape with a part and its toolpaths in 3D">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Organization",
+ "@id": "https://camshape.app/#organization",
+ "name": "camshape",
+ "legalName": "CAMSHAPE LLC",
+ "url": "https://camshape.app/",
+ "logo": "https://camshape.app/img/camshape-mark.svg",
+ "email": "support@camshape.app",
+ "sameAs": [
+  "https://www.instagram.com/camshape.app/",
+  "https://github.com/Anginkuat/camshape-releases"
+ ]
+}
+</script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -37,9 +53,9 @@
  ],
  "publisher": {
   "@type": "Organization",
-  "name": "CAMSHAPE LLC",
-  "url": "https://camshape.app/",
-  "email": "support@camshape.app"
+  "@id": "https://camshape.app/#organization",
+  "name": "camshape",
+  "url": "https://camshape.app/"
  }
 }
 </script>
@@ -269,7 +285,7 @@ footer h3{color:#fff;font-size:16px}
 <p class="small"><b>N beta testers</b> are running camshape on real machines: FoxAlien 3020, Laguna SmartShop, ...</p>
 Only use machine names or avatars with each tester's permission. -->
 <figure class="shot">
-<img src="img/main.jpg" srcset="img/main-800.jpg 800w, img/main.jpg 1600w" sizes="(max-width: 1030px) 92vw, 980px" width="1600" height="1000" alt="camshape in dark mode with the built-in sample part: the part and stock panel on the left, the part and its toolpaths in 3D in the middle, and the settings for a bore operation on the right" loading="eager">
+<picture><source type="image/webp" srcset="img/main-800.webp 800w, img/main.webp 1600w" sizes="(max-width: 1030px) 92vw, 980px"><img src="img/main.jpg" srcset="img/main-800.jpg 800w, img/main.jpg 1600w" sizes="(max-width: 1030px) 92vw, 980px" width="1600" height="1000" alt="camshape in dark mode with the built-in sample part: the part and stock panel on the left, the part and its toolpaths in 3D in the middle, and the settings for a bore operation on the right" loading="eager"></picture>
 <figcaption class="small" style="margin-top:10px">The built-in sample part, ready to export.</figcaption>
 </figure>
 <!-- AUDIT D1.5 (desired-result visualization): waiting on a photo from Rhys of a finished part cut with camshape G-code (no text on the photo). Add it beside the screenshot, for example:
@@ -285,9 +301,9 @@ Only use machine names or avatars with each tester's permission. -->
 <div><b>Cut</b><h3>Help at the machine</h3><p>A step-by-step machine checklist, a printable setup sheet, and calibration cuts that make parts come out the right size.</p></div>
 </div>
 <div class="shots">
-<figure><img src="img/plan.jpg" srcset="img/plan-800.jpg 800w, img/plan.jpg 1600w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 45vw, 360px" width="1600" height="1000" alt="The job plan from Shape it: each operation with a plain-English reason" loading="lazy"><figcaption class="small">Shape it's plan, with a reason for every step.</figcaption></figure>
-<figure><img src="img/simulate.jpg" srcset="img/simulate-800.jpg 800w, img/simulate.jpg 1600w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 45vw, 360px" width="1600" height="1000" alt="The simulation partway through the job, with the bit cutting the stock" loading="lazy"><figcaption class="small">The simulation carves the stock as the bit will.</figcaption></figure>
-<figure><img src="img/checklist.jpg" srcset="img/checklist-800.jpg 800w, img/checklist.jpg 1600w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 45vw, 360px" width="1600" height="1000" alt="The machine checklist, step by step at the machine" loading="lazy"><figcaption class="small">The machine checklist walks you through the job.</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="img/plan-800.webp 800w, img/plan.webp 1600w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 45vw, 360px"><img src="img/plan.jpg" srcset="img/plan-800.jpg 800w, img/plan.jpg 1600w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 45vw, 360px" width="1600" height="1000" alt="The job plan from Shape it: each operation with a plain-English reason" loading="lazy"></picture><figcaption class="small">Shape it's plan, with a reason for every step.</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="img/simulate-800.webp 800w, img/simulate.webp 1600w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 45vw, 360px"><img src="img/simulate.jpg" srcset="img/simulate-800.jpg 800w, img/simulate.jpg 1600w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 45vw, 360px" width="1600" height="1000" alt="The simulation partway through the job, with the bit cutting the stock" loading="lazy"></picture><figcaption class="small">The simulation carves the stock as the bit will.</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="img/checklist-800.webp 800w, img/checklist.webp 1600w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 45vw, 360px"><img src="img/checklist.jpg" srcset="img/checklist-800.jpg 800w, img/checklist.jpg 1600w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 45vw, 360px" width="1600" height="1000" alt="The machine checklist, step by step at the machine" loading="lazy"></picture><figcaption class="small">The machine checklist walks you through the job.</figcaption></figure>
 </div>
 </div></section>
 
@@ -311,7 +327,7 @@ Only use machine names or avatars with each tester's permission. -->
 <h2>A laser that knows the material</h2>
 <p>Tell camshape what laser you have and what's under it, and it works out the rest. The same parts, the same Shape it button, the same checks.</p>
 <figure class="shot">
-<img src="img/laser.jpg" srcset="img/laser-800.jpg 800w, img/laser.jpg 1600w" sizes="(max-width: 1030px) 92vw, 980px" width="1600" height="1000" alt="camshape set up for a diode laser on 3 mm plywood: a coaster with mountains and a sun to fill engrave and an outline to cut out, with the engraving's power and speed worked out on the right" loading="lazy">
+<picture><source type="image/webp" srcset="img/laser-800.webp 800w, img/laser.webp 1600w" sizes="(max-width: 1030px) 92vw, 980px"><img src="img/laser.jpg" srcset="img/laser-800.jpg 800w, img/laser.jpg 1600w" sizes="(max-width: 1030px) 92vw, 980px" width="1600" height="1000" alt="camshape set up for a diode laser on 3 mm plywood: a coaster with mountains and a sun to fill engrave and an outline to cut out, with the engraving's power and speed worked out on the right" loading="lazy"></picture>
 <figcaption class="small" style="margin-top:10px">A plywood coaster on a diode laser, with power and speed worked out for you.</figcaption>
 </figure>
 <div class="feat">
@@ -413,7 +429,7 @@ Only use machine names or avatars with each tester's permission. -->
 <h2>Built to last</h2>
 <p>I build camshape and use it in my own shop every week. Here's what that means for you:</p>
 <!-- AUDIT D3.3 (founder-led trust): waiting on Rhys's OK to show his name, a photo and a link. Then add here, for example:
-<div class="founder"><img src="img/founder.jpg" width="96" height="96" alt="NAME in the shop" style="border-radius:50%"><p><b>NAME</b>, maker of camshape<br><a href="LINK">LinkedIn or forum profile</a></p></div>
+<div class="founder"><picture><source type="image/webp" srcset="img/founder-800.webp 800w, img/founder.webp 1600w" sizes="(max-width: 860px) 90vw, 760px"><img src="img/founder.jpg" srcset="img/founder-800.jpg 800w, img/founder.jpg 1600w" sizes="(max-width: 860px) 90vw, 760px" width="1600" height="1000" width="96" height="96" alt="NAME in the shop" style="border-radius:50%"></picture><p><b>NAME</b>, maker of camshape<br><a href="LINK">LinkedIn or forum profile</a></p></div>
 and add the name to the footer line: "&copy; 2026 CAMSHAPE LLC, made by NAME." -->
 </div>
 <ul class="ticks">
