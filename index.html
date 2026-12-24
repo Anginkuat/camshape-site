@@ -99,6 +99,14 @@
   },
   {
    "@type": "Question",
+   "name": "Does it work with milling machines?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not yet. camshape is built for CNC routers cutting wood, plastics and sheet goods. Metal-cutting mills need things it doesn't do yet, like vise setups, drilling and tapping cycles, coolant, and Haas or Fanuc G-code. Mill support is on the roadmap. If you run a mill and would like to help test it later, email support@camshape.app."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Does it send G-code to my machine?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -372,7 +380,7 @@ Only use machine names or avatars with each tester's permission. -->
 <div class="aud"><h3>Small shops</h3><p>Stay lean: pay for the features you use, not a whole CAM suite. Your own machines and tool libraries, a run-time estimate from your controller's real limits, and a checklist and setup sheet for every job.</p></div>
 <div class="aud"><h3>Professionals</h3><p>Adaptive clearing, 3D finishing, two-sided jobs, nesting and a tool-changer post when the work gets serious.</p></div>
 </div>
-<p class="notfor">camshape doesn't support 4- and 5-axis machines yet. If your machine has a price tag in the six figures, check in with us in six months.</p>
+<p class="notfor">camshape is built for CNC routers and lasers. Metal-cutting milling machines (such as a Haas, a Tormach or a converted benchtop mill) and 4- and 5-axis machines aren't supported yet. Mills are on the roadmap. If your machine has a price tag in the six figures, check in with us in six months.</p>
 </div></section>
 
 <!-- AUDIT D3.2 (story proof): waiting on three real beta-tester quotes. Ask testers for one line with their first name, machine and a specific outcome, and their OK to publish. Then add this section here:
@@ -486,6 +494,7 @@ and add the name to the footer line: "&copy; 2026 CAMSHAPE LLC, made by NAME." -
 <details><summary>What if camshape stops?</summary><p>Your projects and G-code are saved on your computer, and the G-code runs on your machine with or without camshape. If camshape ever stops, I'll release a final version that works without a license, so your copy keeps running. <a href="#built-to-last">See Built to last.</a></p></details>
 <details><summary>Can I get a refund?</summary><p>Yes. You can get a full refund within 14 days of your first paid charge, a yearly renewal or a lifetime purchase, with no reason needed. See the <a href="refunds/">refund policy</a>.</p></details>
 <details><summary>Which machines does it work with?</summary><p>grblHAL and grbl 1.1 routers, FluidNC, Carbide Motion (Shapeoko, Nomad), Mach3 and Mach4, LinuxCNC, Masso, Onefinity and Buildbotics, Centroid Acorn, ShopBot, the Laguna SmartShop with its tool changer, and lasers on grblHAL. <a href="#machines">See which have run on a real machine.</a></p></details>
+<details><summary>Does it work with milling machines?</summary><p>Not yet. camshape is built for CNC routers cutting wood, plastics and sheet goods. Metal-cutting mills need things it doesn't do yet, like vise setups, drilling and tapping cycles, coolant, and Haas or Fanuc G-code. Mill support is on the roadmap. If you run a mill and would like to help test it later, email <a href="mailto:support@camshape.app">support@camshape.app</a>.</p></details>
 <details><summary>Does it send G-code to my machine?</summary><p>No. It saves the G-code, and Save &amp; open in sender opens the file in the sender you already use, such as gSender, UGS or ioSender.</p></details>
 <details><summary>Do I need an account or the internet?</summary><p>No account. camshape works without the internet, and your jobs stay on your computer. It only goes online to check for updates when it starts, when you import from Onshape, and, if you use a Pro license, to check it from time to time. You can turn the update check off in Settings. Pro works offline for up to 30 days at a time, or up to a year with lifetime once you've had it for 30 days. See the <a href="privacy/">privacy policy</a>.</p></details>
 <details><summary>How does the Onshape import work?</summary><p>You make an Onshape API key with read permission, and it stays on your computer. Importing a part uses 2 of your account's yearly API calls and a refresh uses 1; camshape counts them for you.</p></details>

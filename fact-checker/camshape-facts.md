@@ -51,6 +51,8 @@ any other metal.
 
 ## Routers
 
+- camshape is for CNC routers and lasers. It does not support metal-cutting milling machines (Haas, Tormach,
+  benchtop mills) or 4- and 5-axis machines yet. Never write that it does; "mills are on the roadmap" is fine.
 - Export is blocked when a cut goes too deep into the spoilboard, when a profile, pocket, drill or 3D cut
   would go into the finished part (this needs a 3D model, so not DXF or SVG), and when two tools share a number.
 - Chamfers, facing, V-carves, inlays and form carving are not checked against the part.
