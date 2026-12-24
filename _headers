@@ -1,11 +1,24 @@
-# Security headers for Cloudflare Pages or Netlify. GitHub Pages, where the site is hosted now,
-# ignores this file and can't send headers of its own, so nothing here is active yet.
-# The Content-Security-Policy starts as Report-Only: it blocks nothing, and the browser console
-# lists what it would have blocked. After a clean week, rename it to Content-Security-Policy.
-# Add Paddle's hosts to it before the checkout goes on the site.
+# Security headers, read by Cloudflare Pages. GitHub Pages, where the site is hosted now, ignores this
+# file and can't send headers, so nothing here is active until the site moves to Cloudflare Pages.
+#
+# The Content-Security-Policy starts as Report-Only: it blocks nothing, and the browser's console lists
+# anything it would have blocked. Nothing collects reports, on purpose: an endpoint would be one more
+# thing that receives visitors' data. Check the console on each kind of page instead (home, guide,
+# known issues, privacy, terms, refunds, a vs page, the blog and a post, a 404, a short link like /i).
+# When it's clean, rename the header to Content-Security-Policy.
+#
+# Every outside source the pages use today, and why:
+#   esm.sh                        loads the HeyCatch SDK (script)
+#   in.heycatch.ai                where HeyCatch sends visits and clicks (connect)
+#   static.cloudflareinsights.com Cloudflare Web Analytics script (script)
+#   cloudflareinsights.com        where Web Analytics sends page views (connect)
+#   app.kit.com                   the email sign-up form (connect and form-action)
+# Keep this list in step with the privacy policy. When the thanks-page branch merges, add
+# https://api.camshape.app to connect-src (its license-key lookup). Add Paddle's hosts before a checkout
+# goes on the site.
 /*
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
-  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://esm.sh; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://app.kit.com https://in.heycatch.ai; form-action 'self' https://app.kit.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' https://esm.sh https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' https://in.heycatch.ai https://cloudflareinsights.com https://app.kit.com; form-action 'self' https://app.kit.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
