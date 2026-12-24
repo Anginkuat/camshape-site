@@ -55,7 +55,7 @@
   "url": "https://camshape.app/"
  },
  "datePublished": "2026-12-22T21:55:07-07:00",
- "dateModified": "2026-12-23T23:30:00-07:00",
+ "dateModified": "2026-12-24T00:30:00-07:00",
  "inLanguage": "en"
 }
 </script>
@@ -170,7 +170,7 @@ analytics.init({
 <h3>Price</h3>
 <div class="pair">
 <div class="side us"><span class="who">camshape</span><b>Free for any use</b><p>Free version, free for good, for any use. Pro from January 12, 2027: $14.99 a month, $129 a year, or $399 once ($199 for early adopters until April 12, 2027).</p></div>
-<div class="side them"><span class="who">Fusion</span><b>Free for personal use</b><p>Free for personal, non-commercial use for people earning under $1,000 a year from it, with limited CAM. Paid Fusion is $85 a month or $680 a year.</p></div>
+<div class="side them"><span class="who">Fusion</span><b>Free for personal use</b><p>Free for personal, non-commercial use for people earning under $1,000 a year from it, with limited CAM (<a href="https://www.autodesk.com/products/fusion-360/personal">Autodesk: Fusion for personal use</a>). Paid Fusion is $85 a month or $680 a year, as of December 2026 (<a href="https://www.autodesk.com/products/fusion-360/buy">Autodesk: buy Fusion</a>).</p></div>
 </div>
 </div>
 <div class="row">
@@ -205,7 +205,7 @@ analytics.init({
 <h3>Tool changes and rapids</h3>
 <div class="pair">
 <div class="side us"><span class="who">camshape</span><b>Tool changes in Pro</b><p>Automatic tool changes are in Pro.</p></div>
-<div class="side them"><span class="who">Fusion</span><b>Paid Fusion only</b><p>Automatic tool changes and rapid moves are only in paid Fusion.</p></div>
+<div class="side them"><span class="who">Fusion</span><b>Paid Fusion only</b><p>Automatic tool changes and rapid moves are only in paid Fusion (<a href="https://help.autodesk.com/view/fusion360/ENU/?caas=caas%2Fsfdcarticles%2Fsfdcarticles%2FFusion-360-Free-License-Changes.html">Autodesk help: personal use changes</a>).</p></div>
 </div>
 </div>
 </div>
@@ -220,7 +220,7 @@ analytics.init({
 <ol class="steps">
 <li><b>Your designs</b><span>Export parts from Fusion as STEP and open them in camshape. If you also use Onshape, paste a Part Studio link instead.</span></li>
 <li><b>Your bits</b><span>Fusion&#x27;s tool library doesn&#x27;t come across yet. We&#x27;re working on importing tool libraries from other programs. Until then, you add each bit once per machine in camshape, by typing the sizes off the packaging or by opening the maker&#x27;s STEP, STL or DXF file for it.</span></li>
-<li><b>Your machine</b><span>Pick your controller when you add the machine, and paste its settings from gSender, UGS or ioSender. camshape writes rapid moves and, in Pro, automatic tool changes.</span></li>
+<li><b>Your machine</b><span>Pick your controller when you add the machine, and paste its settings (the <a href="https://github.com/gnea/grbl/wiki/Grbl-v1.1-Configuration">grbl <kbd>$$</kbd> list</a>) from gSender, UGS or ioSender. camshape writes rapid moves and, in Pro, automatic tool changes.</span></li>
 </ol>
 <h2>What does a first job look like in camshape?</h2>
 <p>Say you've designed a cabinet side panel with two shelf-pin rows and a handle pocket in Fusion and exported it as a STEP file. Open the file in camshape and set the size of your sheet. Press Shape it: camshape drills the holes and cuts the pocket first, then cuts the panel out last with tabs, and gives a plain reason for each step. Watch the simulation at real speed or up to 1000 times faster. Before you can export, camshape blocks the job if a profile, pocket, drill or 3D cut would go into the finished part, if a cut goes too deep into the spoilboard, or if two tools share a number. Print the setup sheet, check the run-time estimate, run an air cut, and then cut the panel.</p>
@@ -238,6 +238,14 @@ analytics.init({
 <details><summary>Does camshape need an account or the internet?</summary><p>No. camshape works without the internet, and your jobs stay on your computer. It goes online to check for updates when it starts, when you import from Onshape, and, with Pro, to check the license now and then. Pro works offline for up to 30 days at a time.</p></details>
 <details><summary>Can I use camshape for paid work?</summary><p>Yes. The free version has no limit on commercial use, and Pro adds the professional features.</p></details>
 <details><summary>Can I open my Fusion designs in camshape?</summary><p>Yes. Export the part from Fusion as a STEP file and open it in camshape. Fusion&#x27;s CAM setups don&#x27;t come across, and its tool library doesn&#x27;t yet: we&#x27;re working on importing tool libraries from other programs.</p></details>
+<h2>Where do these facts come from?</h2>
+<p>Each fact about the other program comes from its maker's own page, checked on December 24, 2026. Prices and plans change, so check the maker's page before you buy.</p>
+<ul>
+<li><a href="https://www.autodesk.com/products/fusion-360/buy">Autodesk: buy Fusion</a>: $85 a month, or $680 a year paid annually.</li>
+<li><a href="https://www.autodesk.com/products/fusion-360/personal">Autodesk: Fusion vs Fusion for personal use</a>: personal, non-commercial use under $1,000 a year, an Autodesk account, and limited CAM.</li>
+<li><a href="https://help.autodesk.com/view/fusion360/ENU/?caas=caas%2Fsfdcarticles%2Fsfdcarticles%2FFusion-360-Free-License-Changes.html">Autodesk help: Fusion for personal use changes</a>: no rapid moves and no automatic tool changes in personal use; 2-, 2.5- and 3-axis milling stay; 3+2, 4- and 5-axis are paid.</li>
+<li><a href="https://github.com/gnea/grbl/wiki/Grbl-v1.1-Configuration">Grbl v1.1 configuration guide (gnea/grbl)</a>: the <kbd>$$</kbd> settings camshape reads when you add a grbl machine.</li>
+</ul>
 <div class="cta"><h2>Try camshape free</h2><p>For Windows and Mac, with no account.</p><a class="dl" href="/#download">Download camshape</a></div>
 <p class="fine">Carbide Create is a product of Carbide 3D, VCarve of Vectric Ltd, and Fusion of Autodesk, Inc. camshape is independent and isn't affiliated with any of them. See also <a href="/vs/carbide-create/">camshape vs Carbide Create</a>, <a href="/vs/vectric-vcarve/">camshape vs VCarve</a>.</p>
 </main>

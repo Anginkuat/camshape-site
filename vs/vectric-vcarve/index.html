@@ -55,7 +55,7 @@
   "url": "https://camshape.app/"
  },
  "datePublished": "2026-12-22T21:55:07-07:00",
- "dateModified": "2026-12-23T23:30:00-07:00",
+ "dateModified": "2026-12-24T00:30:00-07:00",
  "inLanguage": "en"
 }
 </script>
@@ -170,14 +170,14 @@ analytics.init({
 <h3>Price</h3>
 <div class="pair">
 <div class="side us"><span class="who">camshape</span><b>Free</b><p>Free version, free for good. Pro from January 12, 2027: $14.99 a month, $129 a year, or $399 once ($199 for early adopters until April 12, 2027).</p></div>
-<div class="side them"><span class="who">VCarve</span><b>$349 or $699</b><p>VCarve Desktop $349, VCarve Pro $699, as one-time licenses with free minor updates.</p></div>
+<div class="side them"><span class="who">VCarve</span><b>$349 or $699</b><p>VCarve Desktop $349, VCarve Pro $699, as one-time licenses with free minor updates, as of December 2026 (<a href="https://www.vectric.com/products/vcarve/">Vectric: VCarve</a>).</p></div>
 </div>
 </div>
 <div class="row">
 <h3>Size of job</h3>
 <div class="pair">
 <div class="side us"><span class="who">camshape</span><b>No limit</b><p>No work-area limit.</p></div>
-<div class="side them"><span class="who">VCarve</span><b>24 x 24 in on Desktop</b><p>VCarve Desktop is limited to 24 by 24 inches without tiling. VCarve Pro has no limit.</p></div>
+<div class="side them"><span class="who">VCarve</span><b>24 x 24 in on Desktop</b><p>VCarve Desktop is limited to 24 by 24 inches without tiling. VCarve Pro has no limit (<a href="https://www.vectric.com/compare/">Vectric: compare</a>).</p></div>
 </div>
 </div>
 <div class="row">
@@ -212,7 +212,7 @@ analytics.init({
 <h3>Community</h3>
 <div class="pair">
 <div class="side us"><span class="who">camshape</span><b>Small and new</b><p>Email support@camshape.app and it comes to the person who builds camshape.</p></div>
-<div class="side them"><span class="who">VCarve</span><b>Large forum</b><p>A large user forum, free projects and free lifetime support.</p></div>
+<div class="side them"><span class="who">VCarve</span><b>Large forum</b><p>A large user forum, free projects and free lifetime support (<a href="https://www.vectric.com/">Vectric</a>).</p></div>
 </div>
 </div>
 </div>
@@ -227,7 +227,7 @@ analytics.init({
 <ol class="steps">
 <li><b>Your designs</b><span>Export them from VCarve as DXF or SVG and open them in camshape. For 3D parts, use STEP or STL.</span></li>
 <li><b>Your bits</b><span>VCarve&#x27;s tool database doesn&#x27;t come across yet. We&#x27;re working on importing tool libraries from other programs. Until then, you add each bit once per machine in camshape, by typing the sizes off the packaging or by opening the maker&#x27;s STEP, STL or DXF file for it.</span></li>
-<li><b>Your machine</b><span>Pick your controller when you add the machine, and paste its settings from gSender, UGS or ioSender. The machines table on the home page shows which outputs have run on a real machine.</span></li>
+<li><b>Your machine</b><span>Pick your controller when you add the machine, and paste its settings (the <a href="https://github.com/gnea/grbl/wiki/Grbl-v1.1-Configuration">grbl <kbd>$$</kbd> list</a>) from gSender, UGS or ioSender. The machines table on the home page shows which outputs have run on a real machine.</span></li>
 </ol>
 <h2>What does a first job look like in camshape?</h2>
 <p>Say you've drawn a cabinet side panel with two shelf-pin rows and a handle pocket in Onshape or another CAD program. Open the file in camshape and set the size of your sheet. Press Shape it: camshape drills the holes and cuts the pocket first, then cuts the panel out last with tabs, and gives a plain reason for each step. Watch the simulation at real speed or up to 1000 times faster. Before you can export, camshape blocks the job if a profile, pocket, drill or 3D cut would go into the finished part, if a cut goes too deep into the spoilboard, or if two tools share a number. Print the setup sheet, check the run-time estimate, run an air cut, and then cut the panel.</p>
@@ -245,6 +245,14 @@ analytics.init({
 <details><summary>Is camshape cheaper than VCarve?</summary><p>Yes. The free version costs nothing. Pro lifetime is $399, less than VCarve Pro at $699, and early adopters pay $199, less than VCarve Desktop at $349. VCarve has design tools that camshape doesn&#x27;t, so compare what you need.</p></details>
 <details><summary>Does camshape run on a Mac?</summary><p>Yes. camshape runs on Windows and on Macs with Apple silicon or Intel. VCarve runs on Windows only.</p></details>
 <details><summary>Can I bring my VCarve tool database?</summary><p>Not yet, but we&#x27;re working on importing tool libraries from other programs. Until then, add your bits in camshape by typing their sizes, or open the maker&#x27;s STEP, STL or DXF file and camshape reads the shape for you.</p></details>
+<h2>Where do these facts come from?</h2>
+<p>Each fact about the other program comes from its maker's own page, checked on December 24, 2026. Prices and plans change, so check the maker's page before you buy.</p>
+<ul>
+<li><a href="https://www.vectric.com/products/vcarve/">Vectric: VCarve</a>: prices ($349 Desktop, $699 Pro in the Buy dialog), perpetual license with free minor updates, Windows, the 24 by 24 inch limit on Desktop.</li>
+<li><a href="https://www.vectric.com/compare/">Vectric: compare products</a>: the job size limit and inlays being in VCarve Pro only.</li>
+<li><a href="https://www.vectric.com/">Vectric home page</a>: a forum of 25,000+ users, free projects and free lifetime support.</li>
+<li><a href="https://github.com/gnea/grbl/wiki/Grbl-v1.1-Configuration">Grbl v1.1 configuration guide (gnea/grbl)</a>: the <kbd>$$</kbd> settings camshape reads when you add a grbl machine.</li>
+</ul>
 <div class="cta"><h2>Try camshape free</h2><p>For Windows and Mac, with no account.</p><a class="dl" href="/#download">Download camshape</a></div>
 <p class="fine">Carbide Create is a product of Carbide 3D, VCarve of Vectric Ltd, and Fusion of Autodesk, Inc. camshape is independent and isn't affiliated with any of them. See also <a href="/vs/carbide-create/">camshape vs Carbide Create</a>, <a href="/vs/fusion/">camshape vs Fusion</a>.</p>
 </main>

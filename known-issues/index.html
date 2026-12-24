@@ -55,7 +55,7 @@
   "url": "https://camshape.app/"
  },
  "datePublished": "2026-12-21T20:58:25-07:00",
- "dateModified": "2026-12-23T23:30:00-07:00",
+ "dateModified": "2026-12-24T00:30:00-07:00",
  "inLanguage": "en"
 }
 </script>
@@ -90,7 +90,7 @@ analytics.init({
 <li>SVG text isn't imported. Convert text to paths first.</li>
 <li>STLs with a top that's a tiny bit uneven, parts far from zero, parts slightly out of level, and bodies that touch or overlap can get planned wrong. Sometimes the export is blocked with a message that doesn't name the real cause, but more often cuts are just missing, like the holes on a part far from zero, with little or no warning. Before you export, compare the simulation with your part. Use STEP if you can, and make sure the part is drawn level.</li>
 <li>A part tilted even half a degree gets stood on its edge, and a hollow part gets stood on its end. Set which way is up by hand.</li>
-<li>3MF files can't be opened yet. Use STEP or STL.</li>
+<li>3MF files (the format published by the <a href="https://3mf.io/spec/">3MF Consortium</a>) can't be opened yet. Use STEP or STL.</li>
 <li>A 0.3 mm wall between two pockets gets no warning, a coarse curve can be reported as square inside corners, and very large parts are slow to plan.</li>
 </ul>
 <h2>Which problems found on December 21 does 0.4.4 fix?</h2>
@@ -104,8 +104,8 @@ analytics.init({
 <h2>Which stress-test problems does 0.4.4 fix?</h2>
 <p>camshape 0.4.4 fixes these too. On 0.4.2, the workaround is after each one.</p>
 <ul>
-<li>SVG rounded rectangles come in with square corners. Convert the shape to a path before you export.</li>
-<li>Some SVG optimizers write arcs in a compressed way that camshape reads wrong, so a circle can come in as the wrong curve. Export again without optimizing the path data.</li>
+<li>SVG rounded rectangles (a <code>rect</code> with <code>rx</code> and <code>ry</code>, as the <a href="https://www.w3.org/TR/SVG2/shapes.html">SVG 2 specification</a> defines them) come in with square corners. Convert the shape to a path before you export.</li>
+<li>Some SVG optimizers write arcs in a compressed way that camshape reads wrong (the <a href="https://www.w3.org/TR/svg-paths/">SVG path syntax</a> lets the arc flags run together with no spaces), so a circle can come in as the wrong curve. Export again without optimizing the path data.</li>
 <li>Hidden shapes and hidden layers in an SVG still get imported and cut. Delete anything you don't want cut.</li>
 <li>SVG clones, nested drawings, sizes in cm or %, stretched pages and small drawings scaled up a lot can come in at the wrong size, place or shape. Check the size and the shapes after import.</li>
 <li>A shape drawn twice, like a fill and an outline, gets cut twice, and an outline with a tiny gap gets left out.</li>
@@ -117,7 +117,7 @@ analytics.init({
 <li>Shapes under about 2 mm can be taken for holes.</li>
 </ul>
 <h2>Should I update to 0.4.4?</h2>
-<p>Yes. camshape 0.4.4 fixes the problems listed as fixed above, and camshape offers it as an update when it starts. You can also <a href="https://github.com/Anginkuat/camshape-releases/releases/latest">download camshape 0.4.4</a> from GitHub.</p>
+<p>Yes. camshape 0.4.4 fixes the problems listed as fixed above, and camshape offers it as an update when it starts, and the <a href="https://github.com/Anginkuat/camshape-releases/blob/main/CHANGELOG.md">changelog</a> lists every change in it. You can also <a href="https://github.com/Anginkuat/camshape-releases/releases/latest">download camshape 0.4.4</a> from GitHub.</p>
 <h2>How do I report a problem?</h2>
 <p>Click Report a problem (the speech bubble at the top of camshape), say what happened and save the file, then email it to <a href="mailto:support@camshape.app">support@camshape.app</a> with a screenshot if you can. camshape never sends the file by itself. The file includes a short summary of your job, such as the operation types and kind of machine, and your Onshape keys and links are left out. If you run into any of the problems on this page or anything else, that file is the quickest way to get it fixed. Thanks!</p>
 </main>
