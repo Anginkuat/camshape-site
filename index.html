@@ -267,6 +267,19 @@ footer h3{color:#fff;font-size:16px}
 .phone-note{display:none}
 @media (max-width:600px){.phone-note{display:block;margin:24px auto 0;max-width:460px;padding:22px;border-radius:18px;background:var(--card);border:2px solid var(--red)}.phone-note p{margin:0 0 14px}}
 </style>
+<!-- Visits and clicks (HeyCatch). Keeps nothing in the browser and stores no internet address: the privacy policy promises both. -->
+<script type="module">
+import { analytics } from 'https://esm.sh/@heycatch/sdk@0.8.6';
+analytics.init({
+  projectKey: 'hck_pk_OOEKPMT1JqmgXb1lFjxl-yvR6EURDpA_',
+  site: 'landing',
+  requestBatching: false,
+  persistence: 'memory',
+  collectIp: false,
+  respectDnt: true,
+  install: { framework: 'web', agent: 'claude-code' },
+});
+</script>
 </head>
 <body>
 <div class="banner">Early adopters: lifetime Pro licenses are 50% off from January 12 to April 12, 2027.</div>

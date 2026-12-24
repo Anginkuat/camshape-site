@@ -142,6 +142,19 @@ details p{margin:8px 0 0}
  .picks{grid-template-columns:1fr}
 }
 </style>
+<!-- Visits and clicks (HeyCatch). Keeps nothing in the browser and stores no internet address: the privacy policy promises both. -->
+<script type="module">
+import { analytics } from 'https://esm.sh/@heycatch/sdk@0.8.6';
+analytics.init({
+  projectKey: 'hck_pk_OOEKPMT1JqmgXb1lFjxl-yvR6EURDpA_',
+  site: 'landing',
+  requestBatching: false,
+  persistence: 'memory',
+  collectIp: false,
+  respectDnt: true,
+  install: { framework: 'web', agent: 'claude-code' },
+});
+</script>
 </head>
 <body>
 <header><nav><a class="logo" href="/"><img src="/img/camshape-mark.svg" width="30" height="30" alt="">camshape</a><div class="navl"><a href="/#features">Features</a><a href="/#pricing">Pricing</a><a href="/guide/">Guide</a><a class="go" href="/#download">Download</a></div></nav></header>
