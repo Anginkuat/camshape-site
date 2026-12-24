@@ -87,7 +87,7 @@ analytics.init({
 <li>Steps along the outside edge of a part and sloped or curved faces aren't cut by Shape it. Add a pocket, profile or 3D rough / finish for them by hand.</li>
 <li>A hole with the thread modeled in is never made. Model it at the tap drill size, or add the hole by hand.</li>
 <li>SVG text isn't imported. Convert text to paths first.</li>
-<li>STLs with a top that's a tiny bit uneven, parts far from zero, parts slightly out of level, and bodies that touch or overlap get planned wrong. The export is blocked, but the message about removing an outline isn't the real cause. Use STEP if you can.</li>
+<li>STLs with a top that's a tiny bit uneven, parts far from zero, parts slightly out of level, and bodies that touch or overlap can get planned wrong. Sometimes the export is blocked with a message that doesn't name the real cause, but more often cuts are just missing, like the holes on a part far from zero, with little or no warning. Before you export, compare the simulation with your part. Use STEP if you can, and make sure the part is drawn level.</li>
 <li>A part tilted even half a degree gets stood on its edge, and a hollow part gets stood on its end. Set which way is up by hand.</li>
 <li>3MF files can't be opened yet. Use STEP or STL.</li>
 <li>A 0.3 mm wall between two pockets gets no warning, a coarse curve can be reported as square inside corners, and very large parts are slow to plan.</li>
