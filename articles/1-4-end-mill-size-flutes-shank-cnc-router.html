@@ -1,0 +1,88 @@
+<h2>Key takeaways</h2>
+<ul>
+<li>A 1/4 end mill is the default first buy for router CNC work, covering profiles, pockets, and cut-outs with tabs.</li>
+<li>A 1/8" end mill reaches inside corners a 1/4 cannot, but deflects and snaps sooner, so keep step-downs shallow.</li>
+<li>A 1/2" end mill suits facing and heavy profiling only if your spindle has the power and rigidity for it.</li>
+<li>Two flutes are the default for wood and MDF; one flute is the pick for plastics and acrylic that melt.</li>
+<li>Check shank diameter against your ER collet size and cutting length against your stock thickness before ordering.</li>
+</ul>
+<p>A 1/4 end mill is the workhorse for cut-outs, tabs, and profile passes on desktop routers, while 1/8" bits handle detail and tight inside corners, 1/2" and 1-1/4" cutters are for facing and spoilboard work. This guide matches each size, flute count, and shank to the job so you order the right cnc end mill the first time.</p>
+<h2 id="what-is-a-1-4-end-mill-used-for-on-a-cnc-router">What is a 1/4 end mill used for on a CNC router?</h2>
+<p>A 1/4 end mill is the default first buy for router-style CNC work. It clears material fast enough for profiles and pockets in wood and plastics, yet is stiff enough to resist deflection on 2D and 2.5D jobs. On a desktop router, one 1/4" two-flute cutter covers cut-outs with tabs, facing, and most everyday part work.</p>
+<h3>Why 1/4 is the default collet size on desktop routers</h3>
+<p>Most hobby and small-shop spindles take ER11, ER16, or ER20 collets, whose clamping ranges center on common shank diameters including 1/4". That is why bits sold for routers ship with a 1/4" shank as standard, and why grbl-class machines handle them without adapters. The ER collet standard covers the size ranges these spindles use.</p>
+<h3>Jobs where a 1/4 end mill is the right choice</h3>
+<p>Reach for it on profile cuts, deep pockets, spoilboard surfacing, and any cut where rigidity matters more than inside-corner detail. Smaller inside corners need a smaller bit anyway, which is where the 1/8" comes in.</p>
+<p>One caution: a 1/4 end mill can still ruin a part if the toolpath is wrong. camshape blocks export when a cut would enter the finished part or cut too deep into the spoilboard, and it publishes its <a href="https://camshape.app/known-issues/">known bugs</a> openly.</p>
+<h2 id="1-4-vs-1-8-end-mill-which-should-you-buy-first">1/4 vs 1/8" end mill: which should you buy first?</h2>
+<p>Buy the 1/4 first for general work, and add a 1/8 when your parts have small inside details a 1/4 physically cannot reach.</p>
+<h3>What a 1/8" end mill does better</h3>
+<p>A 1/8 bit cuts inside corners with a 1/16" radius, half the radius a 1/4 leaves behind. That matters for small pockets, narrow slots, fine engraving, and tight lettering. It also removes less material per pass, so it suits thin stock and lighter-duty spindles.</p>
+<h3>Breakage risk and depth-of-cut limits</h3>
+<p>The tradeoff is stiffness. A 1/8 flute is half as wide, so it deflects and snaps sooner under heavy cuts. Keep step-down shallow, take lighter passes, and expect slower run times than the same job on a 1/4.</p>
+<table>
+<thead>
+<tr>
+<th>Job</th><th>Better pick</th><th>Why</th></tr>
+</thead>
+<tbody>
+<tr>
+<td>Cut-out with tabs</td><td>1/4</td><td>Faster, stiffer</td></tr>
+<tr>
+<td>Small pockets, slots</td><td>1/8</td><td>Fits the corner radius</td></tr>
+<tr>
+<td>Facing spoilboard</td><td>1/4</td><td>Wide coverage</td></tr>
+<tr>
+<td>Fine engraving</td><td>1/8</td><td>Narrow kerf, detail</td></tr>
+</tbody>
+</table>
+<p>Whichever size you start with, run the simulation before export. If a bit snaps or a job goes wrong, camshape's Pro plans carry a 14-day refund policy (<a href="https://camshape.app/refunds/">details here</a>).</p>
+<h2 id="when-does-a-1-2-end-mill-make-sense-for-hobby-cnc-work">When does a 1/2" end mill make sense for hobby CNC work?</h2>
+<p>A 1/2 end mill earns its spot on a desktop router for three jobs: facing a spoilboard flat, clearing big pockets fast, and heavy profiling in thick stock. For most 2D part work, a 1/4 end mill is the better default; the 1/2" is a specialist you buy when a specific job demands it.</p>
+<h3>Spindle and machine limits with a 1/2" end mill</h3>
+<p>Desktop spindles and trim routers often top out around 1-1/4 hp, and a 1/2" cutter in hardwood asks for more torque than many of them can deliver at safe feed rates. Check your spindle's rated power and your machine's rigidity before buying; a 1/2" end mill in a gantry that flexes will chatter and burn stock instead of clearing it.</p>
+<h3>Facing, heavy profiling and rigidity</h3>
+<p>Where the 1/2" wins is chip clearance and stiffness: more flute room means you can run faster feeds in wood and plastics without clogging, which is why suppliers publish separate flute-count and chipload guidance for wood versus plastics (<a href="https://www.amanatool.com">Amana Tool cutting tool guidance</a>). Plan the job so the 1/2" does roughing and the 1/4" does detail, and in a CAM tool like <a href="https://camshape.app/">camshape</a> you can assign each tool to its own operation and simulate both before cutting.</p>
+<h2 id="is-a-1-1-4-end-mill-worth-it-for-surfacing-and-facing-passes">Is a 1-1/4 end mill worth it for surfacing and facing passes?</h2>
+<h3>What a 1-1/4 end mill actually is</h3>
+<p>A 1-1/4 end mill is a wide, usually single-flute cutter made to take light, full-width passes over a large area. On a router it has one main job: flattening the spoilboard or facing a wide panel flat. It is not a profiling or pocketing tool, and most desktop spindles mount it in a collet sized for its 1/2" shank, so check your spindle before buying.</p>
+<h3>Spoilboard surfacing without overcutting your bed</h3>
+<p>The risk with a cutter this wide is taking off too much in one pass and cutting past your spoilboard into the bed. Set the depth per pass shallow, run a dry pass first to check the path, and mark your target thickness. camshape's facing operation plans the pass pattern for you, and its checks block a cut that goes too deep into the spoilboard before export; the walkthrough at <a href="https://camshape.app/guide/">the camshape guide</a> shows how the job is set up step by step.</p>
+<h2 id="how-many-flutes-should-a-cnc-end-mill-have-for-wood-and-plastics">How many flutes should a cnc end mill have for wood and plastics?</h2>
+<p>Flute count is about chip clearance, and router spindles give you less power to force chips out than a mill does. Match the flute count to the material and your spindle, not to what metal-machining rankings recommend.</p>
+<h3>Two flutes for wood and MDF</h3>
+<p>A two-flute cutter is the default for hardwood, plywood and MDF. Two flutes leave a wide chip channel between the cutting edges, so a 1/4 end mill can clear sawdust at the aggressive feed rates router bits need. Two flutes also give a decent finish on profile and pocket walls.</p>
+<h3>One flute for plastics and acrylic</h3>
+<p>Acrylic and soft plastics melt when chips sit in the cut and re-weld. A single-flute cutter halves the heat and doubles the chip space, which is why plastics specialists push them hard for acrylic work.</p>
+<h3>Chip clearance on low-power spindles</h3>
+<p>On a desktop router spindle, three or four flutes rarely pay off in wood: more edges means less room per chip, and a weak spindle stalls instead of clearing. Keep flute count low and let feeds do the work. The same logic applies to the software side: whether you run Vectric VCarve ($349-$699, <a href="https://www.vectric.com">Vectric's site</a>), Carbide Create or Estlcam, flute count lives in the tool library, so set it once per bit and let the feeds follow.</p>
+<h2 id="what-shank-size-do-router-cnc-spindles-accept">What shank size do router CNC spindles accept?</h2>
+<p>Most hobby and small-shop spindles hold bits with an ER collet, and the collet size sets your shank options. ER11 collets grip shanks from about 1/8" to 7 mm, so a 1/4" shank will not fit. ER16 runs up to 10 mm and takes 1/4" shanks comfortably. ER20 reaches 13 mm and covers 1/4" and 1/2" shanks with headroom to spare. Check your spindle's collet before buying: a 1/2" end mill is useless on an ER11 spindle no matter how good the bit is.</p>
+<h3>Down-cut, up-cut and compression geometry</h3>
+<p>Shank size is only half the choice. Up-cut bits pull chips out of the slot but can fuzz the top surface. Down-cut pushes fibers down for a clean top edge. Compression does both, clean on top and bottom, which is why it is the default for plywood tabs and through-cuts.</p>
+<h2 id="how-does-cam-handle-each-end-mill-size">How does CAM handle each end mill size?</h2>
+<h3>Per-machine tool libraries and why size matters in CAM</h3>
+<p>Swapping between a 1/8", 1/4, 1/2" and 1-1/4 tool is where CAM earns or loses your trust. A good tool library stores each size with its own cutter diameter, flute count, stickout, and the feeds and speeds your spindle and controller can actually hold, so switching from a 1/4 detail pass to a 1/2" facing pass is a dropdown change, not a re-typing session. Per-machine libraries matter because a desktop grbl router and a Laguna SmartShop with an ATC tolerate very different depths of cut, and the library is what keeps those limits attached to the right machine. Without it, every size swap invites the classic error: a 1/8" toolpath regenerated with a 1/4 cutter still loaded, cutting twice as wide as the model expects.</p>
+<h3>Run-time estimates and simulation before you air cut</h3>
+<p>Simulation should carve the stock with the exact cutter you selected, at real speed, so you see whether a 1/2" facing pass takes 6 minutes or 60 before you commit. Run-time estimates built from your machine's own rapid and feed limits are far more honest than generic numbers. camshape carves stock at up to 1000x real speed and estimates run time from the controller's settings, so a 1-1/4 surfacing pass gets checked on screen instead of as an air cut.</p>
+<h3>Checks that stop the expensive mistakes</h3>
+<p>Safety checks should scale with the tool, not ignore it. A 1-1/4 fly-cutter style pass into the spoilboard, a 1/4 cutter landing on a finished part, or two tools sharing the same pocket number are all export-blockable events. camshape blocks export when a cut would enter the finished part or go too deep into the spoilboard, and warns on square inside corners that a 1/4 end mill cannot reach without a dogbone. That matters more as tools get bigger, because the price of a wrong pass scales with cutter diameter, and the suites you may already pay for, like Carbide Create at $120/yr (<a href="https://carbide3d.com/carbidecreate/">pricing</a>), expect you to catch those yourself.</p>
+<h2 id="what-should-you-check-before-ordering-end-mills-online">What should you check before ordering end mills online?</h2>
+<p>Run through five checks before checkout: shank diameter, flute count, coating, cutting length, and whether your CAM and collets actually support the bit.</p>
+<h3>Match the shank to your collet, not the cutting diameter</h3>
+<p>A 1/4 end mill usually has a 1/4 shank, but smaller bits often come in 1/4 shanks too. Check your ER or quick-change collet sizes first, and confirm your CAM's tool library can store the bit's true cutting diameter and stick-out per machine.</p>
+<h3>Cutting length vs material thickness</h3>
+<p>The cutting flutes must reach past your deepest pass plus the spoilboard allowance. A 1/4 end mill with a short cut length cannot profile a 1-1/2 inch board in one setup, so check the flute length listing, not just the overall length.</p>
+<h3>A starter set for router CNC work</h3>
+<p>A practical first order: a 1/8" two-flute upcut for detail work, a 1/4 two-flute upcut for profiles and pockets, a 1/2" bit for heavy clearing, and a compression or downcut bit for plywood veneer. Add a surfacing bit later if your spoilboard needs truing. Keep each bit logged in your tool library with its real specs so the CAM plans passes the bit can actually cut.</p>
+<h2 id="faq">FAQ</h2>
+<h3>Can I use a 1/4 end mill in a 1/8" collet?</h3>
+<p>No. An ER11 collet grips shanks from about 1/8" up to 7 mm, so a 1/4" shank will not seat in it. You need an ER16 or ER20 collet, which take 1/4" shanks comfortably. Check the collet size stamped on your spindle before ordering bits, not after.</p>
+<h3>What size end mill do I need to cut 3/4" plywood in one pass?</h3>
+<p>A 1/4" two-flute up-cut with a cutting length past 3/4" plus your spoilboard allowance is the usual pick on a desktop router. Check the flute length listing rather than overall length, since a short-flute bit cannot reach through in one setup. Compression geometry is worth considering for clean plywood edges.</p>
+<h3>Do I need a down-cut or up-cut end mill for tabs?</h3>
+<p>For plywood tabs and through-cuts, compression is the default: it shears the top veneer down and the bottom up, so both faces stay clean. If you only buy one bit, an up-cut works for tabs but may fuzz the top surface. Down-cut alone can trap chips in the slot on deeper jobs.</p>
+<h3>What end mill sizes should a beginner buy for a CNC router?</h3>
+<p>A practical first order: a 1/8" two-flute up-cut for detail work, a 1/4" two-flute up-cut for profiles, pockets and cut-outs with tabs, and a 1/2" bit for heavy clearing. Add a compression bit for plywood veneer, and a surfacing bit later if your spoilboard needs truing. Log each bit's real specs in your tool library.</p>
+<h3>Why does my 1/8" end mill keep breaking on my desktop CNC?</h3>
+<p>Stiffness, mostly. A 1/8" flute is half as wide as a 1/4", so it deflects and snaps sooner under heavy cuts. Keep step-down shallow, take lighter passes, and expect slower run times than the same job on a 1/4". Run the simulation before export so a snapped-bit job never reaches the machine.</p>
