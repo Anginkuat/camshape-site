@@ -221,6 +221,8 @@ svg{display:block;max-width:100%;height:auto}
 .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px;margin:36px auto 0;max-width:1000px;text-align:left}
 .plan{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px;display:flex;flex-direction:column}
 .plan.pro{border:2px solid var(--red)}
+.plan.featured{box-shadow:0 12px 32px rgba(215,50,42,.16);transform:scale(1.04);position:relative;z-index:1}
+@media (max-width:860px){.plan.featured{transform:none}}
 .tiers{max-width:760px}
 .tiers .price{font-size:28px}
 .plan .when{font-weight:700;color:var(--red);font-size:15px;margin-bottom:6px}
@@ -261,7 +263,9 @@ footer h3{color:#fff;font-size:16px}
 .legal{max-width:1180px;margin:32px auto 0;font-size:13px;color:#8d9299;border-top:1px solid #2a2d31;padding-top:18px}
 @media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}.links{margin-left:0;width:100%;gap:16px}}
 @media (max-width:480px){.signup form{flex-direction:column}}
-@media (max-width:480px){.hero p.lead{font-size:18px}.ctable{font-size:15px}.ctable td+td,.ctable th+th{width:auto}}
+/* 375px pass: keep the main Download button on the first phone screen, and give FAQ rows and menu links 44px tap targets. */
+@media (max-width:480px){.hero{padding-top:28px}.hero .pill{margin-bottom:14px}.hero h1{font-size:32px}.hero .cta{margin-top:18px}nav{gap:10px 14px;padding-block:8px}.links{gap:4px 14px}.links a:not(.btn){display:inline-flex;align-items:center;min-height:44px}summary{min-height:44px;display:flex;align-items:center}}
+@media (max-width:480px){.hero p.lead{font-size:17px}.ctable{font-size:15px}.ctable td+td,.ctable th+th{width:auto}}
 .badge{display:inline-block;align-self:flex-start;background:var(--red);color:#fff;font-weight:700;font-size:13px;border-radius:999px;padding:4px 12px;margin-bottom:10px}
 .save{font-weight:700;color:var(--ink)}
 .anchor{margin:22px auto 0;max-width:62ch;font-weight:600}
@@ -300,12 +304,9 @@ analytics.init({
 <section class="band hero center"><div class="wrap">
 <span class="pill">Free early access is open now</span>
 <h1>CAM that's easy for beginners and capable for pros</h1>
-<p class="lead">CAM turns your part into G-code for your CNC router or laser. camshape does it for hobbyists and small shops on grbl, grblHAL and similar machines: open a part from Onshape or a STEP, STL, DXF or SVG file, press Shape it, watch the simulation, and export. It explains every choice in plain words and checks the job before you cut.</p>
+<p class="lead">CAM turns your part into G-code for your CNC router or laser. camshape does it for hobbyists and small shops on grbl, grblHAL and similar machines: open a part from Onshape or a STEP, STL, DXF or SVG file, press Shape it, watch the simulation, and export. It explains every choice in plain words and checks the job before you cut, so you get parts off the machine the same day without becoming a CAM programmer.</p>
 <div class="cta"><a class="btn main" href="#download">Download for Windows or Mac</a><a class="btn" href="#how">See the four steps</a></div>
 <p class="small">Version 0.4.4 for Windows and Mac. Free forever, with Pro free during early access. Runs on your own computer, with no account.</p>
-<!-- AUDIT D3.1 (usage number): waiting on a real number from Rhys. When you have one you can stand behind, put it here, for example:
-<p class="small"><b>N beta testers</b> are running camshape on real machines: FoxAlien 3020, Laguna SmartShop, ...</p>
-Only use machine names or avatars with each tester's permission. -->
 <figure class="shot">
 <picture><source type="image/webp" srcset="img/main-800.webp 800w, img/main.webp 1600w" sizes="(max-width: 1030px) 92vw, 980px"><img src="img/main.jpg" srcset="img/main-800.jpg 800w, img/main.jpg 1600w" sizes="(max-width: 1030px) 92vw, 980px" width="1600" height="1000" alt="camshape in dark mode with the built-in sample part: the part and stock panel on the left, the part and its toolpaths in 3D in the middle, and the settings for a bore operation on the right" loading="eager"></picture>
 <figcaption class="small" style="margin-top:10px">The built-in sample part, ready to export.</figcaption>
@@ -316,7 +317,7 @@ Only use machine names or avatars with each tester's permission. -->
 
 <section class="band center"><div class="wrap">
 <h2>CAM, done differently</h2>
-<p>Most hobby CAM starts from a flat drawing, and you set up every cut yourself. camshape starts from the model you already have and plans the cuts for you.</p>
+<p>Most hobby CAM starts from a flat drawing, and you set up every cut yourself, so it's easy to be afraid of ruining stock or breaking bits. camshape starts from the model you already have, plans the cuts for you, and checks them before you cut.</p>
 <div class="why">
 <div><b>Click</b><h3>Shape it plans the job</h3><p>Holes and pockets first, the cut-out last with tabs, and a plain reason for every step. Every flat face of a 3D part is an outline you can click.</p></div>
 <div><b>Check</b><h3>Checks before you cut</h3><p>For 3D parts, export is blocked if a profile, pocket, drill or 3D cut would go into the finished part. If you chose to cut inside the part, or flipped an outline, you get a warning instead. It's also blocked for cuts too deep into the spoilboard, or if two tools share a number. Inside corners a round bit can't reach get a warning, with dogbone or T-bone corners one click away.</p></div>
@@ -377,21 +378,12 @@ Only use machine names or avatars with each tester's permission. -->
 <h2>Made for your first cut and your thousandth</h2>
 <div class="auds">
 <div class="aud"><h3>Hobbyists</h3><p>Make parts without learning a CAM package. Plain words, a plan for every job, and checks that catch many common mistakes.</p></div>
-<div class="aud"><h3>Small shops</h3><p>Stay lean: pay for the features you use, not a whole CAM suite. Your own machines and tool libraries, a run-time estimate from your controller's real limits, and a checklist and setup sheet for every job.</p></div>
+<div class="aud"><h3>Small shops</h3><p>Everyday part, cut today: plan it in minutes, print the setup sheet, and know the run time before you start. Stay lean: pay for the features you use, not a whole CAM suite. Your own machines and tool libraries, a run-time estimate from your controller's real limits, and a checklist and setup sheet for every job.</p></div>
 <div class="aud"><h3>Professionals</h3><p>Adaptive clearing, 3D finishing, two-sided jobs, nesting and a tool-changer post when the work gets serious.</p></div>
 </div>
 <p class="notfor">camshape is built for CNC routers and lasers. Metal-cutting milling machines (such as a Haas, a Tormach or a converted benchtop mill) and 4- and 5-axis machines aren't supported yet. Mills are on the roadmap. If your machine has a price tag in the six figures, check in with us in six months.</p>
 </div></section>
 
-<!-- AUDIT D3.2 (story proof): waiting on three real beta-tester quotes. Ask testers for one line with their first name, machine and a specific outcome, and their OK to publish. Then add this section here:
-<section class="band" id="testers"><div class="wrap">
-<h2>What testers say</h2>
-<div class="auds">
-<div class="aud"><p>"QUOTE"</p><p class="small">FIRST NAME, MACHINE</p></div>
-<div class="aud"><p>"QUOTE"</p><p class="small">FIRST NAME, MACHINE</p></div>
-<div class="aud"><p>"QUOTE"</p><p class="small">FIRST NAME, MACHINE</p></div>
-</div>
-</div></section> -->
 <section class="band" style="background:var(--soft)" id="machines"><div class="wrap">
 <h2>Works with the machine you have</h2>
 <p>camshape makes G-code files. Send them with the program you already use, such as gSender, UGS, ioSender or CNCjs. Save &amp; open in sender saves the file and opens it there.</p>
@@ -408,6 +400,18 @@ Only use machine names or avatars with each tester's permission. -->
 <p class="small" style="margin-top:18px">Always air cut a new job first. If you run an output that hasn't run on a machine yet, please tell us how it went at <a href="mailto:support@camshape.app">support@camshape.app</a>. It's the most useful thing an early tester can do.</p>
 </div></section>
 
+<!-- AUDIT D3.1 + D3.2 (quantity and story proof): waiting on Rhys. Needs 3 to 5 beta testers' OK to publish one line each
+(photo or machine photo if they prefer, first name, machine, a specific outcome), and a real download number you can stand behind.
+Then add this section here, between #machines and #pricing:
+<section class="band" id="testers"><div class="wrap">
+<h2>What testers say</h2>
+<div class="auds">
+<div class="aud"><img src="img/tester-1.jpg" width="96" height="96" alt="FIRST NAME's MACHINE" loading="lazy" style="border-radius:50%"><p>"QUOTE WITH A SPECIFIC OUTCOME"</p><p class="small">FIRST NAME, MACHINE (for example FoxAlien 3020)</p></div>
+<div class="aud">...same for tester 2...</div>
+<div class="aud">...same for tester 3...</div>
+</div>
+<p class="small">camshape has been downloaded N times since December 2026.</p>
+</div></section> -->
 <section class="band center" id="pricing"><div class="wrap">
 <h2>Free forever. Pro from January 12.</h2>
 <p>camshape has a free version that stays free for good, with everything you need to take a part from model to G-code. Only the professional features cost money, from January 12, 2027. Until then, those are free for everyone too, from December 22.</p>
@@ -419,7 +423,7 @@ Only use machine names or avatars with each tester's permission. -->
 <div class="plans">
 <div class="plan"><div class="when">From January 12, 2027</div><h3>Pro monthly</h3><div class="price">$14.99 <span>/ month</span></div><ul><li>One-month free trial, card needed</li><li>Then billed monthly until you cancel</li><li>Cancel any time</li></ul></div>
 <div class="plan"><div class="when">From January 12, 2027</div><h3>Pro yearly</h3><div class="price">$129 <span>/ year</span></div><ul><li class="save">Pay yearly and save $50.88 versus month-to-month (about 28%)</li><li>One-month free trial, card needed</li><li>Then billed yearly until you cancel</li><li>Cancel any time</li></ul></div>
-<div class="plan pro"><span class="badge">Best value for most shops</span><div class="when">Early adopters: $199 until April 12, 2027</div><h3>Pro lifetime</h3><div class="price">$399 <span>once</span></div><ul><li>$199 for early adopters from January 12 to April 12, 2027</li><li>Paid once, no renewals</li><li>Includes future Pro updates</li></ul></div>
+<div class="plan pro featured"><span class="badge">Best value for most shops</span><div class="when">Early adopters: $199 until April 12, 2027</div><h3>Pro lifetime</h3><div class="price">$399 <span>once</span></div><ul><li>$199 for early adopters from January 12 to April 12, 2027</li><li>Paid once, no renewals</li><li>Includes future Pro updates</li></ul></div>
 </div>
 <p class="anchor">One lifetime license costs less than VCarve Pro ($699), and early adopters pay $199, less than VCarve Desktop ($349). The free version stays free for good.</p>
 <details class="compare"><summary>Compare free and Pro, feature by feature</summary>
@@ -503,6 +507,15 @@ and add the name to the footer line: "&copy; 2026 CAMSHAPE LLC, made by NAME." -
 <details><summary>How do I report a problem?</summary><p>Click Report a problem (the speech bubble at the top of camshape), say what happened and save the file, then email it to support@camshape.app. camshape never sends the file by itself. It includes a short summary of your job, such as the operation types and kind of machine, and your Onshape keys and links are left out.</p></details>
 <details><summary>Is it safe to use on a laser?</summary><p>No laser is completely safe. camshape blocks some materials known to be dangerous, such as PVC and ABS, if you pick the right material, and warns about ones that catch fire easily. It can't see your machine or what's really on it, and almost everything gives off harmful smoke when lasered. Run the framing file first, try new settings on scrap, always use extraction, and stay with the laser while it runs.</p></details>
 </div>
+</div></section>
+<section class="band" id="follow" style="border-top:1px solid var(--line)"><div class="wrap">
+<h2>Follow the work</h2>
+<ul class="ticks">
+<li><b>December 22, 2026:</b> camshape 0.4.4 came out for Windows and Mac. Every release is listed with its date in the <a href="https://github.com/Anginkuat/camshape-releases/blob/main/CHANGELOG.md">changelog on GitHub</a>.</li>
+<li><b>Instagram:</b> short videos of camshape planning and cutting real parts, at <a href="https://www.instagram.com/camshape.app/">@camshape.app</a>.</li>
+<!-- AUDIT D3.5: add forum, community or press posts here as they appear, newest first, only when real and linkable, with their date, for example:
+<li><b>MONTH DAY, YEAR, on FORUM:</b> "SHORT QUOTE" <a href="LINK">Read the post</a></li> -->
+</ul>
 </div></section>
 </main>
 

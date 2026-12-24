@@ -55,7 +55,7 @@
   "url": "https://camshape.app/"
  },
  "datePublished": "2026-12-21T20:58:25-07:00",
- "dateModified": "2026-12-22T21:43:44-07:00",
+ "dateModified": "2026-12-23T23:30:00-07:00",
  "inLanguage": "en"
 }
 </script>
@@ -82,7 +82,8 @@ analytics.init({
 <p>Last updated: December 22, 2026</p>
 <p>Thanks for trying camshape early. A big stress test with a lot of odd files turned up some problems in 0.4.2. Most are fixed in 0.4.4, which is out now: camshape offers it as an update, or you can <a href="https://github.com/Anginkuat/camshape-releases/releases/latest">download it</a>. The fixed ones are listed below with workarounds, in case you're still on 0.4.2.</p>
 <p>camshape blocks many bad cuts, but it can't catch everything, so always look over the simulation and air cut a new job first.</p>
-<h2>Still open in 0.4.4</h2>
+<h2>What isn't fixed yet in 0.4.4?</h2>
+<p>These problems are still open in camshape 0.4.4. Most have a workaround, given after each one.</p>
 <ul>
 <li>Steps along the outside edge of a part and sloped or curved faces aren't cut by Shape it. Add a pocket, profile or 3D rough / finish for them by hand.</li>
 <li>A hole with the thread modeled in is never made. Model it at the tap drill size, or add the hole by hand.</li>
@@ -92,14 +93,16 @@ analytics.init({
 <li>3MF files can't be opened yet. Use STEP or STL.</li>
 <li>A 0.3 mm wall between two pockets gets no warning, a coarse curve can be reported as square inside corners, and very large parts are slow to plan.</li>
 </ul>
-<h2>Fixed in 0.4.4: found on December 21</h2>
+<h2>Which problems found on December 21 does 0.4.4 fix?</h2>
+<p>camshape 0.4.4 fixes these four. If you're still on 0.4.2, the workaround is after each one.</p>
 <ul>
 <li>A counterbore over a through slot isn't cut. Shape it keeps the slot as an island, so the pocket has no moves and says the tool is too big, but a smaller bit won't help, and the export isn't blocked. Take the slot's outline out of the pocket. Round through holes aren't affected.</li>
 <li>When the top edges of a part are rounded over, Shape it adds pieces of the top face to the Cut out, and the export is blocked because the bit would cut into the part. Take those top-face outlines out of the Cut out.</li>
 <li>3D finishing with Parallel or Both can nick the top edge of an upright wall, like the side of a counterbore, and the export is blocked. Use Waterline for that finish.</li>
 <li>When the stock is the same size as the part, 3D finishing can't reach the bottom of a rounded outside edge and leaves up to about 3 mm there, with no warning. Make the stock at least one bit diameter longer and wider than the part.</li>
 </ul>
-<h2>Fixed in 0.4.4: found in the stress test</h2>
+<h2>Which stress-test problems does 0.4.4 fix?</h2>
+<p>camshape 0.4.4 fixes these too. On 0.4.2, the workaround is after each one.</p>
 <ul>
 <li>SVG rounded rectangles come in with square corners. Convert the shape to a path before you export.</li>
 <li>Some SVG optimizers write arcs in a compressed way that camshape reads wrong, so a circle can come in as the wrong curve. Export again without optimizing the path data.</li>
@@ -113,7 +116,10 @@ analytics.init({
 <li>An STL with a few extra bytes at the end won't open, a damaged STL just says it isn't an STL file, and an empty STEP file shows a size of -Infinity.</li>
 <li>Shapes under about 2 mm can be taken for holes.</li>
 </ul>
-<p>If you run into any of these or anything else, email the file and a screenshot to <a href="mailto:support@camshape.app">support@camshape.app</a>. Thanks!</p>
+<h2>Should I update to 0.4.4?</h2>
+<p>Yes. camshape 0.4.4 fixes the problems listed as fixed above, and camshape offers it as an update when it starts. You can also <a href="https://github.com/Anginkuat/camshape-releases/releases/latest">download camshape 0.4.4</a> from GitHub.</p>
+<h2>How do I report a problem?</h2>
+<p>Click Report a problem (the speech bubble at the top of camshape), say what happened and save the file, then email it to <a href="mailto:support@camshape.app">support@camshape.app</a> with a screenshot if you can. camshape never sends the file by itself. The file includes a short summary of your job, such as the operation types and kind of machine, and your Onshape keys and links are left out. If you run into any of the problems on this page or anything else, that file is the quickest way to get it fixed. Thanks!</p>
 </main>
 <footer><nav class="foot" aria-label="Site"><a href="/#pricing">Pricing</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a><a href="/privacy/">Privacy</a><a href="mailto:support@camshape.app">support@camshape.app</a></nav>&copy; 2026 CAMSHAPE LLC</footer>
 <!-- Counts visits (Cloudflare Web Analytics, no cookies). Described in the privacy policy. -->

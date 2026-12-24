@@ -55,7 +55,7 @@
   "url": "https://camshape.app/"
  },
  "datePublished": "2026-12-22T21:55:07-07:00",
- "dateModified": "2026-12-23T00:48:13-07:00",
+ "dateModified": "2026-12-23T23:30:00-07:00",
  "inLanguage": "en"
 }
 </script>
@@ -163,7 +163,8 @@ analytics.init({
 <h1>camshape vs Fusion CAM</h1>
 <p class="lead">Autodesk Fusion is a full cloud design and manufacturing platform, and its CAM does far more than camshape does. camshape is a desktop program for routers and lasers that works offline and explains every choice in plain words. Here&#x27;s the plain difference.</p>
 <p class="checked">Prices and features checked on each maker's website in December 2026.</p>
-<h2>Side by side</h2>
+<h2>How does camshape compare with Fusion?</h2>
+<p>Fusion does far more, from 3D design to multi-axis machining, but needs an Autodesk account and the cloud, while camshape does less, works offline with no account, and plans router and laser jobs for you with a plain reason for each step.</p>
 <div class="rows">
 <div class="row">
 <h3>Price</h3>
@@ -208,18 +209,32 @@ analytics.init({
 </div>
 </div>
 </div>
-<h2>Which one to pick</h2>
+<h2>Should I pick Fusion or camshape?</h2>
+<p>Fusion suits people who want design and CAM in one program or need multi-axis milling; camshape suits router and laser owners who want the job planned, explained and checked, offline.</p>
 <div class="picks">
 <div class="pick them"><h3>Pick Fusion if</h3><p>you want design and CAM in one program, need multi-axis milling or turning, or already know it well.</p></div>
 <div class="pick us"><h3>Pick camshape if</h3><p>you want CAM that works offline with no account, explains each step in plain words, and plans and checks the job for you on a router or laser.</p></div>
 </div>
-<h2>Switching to camshape</h2>
+<h2>How do I switch from Fusion to camshape?</h2>
+<p>Export your parts from Fusion as STEP files, add your bits to camshape once, and pick your controller when you add the machine.</p>
 <ol class="steps">
 <li><b>Your designs</b><span>Export parts from Fusion as STEP and open them in camshape. If you also use Onshape, paste a Part Studio link instead.</span></li>
 <li><b>Your bits</b><span>Fusion&#x27;s tool library doesn&#x27;t come across yet. We&#x27;re working on importing tool libraries from other programs. Until then, you add each bit once per machine in camshape, by typing the sizes off the packaging or by opening the maker&#x27;s STEP, STL or DXF file for it.</span></li>
 <li><b>Your machine</b><span>Pick your controller when you add the machine, and paste its settings from gSender, UGS or ioSender. camshape writes rapid moves and, in Pro, automatic tool changes.</span></li>
 </ol>
-<h2>Questions people ask</h2>
+<h2>What does a first job look like in camshape?</h2>
+<p>Say you've designed a cabinet side panel with two shelf-pin rows and a handle pocket in Fusion and exported it as a STEP file. Open the file in camshape and set the size of your sheet. Press Shape it: camshape drills the holes and cuts the pocket first, then cuts the panel out last with tabs, and gives a plain reason for each step. Watch the simulation at real speed or up to 1000 times faster. Before you can export, camshape blocks the job if a profile, pocket, drill or 3D cut would go into the finished part, if a cut goes too deep into the spoilboard, or if two tools share a number. Print the setup sheet, check the run-time estimate, run an air cut, and then cut the panel.</p>
+<h2>What can't camshape do yet?</h2>
+<p>camshape is new, and it doesn't do everything yet:</p>
+<ul>
+<li>It has no drawing tools of its own. You draw the part in a CAD program and open it as an Onshape link or a STEP, STL, DXF or SVG file. 3MF files don't open yet.</li>
+<li>It's for 3-axis CNC routers and lasers. Metal-cutting milling machines and 4- and 5-axis machines aren't supported yet.</li>
+<li>Its output has run on real grblHAL and grbl 1.1 routers, the Laguna SmartShop BR-ATC and a diode laser on grblHAL. The outputs for FluidNC, Carbide Motion, Mach3 and Mach4, LinuxCNC, Masso and other controllers follow each maker's documentation but haven't run on a real machine yet.</li>
+<li>Chamfers, facing, V-carves, inlays and form carving aren't checked against the part.</li>
+<li>Its automatic speeds and feeds are starting points, and run times are estimates.</li>
+<li>Tool libraries from other programs don't import yet.</li>
+</ul>
+<h2>What else do people ask?</h2>
 <details><summary>Does camshape need an account or the internet?</summary><p>No. camshape works without the internet, and your jobs stay on your computer. It goes online to check for updates when it starts, when you import from Onshape, and, with Pro, to check the license now and then. Pro works offline for up to 30 days at a time.</p></details>
 <details><summary>Can I use camshape for paid work?</summary><p>Yes. The free version has no limit on commercial use, and Pro adds the professional features.</p></details>
 <details><summary>Can I open my Fusion designs in camshape?</summary><p>Yes. Export the part from Fusion as a STEP file and open it in camshape. Fusion&#x27;s CAM setups don&#x27;t come across, and its tool library doesn&#x27;t yet: we&#x27;re working on importing tool libraries from other programs.</p></details>

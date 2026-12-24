@@ -55,7 +55,7 @@
   "url": "https://camshape.app/"
  },
  "datePublished": "2026-12-22T21:55:07-07:00",
- "dateModified": "2026-12-23T00:48:13-07:00",
+ "dateModified": "2026-12-23T23:30:00-07:00",
  "inLanguage": "en"
 }
 </script>
@@ -163,7 +163,8 @@ analytics.init({
 <h1>camshape vs Vectric VCarve</h1>
 <p class="lead">Vectric VCarve is the established design and CAM suite for hobby and sign-shop routers, with a big user forum behind it. camshape is a newer, smaller program for everyday router and laser jobs. Here&#x27;s the plain difference.</p>
 <p class="checked">Prices and features checked on each maker's website in December 2026.</p>
-<h2>Side by side</h2>
+<h2>How does camshape compare with VCarve?</h2>
+<p>VCarve is the bigger program, with its own drawing tools for signs and lettering and a large forum, while camshape is smaller, opens the model you already have, plans the cuts for you, and runs on Mac as well as Windows.</p>
 <div class="rows">
 <div class="row">
 <h3>Price</h3>
@@ -215,18 +216,32 @@ analytics.init({
 </div>
 </div>
 </div>
-<h2>Which one to pick</h2>
+<h2>Should I pick VCarve or camshape?</h2>
+<p>VCarve suits sign makers who design on Windows and want a big community; camshape suits parts drawn in a CAD program, Mac users, and anyone who wants everyday jobs planned and checked without paying for a suite.</p>
 <div class="picks">
 <div class="pick them"><h3>Pick VCarve if</h3><p>you design signs and lettering from scratch, want a big community and years of tutorials, and work on Windows.</p></div>
 <div class="pick us"><h3>Pick camshape if</h3><p>you design parts in Onshape or another CAD program, work on a Mac, or want everyday jobs planned and checked without paying for a whole suite.</p></div>
 </div>
-<h2>Switching to camshape</h2>
+<h2>How do I switch from VCarve to camshape?</h2>
+<p>Export your designs from VCarve as DXF or SVG (or STEP or STL for 3D parts), add your bits to camshape once, and pick your controller when you add the machine.</p>
 <ol class="steps">
 <li><b>Your designs</b><span>Export them from VCarve as DXF or SVG and open them in camshape. For 3D parts, use STEP or STL.</span></li>
 <li><b>Your bits</b><span>VCarve&#x27;s tool database doesn&#x27;t come across yet. We&#x27;re working on importing tool libraries from other programs. Until then, you add each bit once per machine in camshape, by typing the sizes off the packaging or by opening the maker&#x27;s STEP, STL or DXF file for it.</span></li>
 <li><b>Your machine</b><span>Pick your controller when you add the machine, and paste its settings from gSender, UGS or ioSender. The machines table on the home page shows which outputs have run on a real machine.</span></li>
 </ol>
-<h2>Questions people ask</h2>
+<h2>What does a first job look like in camshape?</h2>
+<p>Say you've drawn a cabinet side panel with two shelf-pin rows and a handle pocket in Onshape or another CAD program. Open the file in camshape and set the size of your sheet. Press Shape it: camshape drills the holes and cuts the pocket first, then cuts the panel out last with tabs, and gives a plain reason for each step. Watch the simulation at real speed or up to 1000 times faster. Before you can export, camshape blocks the job if a profile, pocket, drill or 3D cut would go into the finished part, if a cut goes too deep into the spoilboard, or if two tools share a number. Print the setup sheet, check the run-time estimate, run an air cut, and then cut the panel.</p>
+<h2>What can't camshape do yet?</h2>
+<p>camshape is new, and it doesn't do everything yet:</p>
+<ul>
+<li>It has no drawing tools of its own. You draw the part in a CAD program and open it as an Onshape link or a STEP, STL, DXF or SVG file. 3MF files don't open yet.</li>
+<li>It's for 3-axis CNC routers and lasers. Metal-cutting milling machines and 4- and 5-axis machines aren't supported yet.</li>
+<li>Its output has run on real grblHAL and grbl 1.1 routers, the Laguna SmartShop BR-ATC and a diode laser on grblHAL. The outputs for FluidNC, Carbide Motion, Mach3 and Mach4, LinuxCNC, Masso and other controllers follow each maker's documentation but haven't run on a real machine yet.</li>
+<li>Chamfers, facing, V-carves, inlays and form carving aren't checked against the part.</li>
+<li>Its automatic speeds and feeds are starting points, and run times are estimates.</li>
+<li>Tool libraries from other programs don't import yet.</li>
+</ul>
+<h2>What else do people ask?</h2>
 <details><summary>Is camshape cheaper than VCarve?</summary><p>Yes. The free version costs nothing. Pro lifetime is $399, less than VCarve Pro at $699, and early adopters pay $199, less than VCarve Desktop at $349. VCarve has design tools that camshape doesn&#x27;t, so compare what you need.</p></details>
 <details><summary>Does camshape run on a Mac?</summary><p>Yes. camshape runs on Windows and on Macs with Apple silicon or Intel. VCarve runs on Windows only.</p></details>
 <details><summary>Can I bring my VCarve tool database?</summary><p>Not yet, but we&#x27;re working on importing tool libraries from other programs. Until then, add your bits in camshape by typing their sizes, or open the maker&#x27;s STEP, STL or DXF file and camshape reads the shape for you.</p></details>
