@@ -75,7 +75,9 @@ function jsonLd(article) {
   const data = article.jsonLd;
   if (!data || typeof data !== 'object' || Array.isArray(data) || !Object.keys(data).length) return '';
   const url = postUrl(article.slug);
-  const full = data.url ? data : { ...data, url, mainEntityOfPage: url };
+  // The headline and description follow the approved article, which may differ from HeyCatch's.
+  const full = { ...data, headline: article.title, description: article.meta_description };
+  if (!data.url) Object.assign(full, { url, mainEntityOfPage: url });
   return `<script type="application/ld+json">${JSON.stringify(full).replace(/</g, '\\u003c')}</script>\n`;
 }
 

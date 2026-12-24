@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { test } from 'node:test';
-import { loadArticles } from './articles.mjs';
+import { readApproved, reviewBranch, waitingForReview, writeForReview } from './approved.mjs';
+import { fetchArticles } from './heycatch.mjs';
 import { cleanArticle, isSafeSlug, renderIndex, renderPost, sitemapEntries, withContents } from './render.mjs';
 
 const KEY = 'hck_lv_test';
@@ -40,62 +44,64 @@ function api(articles, fail = {}) {
   };
   return { fetch, calls };
 }
-const load = (fake, saved = [], warnings = []) =>
-  loadArticles({ key: KEY, saved, fetch: fake.fetch, warn: (w) => warnings.push(w) });
+const load = (fake) => fetchArticles({ key: KEY, fetch: fake.fetch });
 
 test('reads every page of the list, in order', async () => {
   const all = Array.from({ length: 120 }, (_, i) => article(`post-${i}`));
   const fake = api(all);
-  const { articles, stale } = await load(fake);
-  assert.deepEqual(articles.map((a) => a.slug), all.map((a) => a.slug));
-  assert.equal(stale, false);
+  assert.deepEqual((await load(fake)).map((a) => a.slug), all.map((a) => a.slug));
   assert.equal(fake.calls.filter((c) => c === '/articles').length, 3);
 });
 
-test('asks again only for articles that changed', async () => {
-  const saved = [article('same'), article('changed', { updated_at: 'old' })];
-  const fake = api([article('same'), article('changed')]);
-  await load(fake, saved);
-  assert.deepEqual(fake.calls, ['/articles', '/articles/changed']);
+test('fails without showing the key', async () => {
+  const hidesKey = (error) => !String(error.stack).includes(KEY);
+  for (const status of [401, 403, 500]) await assert.rejects(load(api([], { '/articles': [status] })), hidesKey);
+  await assert.rejects(load(api([article('a')], { '/articles/a': [500] })), hidesKey);
+  await assert.rejects(load({ fetch: async (url) => { throw new Error(`failed: ${url}`); } }), hidesKey);
+  await assert.rejects(fetchArticles({ key: '' }), /not set/);
 });
 
-test('keeps the last good articles when HeyCatch fails, without showing the key', async () => {
-  for (const status of [401, 500]) {
-    const warnings = [];
-    const result = await load(api([], { '/articles': [status] }), [article('good')], warnings);
-    assert.deepEqual([result.articles.length, result.stale], [1, true]);
-    assert.ok(!warnings.join().includes(KEY));
-  }
-  const offline = { fetch: async (url) => { throw new Error(`failed: ${url}`); } };
-  const warnings = [];
-  assert.equal((await load(offline, [article('good')], warnings)).articles.length, 1);
-  assert.ok(!warnings.join().includes(KEY));
-  assert.deepEqual(await loadArticles({ key: '', warn() {} }), { articles: [], stale: true });
-});
-
-test('a revoked key empties the blog', async () => {
-  const result = await load(api([], { '/articles': [403] }), [article('good')]);
-  assert.deepEqual(result, { articles: [], stale: false });
-});
-
-test('waits and tries once more after 429, then gives up', async () => {
-  const once = api([article('a')], { '/articles': [429] });
-  assert.equal((await load(once)).articles.length, 1);
+test('waits and tries once more after 429, then gives up; skips an article taken down', async () => {
+  assert.equal((await load(api([article('a')], { '/articles': [429] }))).length, 1);
   const always = api([article('a')], { '/articles': [429, 429, 429] });
-  assert.equal((await load(always)).stale, true);
+  await assert.rejects(load(always));
   assert.equal(always.calls.length, 2);
+  assert.equal((await load(api([article('a'), article('b')], { '/articles/b': [404] }))).length, 1);
 });
 
-test('one article that fails does not lose the others', async () => {
-  const fake = api([article('a'), article('b'), article('gone')], { '/articles/b': [500], '/articles/gone': [404] });
-  const { articles, stale } = await load(fake);
-  assert.deepEqual([articles.map((a) => a.slug), stale], [['a'], true]);
+function inFolder(run) {
+  const folder = mkdtempSync(join(tmpdir(), 'articles-'));
+  try { run(folder); } finally { rmSync(folder, { recursive: true }); }
+}
+
+test('an article is cleaned when it is taken for review, one block per line', () => inFolder((folder) => {
+  writeForReview(folder, article('a', { content_html: '<!-- hidden --><p>One</p><script>x()</script><ul><li>Two</li></ul>', content_markdown: 'x' }));
+  assert.equal(readFileSync(join(folder, 'a.html'), 'utf8'), '<p>One</p>\n<ul>\n<li>Two</li>\n</ul>\n');
+  assert.doesNotMatch(readFileSync(join(folder, 'a.json'), 'utf8'), /content_/);
+  assert.equal(readApproved(folder)[0].title, 'Title of a');
+  assert.throws(() => writeForReview(folder, article('../a')));
+}));
+
+test('approved articles come newest first, and broken ones stop the build', () => inFolder((folder) => {
+  writeForReview(folder, article('old', { published: '2026-01-01' }));
+  writeForReview(folder, article('new', { published: '2026-02-01' }));
+  assert.deepEqual(readApproved(folder).map((a) => a.slug), ['new', 'old']);
+  writeFileSync(join(folder, 'old.html'), ' ');
+  assert.throws(() => readApproved(folder), /empty/);
+  assert.deepEqual(readApproved(join(folder, 'none')), []);
+}));
+
+test('only new and changed articles wait for review, each version on its own branch', () => {
+  const approved = [article('same'), article('changed', { updated_at: '2026-01-01T00:00:00Z' })];
+  const waiting = waitingForReview([article('same'), article('changed'), article('new')], approved);
+  assert.deepEqual(waiting.map((a) => a.slug), ['changed', 'new']);
+  assert.equal(reviewBranch(article('a')), 'claude/article-a-20261015080000');
 });
 
 test('refuses slugs that could leave the blog folder', async () => {
   for (const bad of ['../index', 'a/b', 'index', '', '.', 'a"b', null]) assert.equal(isSafeSlug(bad), false);
   assert.equal(isSafeSlug('how-to-get-first-users'), true);
-  assert.deepEqual((await load(api([article('../x')]))).articles, []);
+  assert.deepEqual(await load(api([article('../x')])), []);
 });
 
 test('cleans unsafe HTML and keeps the structure', () => {
@@ -119,14 +125,14 @@ test('puts the table of contents after the takeaways, without the FAQ', () => {
 });
 
 test('the article page has the right head, and the description only there', () => {
-  const html = renderPost(article('a', { title: 'A <b> & "q"', jsonLd: { '@type': 'Article', headline: '</script><b>' } }));
+  const html = renderPost(article('a', { title: 'A <b> & "q"', jsonLd: { '@type': 'Article', headline: 'old', x: '</script><b>' } }));
   assert.match(html, /<title>A &#60;b&#62; &#38; &#34;q&#34;<\/title>/);
   assert.match(html, /<link rel="canonical" href="https:\/\/camshape\.app\/blog\/a">/);
   assert.match(html, /<meta property="og:type" content="article">/);
   assert.equal(html.match(/<h1>/g).length, 1);
   assert.doesNotMatch(html.split('<body>')[1], /Meta of a/);
   const ld = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
-  assert.deepEqual([ld.headline, ld.url, ld.mainEntityOfPage], ['</script><b>', 'https://camshape.app/blog/a', 'https://camshape.app/blog/a']);
+  assert.deepEqual([ld.x, ld.headline, ld.url, ld.mainEntityOfPage], ['</script><b>', 'A <b> & "q"', 'https://camshape.app/blog/a', 'https://camshape.app/blog/a']);
   assert.doesNotMatch(renderPost(article('a')), /ld\+json/);
 });
 
