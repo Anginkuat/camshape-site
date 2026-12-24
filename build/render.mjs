@@ -71,14 +71,25 @@ function languageOf(article) {
   return ` lang="${language}"${RIGHT_TO_LEFT.test(language) ? ' dir="rtl"' : ''}`;
 }
 
+/** Written here from checked fields. HeyCatch's own `jsonLd` could repeat a claim the checker removed. */
 function jsonLd(article) {
-  const data = article.jsonLd;
-  if (!data || typeof data !== 'object' || Array.isArray(data) || !Object.keys(data).length) return '';
   const url = postUrl(article.slug);
-  // The headline and description follow the approved article, which may differ from HeyCatch's.
-  const full = { ...data, headline: article.title, description: article.meta_description };
-  if (!data.url) Object.assign(full, { url, mainEntityOfPage: url });
-  return `<script type="application/ld+json">${JSON.stringify(full).replace(/</g, '\\u003c')}</script>\n`;
+  const camshape = { '@type': 'Organization', '@id': `${SITE}/#organization`, name: 'camshape', url: `${SITE}/` };
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: article.title,
+    description: article.meta_description,
+    url,
+    mainEntityOfPage: url,
+    image: `${SITE}/img/main.jpg`,
+    author: camshape,
+    publisher: camshape,
+    datePublished: article.published_at || article.published,
+    dateModified: article.updated_at || article.updated,
+    inLanguage: article.language || 'en',
+  };
+  return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n`;
 }
 
 function page({ title, description, url, type, extraHead = '', main, hasArticles }) {

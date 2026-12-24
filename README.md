@@ -12,9 +12,13 @@ HeyCatch writes the articles, and **only articles in `articles/` are published**
 1. Once a day, "Incoming articles" copies HeyCatch's articles to the branch `incoming-articles`. It
    needs the secret `HEYCATCH_API_KEY` (the `hck_lv_...` key from HeyCatch > Settings > Integrations).
    This asks for it without showing it: `gh secret set HEYCATCH_API_KEY -R Anginkuat/camshape-site`
-2. A Claude agent checks each new or changed article, fixes it and opens a pull request. Its second
+2. A Claude agent follows `fact-checker/instructions.md`: it checks each new or changed article, fixes
+   it and opens a pull request. Its second
    commit shows the fixes.
-3. **Merge** the pull request to publish the article. Close it to turn that version down.
+3. **Merge** the pull request to publish the article. Close it to turn that version down. Merge only if
+   "Files changed" shows just the article's two files, both in `articles/`, and the checks are green.
+
+Update `fact-checker/camshape-facts.md` at each camshape release: the agent checks claims against it.
 
 An edit made in HeyCatch later goes through the same steps. To take an article down, delete its two
 files from `articles/`. `build/` holds the code; it cleans the articles' HTML with `sanitize-html`.

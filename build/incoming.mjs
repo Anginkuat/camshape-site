@@ -8,9 +8,9 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { readApproved, reviewBranch, waitingForReview, writeForReview } from './approved.mjs';
+import { keptFields, readApproved, reviewBranch, waitingForReview, writeForReview } from './approved.mjs';
 import { fetchArticles } from './heycatch.mjs';
-import { cleanArticle } from './render.mjs';
+import { cleanArticle, isSafeSlug } from './render.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const ARTICLES = join(ROOT, 'articles');
@@ -21,14 +21,18 @@ const readIncoming = () =>
   git('ls-tree', '--name-only', BRANCH, 'incoming/')
     .split('\n')
     .filter((file) => file.endsWith('.json'))
-    .map((file) => JSON.parse(git('show', `${BRANCH}:${file}`)));
+    .map((file) => JSON.parse(git('show', `${BRANCH}:${file}`)))
+    .filter((article) => isSafeSlug(article.slug));
 
 const [command, argument] = process.argv.slice(2);
 if (command === 'fetch' && argument) {
   const articles = await fetchArticles({ key: process.env.HEYCATCH_API_KEY });
   rmSync(argument, { recursive: true, force: true });
   mkdirSync(argument, { recursive: true });
-  for (const article of articles) writeFileSync(join(argument, `${article.slug}.json`), `${JSON.stringify(article, null, 2)}\n`);
+  for (const article of articles) {
+    const saved = { ...keptFields(article), content_html: article.content_html };
+    writeFileSync(join(argument, `${article.slug}.json`), `${JSON.stringify(saved, null, 2)}\n`);
+  }
   console.log(`Saved ${articles.length} article(s).`);
 } else if (command === 'list') {
   const incoming = readIncoming();

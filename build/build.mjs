@@ -12,7 +12,7 @@ const OUT = join(ROOT, '_site');
 const BLOG_LINK = '<!--blog-link-->';
 
 /** Files in the repo that aren't part of the website. */
-const NOT_PAGES = /^(articles\/|build\/|\.github\/|\.gitignore$|README\.md$|package(-lock)?\.json$)/;
+const NOT_PAGES = /^(articles\/|build\/|fact-checker\/|\.github\/|\.gitignore$|README\.md$|package(-lock)?\.json$)/;
 
 const articles = readApproved(join(ROOT, 'articles'));
 

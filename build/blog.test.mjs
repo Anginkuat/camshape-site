@@ -125,15 +125,15 @@ test('puts the table of contents after the takeaways, without the FAQ', () => {
 });
 
 test('the article page has the right head, and the description only there', () => {
-  const html = renderPost(article('a', { title: 'A <b> & "q"', jsonLd: { '@type': 'Article', headline: 'old', x: '</script><b>' } }));
+  const html = renderPost(article('a', { title: 'A <b> & "q"', jsonLd: { articleBody: 'unchecked' } }));
   assert.match(html, /<title>A &#60;b&#62; &#38; &#34;q&#34;<\/title>/);
   assert.match(html, /<link rel="canonical" href="https:\/\/camshape\.app\/blog\/a">/);
   assert.match(html, /<meta property="og:type" content="article">/);
   assert.equal(html.match(/<h1>/g).length, 1);
   assert.doesNotMatch(html.split('<body>')[1], /Meta of a/);
   const ld = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
-  assert.deepEqual([ld.x, ld.headline, ld.url, ld.mainEntityOfPage], ['</script><b>', 'A <b> & "q"', 'https://camshape.app/blog/a', 'https://camshape.app/blog/a']);
-  assert.doesNotMatch(renderPost(article('a')), /ld\+json/);
+  assert.deepEqual([ld.headline, ld.url], ['A <b> & "q"', 'https://camshape.app/blog/a']);
+  assert.doesNotMatch(html, /unchecked/);
 });
 
 test('marks other languages, right to left where needed', () => {

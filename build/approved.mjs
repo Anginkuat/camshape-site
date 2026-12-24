@@ -5,7 +5,8 @@ import { join } from 'node:path';
 import { cleanArticle, isSafeSlug } from './render.mjs';
 
 /** What is kept from HeyCatch. `updated_at` says which of its versions this one came from. */
-const KEPT = ['slug', 'title', 'meta_description', 'published', 'published_at', 'updated', 'updated_at', 'read_time', 'language', 'jsonLd'];
+const KEPT = ['slug', 'title', 'meta_description', 'published', 'published_at', 'updated', 'updated_at', 'read_time', 'language'];
+export const keptFields = (article) => Object.fromEntries(KEPT.filter((k) => article[k] !== undefined).map((k) => [k, article[k]]));
 
 /** One block per line, so a pull request shows exactly which sentences changed. */
 const oneBlockPerLine = (html) =>
@@ -30,8 +31,7 @@ export function readApproved(folder) {
 export function writeForReview(folder, article) {
   if (!isSafeSlug(article.slug)) throw new Error('That slug is not safe to use');
   mkdirSync(folder, { recursive: true });
-  const kept = Object.fromEntries(KEPT.filter((k) => article[k] !== undefined).map((k) => [k, article[k]]));
-  writeFileSync(join(folder, `${article.slug}.json`), `${JSON.stringify(kept, null, 2)}\n`);
+  writeFileSync(join(folder, `${article.slug}.json`), `${JSON.stringify(keptFields(article), null, 2)}\n`);
   writeFileSync(join(folder, `${article.slug}.html`), oneBlockPerLine(cleanArticle(article.content_html)));
 }
 
