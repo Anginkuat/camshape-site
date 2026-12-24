@@ -8,7 +8,7 @@
   },
   "scripts": {
     "build": "node build/build.mjs",
-    "test": "node --test build/"
+    "test": "node --test 'build/*.test.mjs'"
   },
   "dependencies": {
     "sanitize-html": "2.19.0"
