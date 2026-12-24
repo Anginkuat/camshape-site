@@ -25,6 +25,18 @@ files from `articles/`. `build/` holds the code; it cleans the articles' HTML wi
 
 `<!--blog-link-->` in a page's menu becomes the Blog link once an article is published.
 
+## Buying Pro
+
+`checkout.js` opens Paddle's checkout from the buttons under Pricing, then goes to `/thanks/`, which shows the
+license key. On camshape.app the buttons stay hidden until the live IDs are filled in (`LIVE`, printed by
+`node scripts/paddle-setup.mjs --live` in the app's repo) and it is January 12, 2027 in Utah. To buy before then,
+as a test with real money: https://camshape.app/#try-checkout
+
+To try it without real money: `npm run build`, then `python3 -m http.server 8123 --bind 127.0.0.1` in `_site/`, and open
+http://localhost:8123 (exactly that address: `localhost` picks Paddle's sandbox, and the test license server
+answers only port 8123). Card 4242 4242 4242 4242, any later date, CVV 100. The key shows only if the test license
+server is running (`npm run dev` in the app's `server/`).
+
 ## Trying it on your computer
 
 Needs Node 24. `npm ci --ignore-scripts`, `npm test`, then `npm run build` makes the site in `_site/`.

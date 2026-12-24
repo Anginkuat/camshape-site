@@ -2,10 +2,10 @@
 # ignores this file and can't send headers of its own, so nothing here is active yet.
 # The Content-Security-Policy starts as Report-Only: it blocks nothing, and the browser console
 # lists what it would have blocked. After a clean week, rename it to Content-Security-Policy.
-# Add Paddle's hosts to it before the checkout goes on the site.
+# Paddle publishes no list of hosts for its checkout, so all of paddle.com is allowed.
 /*
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
-  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://esm.sh; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://app.kit.com https://in.heycatch.ai; form-action 'self' https://app.kit.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://esm.sh https://*.paddle.com; style-src 'self' 'unsafe-inline' https://*.paddle.com; img-src 'self' data: https://*.paddle.com; frame-src https://*.paddle.com; connect-src 'self' https://cloudflareinsights.com https://app.kit.com https://in.heycatch.ai https://api.camshape.app https://*.paddle.com; form-action 'self' https://app.kit.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
