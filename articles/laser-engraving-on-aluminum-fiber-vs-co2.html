@@ -1,0 +1,91 @@
+<h2>Key takeaways</h2>
+<ul>
+<li>CO2 lasers mark anodized and powder-coated aluminum cleanly by ablating the coating, but cannot mark bare aluminum directly.</li>
+<li>Bare aluminum needs a fiber laser at 1064nm or a marking compound applied before CO2 engraving.</li>
+<li>Dark anodized colors usually give the strongest contrast, because the laser takes out the dye and leaves a light mark.</li>
+<li>Diode lasers mark coated aluminum but struggle on bare stock at their power levels.</li>
+<li>A CO2 machine plus marking compound covers occasional bare-metal marks; buy fiber only when bare aluminum becomes routine work.</li>
+<li>Aluminum reflects the beam. Use a full enclosure or eyewear rated for your laser's wavelength, vent the fumes outside, and never leave the laser running unattended.</li>
+</ul>
+<p>For laser engraving on aluminum, match the laser type to the surface: a CO2 laser marks anodized and powder-coated aluminum cleanly, while bare aluminum generally needs a fiber laser or a marking spray. This guide covers what each surface needs, how to work safely, and what a small shop should budget.</p>
+<p><strong>Before you start:</strong> check that your laser's maker allows aluminum. Some safety offices ban reflective metals, aluminum included, unless the maker approves them (<a href="https://www.colorado.edu/ehs/laser-cutters">University of Colorado</a>). A reflected beam can injure your eyes, and the 1064nm and 10.6μm beams are invisible. Keep the enclosure closed, or have everyone in the room wear eyewear rated for your laser's exact wavelength (<a href="https://ehs.yale.edu/laser-safety-faqs">Yale laser safety</a>). Vent the fumes outside, keep a fire extinguisher close, and stay with the job.</p>
+<h2 id="can-a-co2-laser-engrave-aluminum-or-do-you-need-a-fiber-laser">Can a CO2 laser engrave aluminum, or do you need a fiber laser?</h2>
+<h3>Why bare aluminum reflects 1064nm and 10.6μm light differently</h3>
+<p>Bare aluminum reflects most of the 10.6μm light a CO2 laser emits, so little of the beam's energy goes into the surface. Fiber lasers run at about 1064nm. Aluminum reflects most of that too, but it absorbs it better than CO2 light, which is why fiber is the usual choice for marking bare aluminum (<a href="https://laserax.com/laser-marking/aluminum">Laserax</a>).</p>
+<p>A fiber laser concentrates that light in a very small spot, so enough is absorbed to change the metal's surface without any coating. The mark can be anything from white to dark gray or black, depending on the laser and its settings. A CO2 laser at 10.6μm struggles to do that on bare stock, because so much of the light is reflected. The same CO2 machine works well on wood and acrylic, which absorb 10.6μm light. That is why shops that mark bare aluminum regularly tend to choose a 1064nm machine rather than a more powerful CO2 one.</p>
+<h3>What a CO2 laser can and cannot do on aluminum</h3>
+<p>CO2 can mark anodized and powder-coated aluminum, because the beam works on the coating rather than the metal. It is not suited to marking bare aluminum directly. If your work is mostly coated stock, a CO2 machine plus good settings covers it; if you need bare-metal marks, that is fiber territory. camshape has starting settings for engraving anodized aluminum, worked out from your kind of laser, its power and its dot size. It has none for bare or powder-coated aluminum, so for those you type in your own. Its laser output is G-code for grblHAL controllers. It has run on a diode laser, but not yet on a CO2 or fiber laser (<a href="https://camshape.app/vs/fusion/">how it compares to Fusion</a>).</p>
+<h2 id="how-does-laser-engraving-on-anodized-aluminum-differ-from-bare-a">How does laser engraving on anodized aluminum differ from bare aluminum?</h2>
+<p>Anodized aluminum is one of the easiest metal surfaces to mark. The laser bleaches or removes part of the colored oxide coating and leaves a crisp, permanent mark, often in one pass. Bare aluminum is the opposite: it reflects much of the light and carries heat away quickly, so without a fiber laser or a marking compound the mark comes out faint or not at all.</p>
+<h3>Anodized: ablate the coating, not the metal</h3>
+<p>Start with low power and high speed on a scrap piece, and add power only until the mark is clear. Darker colors usually give the strongest contrast, and clear anodizing the weakest. The result is a white or silver mark. If the laser goes right through the coating, the bare metal there loses the protection the anodizing gave it.</p>
+<h3>Bare aluminum: needs fiber power or a marking compound</h3>
+<p>A fiber laser at 1064nm can mark bare metal directly. With a CO2 machine, shops use a marking spray or paste: coat the part, let it dry completely, laser it, then wash the residue off (<a href="https://www.troteclaser.com/en/faqs/metal-engraving-marking">Trotec</a>). The mark is dark, but you have added coating, drying and washing to every part. Check that the product is made for aluminum, and read its safety data sheet first: Trotec says these products are <a href="https://www.troteclaser.com/en-us/learn-support/helpcenter/productivity-metalmarking">classed as hazardous materials</a>.</p>
+<h3>Powder-coated aluminum: similar to anodized, with caveats</h3>
+<p>Powder coat is a layer of plastic, usually much thicker than anodizing. The laser burns it away to show the metal or primer underneath. Thick or textured coatings may need more passes. Burning plastic gives off harmful fumes, so run the extraction, and ask the coater what the coating is made of. Never laser a vinyl (PVC) coating: it gives off hydrogen chloride, which harms your lungs and corrodes the machine.</p>
+<table>
+<thead>
+<tr>
+<th>Surface</th><th>What the mark looks like</th><th>Difficulty</th></tr>
+</thead>
+<tbody>
+<tr>
+<td>Anodized</td><td>White/silver, high contrast on dark colors</td><td>Easiest</td></tr>
+<tr>
+<td>Powder-coated</td><td>Metal or primer showing through the coating</td><td>Easy, but may need more passes</td></tr>
+<tr>
+<td>Bare</td><td>Faint unless fiber or compound used</td><td>Hardest</td></tr>
+</tbody>
+</table>
+<p>If your laser runs on G-code, planning the operations and checking the settings before export is where tools like <a href="https://camshape.app/">camshape</a> fit into the workflow.</p>
+<h2 id="what-surface-preparation-improves-laser-engraving-results-on-alu">What surface preparation improves laser engraving results on aluminum?</h2>
+<h3>Cleaning and degreasing</h3>
+<p>Wipe the surface with isopropyl alcohol before marking. Oils, fingerprints and oxidation change how the beam is absorbed, so settings that work on clean stock can come out patchy on a handled part. Isopropyl alcohol is <a href="https://www.cdc.gov/niosh/npg/npgd0359.html">highly flammable</a>: let it dry completely, and move the bottle and rags well away before you start the laser.</p>
+<h3>Marking compounds for CO2 lasers</h3>
+<p>Bare aluminum reflects most of a 10.6 micron CO2 beam, which is why it barely marks without help. Marking compounds such as CerMark and TherMark give the laser something to absorb. The laser bonds the compound to the metal where it hits, and the rest washes off. Follow the maker's instructions for coating, drying and ventilation. Anodized and powder-coated aluminum need none of this, since the coating absorbs the beam directly.</p>
+<h3>When to skip preparation</h3>
+<p>Marking anodized stock? Clean it, let it dry, and test your settings on a scrap of the same material. The <a href="https://camshape.app/guide/">camshape guide</a> covers the dry run and the framing file, which let you check placement with the laser off before you mark the part.</p>
+<h2 id="what-power-and-wavelength-specs-matter-for-a-laser-engraver-for">What power and wavelength specs matter for a laser engraver for aluminum?</h2>
+<p>The wavelength decides how much of the beam is absorbed. Aluminum reflects nearly all of the 10.6 micron CO2 wavelength, so a CO2 machine is only practical on a coating or an applied marking compound. Fiber lasers run near 1064 nanometers, which aluminum absorbs better, so they can mark both bare and anodized stock.</p>
+<h3>Fiber laser wattage thresholds for production marking</h3>
+<p>More power mainly buys speed and depth. The right wattage depends on the mark, the alloy and the laser's pulse settings, so send the machine's maker a sample of your own part and ask for a test mark before you buy. Don't count on annealed marks, the smooth dark marks used on steel and titanium: annealing <a href="https://www.trumpf.com/en_US/solutions/applications/laser-marking/annealing/">doesn't work on aluminum</a>.</p>
+<h3>Diode and CO2 workarounds and their limits</h3>
+<p>Blue diode lasers (around 450nm) mark anodized aluminum but struggle on bare stock. CO2 users apply a marking compound, which adds prep to every part, or mark an anodized layer instead. Check what controls the laser too. camshape writes G-code for grblHAL lasers. Fiber markers that steer the beam with mirrors (galvo lasers), and many cabinet CO2 lasers, use <a href="https://docs.lightburnsoftware.com/2.1/Explainers/LaserTypes/">other kinds of controller</a> and need their own software. For router work, see how camshape compares with <a href="https://camshape.app/vs/vectric-vcarve/">Vectric VCarve</a>.</p>
+<h2 id="when-is-laser-engraving-on-aluminum-the-right-choice-versus-engr">When is laser engraving on aluminum the right choice versus engraving on plastics?</h2>
+<h3>Durability, heat and outdoor use</h3>
+<p>Aluminum usually wins when the part has to survive heat, because most plastics soften, warp or melt long before it does. Anodizing also adds a hard oxide surface, which suits nameplates, control panels and tooling tags. Color is the weak point outdoors: anodizing dyes <a href="https://finishingandcoating.com/index.php/anodizingcat/877-anodizing-for-architectural-light-fastness">vary greatly in how well they resist UV</a>. If a marked part will see sun, weather or strong cleaning chemicals, ask the anodizer for a finish rated for it.</p>
+<h3>Where plastics mark faster and cheaper</h3>
+<p>Plastics still earn their place on volume work. Acrylic and two-color engraving plastics are easy to engrave with a CO2 laser, and come in colors that give you contrast without anodizing. For indoor labels, signage and short runs, plastic is often the simpler job.</p>
+<h3>Laser safety differences between the two</h3>
+<p>With aluminum, the main extra danger is reflection. Even a reflected beam from a Class 4 laser (more than half a watt) can injure your eyes (<a href="https://ehs.yale.edu/laser-safety-faqs">Yale</a>). Eyewear for one wavelength doesn't protect you from another, so a pair made for a blue diode is no use with a fiber or CO2 laser unless it is rated for that wavelength too.</p>
+<p>With plastics, the main extra dangers are poisonous fumes and fire. Never laser PVC or vinyl, which gives off hydrogen chloride, or ABS, which <a href="https://drs.illinois.edu/Page/SafetyLibrary/LaserCutters">gives off cyanide gas</a>. If you don't know what a plastic is, don't laser it. For both materials, vent the fumes outside, and <a href="https://www.colorado.edu/ehs/laser-cutters">never leave the laser unattended</a>.</p>
+<p>camshape blocks the export when you pick a material it rates as never safe to laser, such as PVC, vinyl or ABS. It can't see what is really on the machine, so it only helps if you pick the right one.</p>
+<h2 id="how-do-anodized-aluminum-color-options-affect-laser-marking-resu">How do anodized aluminum color options affect laser marking results?</h2>
+<h3>Colors that bleach to white</h3>
+<p>On dyed anodizing, the laser doesn't add pigment; it takes out the dye. Dark colors usually give the strongest results: black anodized turns white or silver where the beam hits, and dark blue, green and red also leave a light mark. That makes black anodized with light marks a good choice for control panels and tags. Lighter colors leave less contrast, so the mark is visible but soft.</p>
+<h3>Colors that give low contrast</h3>
+<p>Clear anodized has no dye to take out, so the mark is often barely visible. Natural silver, light gray and other pale finishes have the same problem. A MOPA fiber laser, which has adjustable pulse lengths, can make <a href="https://www.troteclaser.com/en-us/learn-support/helpcenter/black-marking-anodized-aluminum">gray to black marks on natural anodized aluminum</a>. Otherwise, expect low contrast on those finishes. Dye and coating vary, so test a scrap piece from each batch.</p>
+<h2 id="what-should-small-shops-budget-for-aluminum-laser-engraving-capa">What should small shops budget for aluminum laser engraving capability?</h2>
+<h3>Machine cost ranges by laser type</h3>
+<p>Prices move often, so treat these as a rough guide. One <a href="https://www.atomm.com/blog/2829-laser-cutting-machine-price">price comparison from fall 2026</a> lists diode machines from about $600, desktop CO2 machines from about $600 to $8,000, and fiber marking machines from about $3,000. Most diode machines only mark coated aluminum. A CO2 machine can mark bare aluminum only through a marking compound. A fiber laser marks bare and anodized aluminum directly. Add the cost of safety to any of them: an enclosure or the right eyewear, fume extraction and a fire extinguisher.</p>
+<h3>Software and workflow costs</h3>
+<p>Marking compounds add a cost per part on CO2, so check the price and coverage of one made for aluminum before committing. Budget for CAM or laser control software too, and for the extra time that coating, drying and washing take compared with marking directly with a fiber laser.</p>
+<h3>A worked budget example for a one-person shop</h3>
+<p>Say you already own a CO2 machine. To mark bare aluminum, you need a marking compound, some test stock and time for the extra steps. Marking directly means a fiber machine from about $3,000, plus its safety equipment, but no compound to buy and less work per part. To compare them, add up the compound and labor for the bare parts you mark in a year, and set that against the price of the fiber machine.</p>
+<h2 id="how-do-you-get-from-a-design-to-a-marked-part-without-fighting-y">How do you get from a design to a marked part without fighting your CAM?</h2>
+<p>If your laser has a grblHAL controller, you can open a DXF or SVG straight in camshape, or an Onshape model that refreshes without losing your operations. For a mark, add a <strong>Laser fill engrave</strong> operation yourself and pick the shapes to fill. Don't use the Shape it button for this: on a laser it plans cuts that go right through the material, and these lasers won't cut aluminum.</p>
+<h3>Laser mode settings that matter on grbl controllers</h3>
+<p>Pick <strong>Anodised aluminium</strong> as the material, and camshape works out a starting power, speed and line spacing from your kind of laser, its power and its dot size. These are starting points, so try them on scrap first. There is no setting for bare or powder-coated aluminum. Turn on laser mode in the controller (<code>$32=1</code>). Then run the framing file with the laser off, so you can see where the job lands before the beam fires.</p>
+<h3>Checks that stop ruined parts before export</h3>
+<p>Export is blocked if you pick a material camshape rates as never safe to laser, and it warns you if you try to cut anodized aluminum instead of engraving it. The simulation plays the laser's path at real speed or up to 1000x faster, with an estimated run time. These checks can't catch everything, so look over the job yourself and stay with the machine while it runs.</p>
+<h2 id="faq">FAQ</h2>
+<h3>Can I engrave aluminum with a diode laser?</h3>
+<p>Diode lasers around 450nm mark anodized and powder-coated aluminum, since the coating absorbs the beam. Bare stock is the problem: aluminum reflects most of the light, and a blue diode laser rarely has the power to make up for it, so the mark comes out faint or not at all. For bare metal you need a fiber laser or a marking compound with a CO2 machine.</p>
+<h3>Does laser engraving on aluminum remove the anodizing?</h3>
+<p>Some or all of it, where the beam hits. The laser bleaches or removes the colored layer and leaves a white or silver mark. If it goes right through, the bare metal there is no longer protected. Dark colors usually give the strongest contrast because there is more dye to take out. Clear anodized has no dye, so the mark is often barely visible.</p>
+<h3>What settings do I use to engrave anodized aluminum with a CO2 laser?</h3>
+<p>There is no single setting, because lasers and coatings differ. Start with low power and high speed on a scrap piece, and add power only until the mark is clear. Clean the surface with isopropyl alcohol first, let it dry completely, and move the bottle and rags away, because the alcohol is highly flammable. Do a dry run or framing pass with the laser off to check placement. Then close the enclosure, turn on the extraction, and stay with the job.</p>
+<h3>Is a fiber laser worth it for a small shop that only marks parts occasionally?</h3>
+<p>Probably not. Fiber machines start at about $3,000, and occasional marks on anodized or powder-coated stock are handled fine by a CO2 machine you may already own. If you need bare-metal marks only sometimes, a marking compound adds coating, drying and washing to each part but avoids the capital cost. Buy fiber when bare aluminum becomes routine work.</p>
+<h3>Can the same machine do laser engraving on plastics and aluminum?</h3>
+<p>A CO2 machine covers both, with a catch. Acrylic and plastics sold for laser engraving can be engraved directly, and coated aluminum marks cleanly. Never laser PVC, vinyl or ABS. Bare aluminum reflects the CO2 wavelength, so it needs a marking spray or paste first. A fiber laser marks bare and anodized aluminum directly but is not the tool for acrylic.</p>
