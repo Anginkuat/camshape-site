@@ -1,0 +1,65 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+import vm from 'node:vm';
+
+const file = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+
+/** The settings the pages get at an address. */
+function shopAt(hostname) {
+  const page = { location: { hostname } };
+  page.window = page;
+  vm.runInNewContext(file('buy/config.js'), page);
+  return page;
+}
+
+// Real money. Checked against docs/paddle.md in the camshape repo: change both together.
+const LIVE = {
+  sandbox: false,
+  token: 'live_141806e0aae001266fff0324823',
+  prices: {
+    monthly: 'pri_01mancjw6t3tpsm3wr0a02724y',
+    yearly: 'pri_01mancjwdj4x4j4b94th3svszb',
+    lifetime: 'pri_01mancjwhtmngnmkt9pkdrzfeg',
+  },
+  earlyAdopter: 'dsc_01mancjwtakjqcv5agc2pa8034',
+  server: 'https://api.camshape.app',
+};
+const plain = (value) => JSON.parse(JSON.stringify(value));
+
+test('camshape.app sells with the live account', () => {
+  for (const host of ['camshape.app', 'www.camshape.app']) assert.deepEqual(plain(shopAt(host).camshapeShop), LIVE);
+});
+
+test('this computer uses only the sandbox, and shares nothing with live', () => {
+  const shop = plain(shopAt('localhost').camshapeShop);
+  assert.equal(shop.sandbox, true);
+  assert.match(shop.token, /^test_/);
+  assert.match(shop.server, /^https:\/\/camshape-license-test\./);
+  const live = JSON.stringify(LIVE);
+  for (const id of [shop.token, shop.earlyAdopter, shop.server, ...Object.values(shop.prices)]) assert.ok(!live.includes(id));
+});
+
+test('any other address sells nothing', () => {
+  for (const host of ['camshape-site.workers.dev', 'example.com', '127.0.0.1', '']) assert.ok(!shopAt(host).camshapeShop);
+});
+
+test('the early adopter price ends with April 12 in Utah', () => {
+  const ends = new Date(shopAt('camshape.app').camshapeEarlyAdopterEnds);
+  assert.equal(ends.toLocaleString('en-US', { timeZone: 'America/Denver' }), '4/13/2027, 12:00:00 AM');
+});
+
+test('the buy and thank-you pages stay out of search, and other companies\' scripts stay off the buy page', () => {
+  for (const page of ['buy/index.html', 'thanks/index.html']) {
+    assert.match(file(page), /<meta name="robots" content="noindex, nofollow">/);
+    assert.doesNotMatch(file(page), /esm\.sh|heycatch/i);
+    assert.ok(!file('sitemap.xml').includes(page.replace('index.html', '')));
+  }
+  assert.doesNotMatch(file('buy/index.html'), /<script[^>]+src="https?:/);
+});
+
+test('the prices shown match the terms of sale', () => {
+  const buy = file('buy/index.html') + file('buy/buy.js');
+  const terms = file('terms/index.html');
+  for (const price of ['$14.99', '$129', '$399', '$199']) assert.ok(buy.includes(price) && terms.includes(price), price);
+});

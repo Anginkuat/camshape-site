@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get camshape Pro</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Choose a camshape Pro plan and pay with Paddle.">
+<link rel="canonical" href="https://camshape.app/buy/">
+<link rel="icon" href="/img/camshape-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/page.css">
+<!-- No visit counters here: this page runs only our own scripts and Paddle's. -->
+<style>
+[hidden]{display:none!important}
+fieldset{border:0;padding:0;margin:28px 0 0;display:grid;gap:12px}
+legend{font-size:22px;font-weight:800;letter-spacing:-.01em;padding:0;margin-bottom:12px}
+.pick{display:flex;align-items:center;gap:14px;border:2px solid var(--line);border-radius:14px;padding:16px 18px;cursor:pointer}
+.pick:has(input:checked){border-color:var(--red)}
+.pick:has(input:focus-visible){outline:3px solid var(--red);outline-offset:3px}
+.pick input{accent-color:var(--red);width:20px;height:20px;margin:0;flex:none}
+.pick span{color:var(--mute);font-size:15px}
+.pick b{display:block;color:var(--ink);font-size:18px}
+.pick .cost{margin-left:auto;text-align:right;color:var(--ink);font-weight:700;font-size:17px}
+.sum{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:24px 0}
+.sum p{margin:6px 0}
+.sum .today{display:flex;justify-content:space-between;font-size:20px;font-weight:800}
+.muted{color:var(--mute);font-size:15px}
+.pay{font:700 17px Manrope,sans-serif;background:var(--red);color:light-dark(#fff,#111315);border:0;border-radius:999px;min-height:52px;padding:12px 30px;cursor:pointer}
+.pay:disabled{opacity:.6;cursor:default}
+.pay:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.note{border:2px solid var(--red);border-radius:14px;padding:14px 18px}
+</style>
+</head>
+<body>
+<header><nav><a class="logo" href="/"><img src="/img/camshape-mark.svg" width="30" height="30" alt="">camshape</a></nav></header>
+<main class="doc">
+<h1>Get camshape Pro</h1>
+<p>One license covers one person on up to 3 computers.</p>
+<p class="note" id="sandbox" hidden>This is a test page. No real money is taken: use Paddle's test card, 4242 4242 4242 4242.</p>
+<noscript><p class="note">Buying needs JavaScript. Turn it on for camshape.app, or write to support@camshape.app.</p></noscript>
+
+<div id="order" hidden>
+<fieldset>
+<legend>Choose a plan</legend>
+<label class="pick"><input type="radio" name="plan" value="monthly"><span><b>Monthly</b>One month free, then billed every month</span><span class="cost">$14.99 a month</span></label>
+<label class="pick"><input type="radio" name="plan" value="yearly"><span><b>Yearly</b>One month free, then billed every year</span><span class="cost">$129 a year</span></label>
+<label class="pick"><input type="radio" name="plan" value="lifetime"><span><b>Lifetime</b>Pay once, no renewals</span><span class="cost" id="lifetime-price"><s>$399</s> $199 once</span></label>
+</fieldset>
+
+<div class="sum" aria-live="polite">
+<p class="today"><span>To pay today, before tax</span><span id="today"></span></p>
+<p id="terms"></p>
+<p class="muted">Prices are in US dollars. Tax depends on where you live. You see the full price before you pay.</p>
+</div>
+
+<p class="muted">By going on, you agree to the <a href="/terms/">terms of sale</a>. You must be an adult where you live. You can cancel at any time, and there is a <a href="/refunds/">14-day refund policy</a>. Paddle takes the payment and never shows us your card number: see the <a href="/privacy/">privacy policy</a>.</p>
+<button class="pay" id="pay" type="button" disabled>Loading…</button>
+<p class="note" id="problem" role="alert" hidden></p>
+</div>
+
+<div id="done" role="status" hidden>
+<h2>All done</h2>
+<p>Paddle has your payment details. Your camshape license key stays the same, so there's nothing to change in the app. You can close this page.</p>
+</div>
+</main>
+<footer><nav class="foot" aria-label="Site"><a href="/#pricing">Pricing</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a><a href="/privacy/">Privacy</a><a href="mailto:support@camshape.app">support@camshape.app</a></nav>&copy; 2026 CAMSHAPE LLC</footer>
+<script src="/buy/config.js"></script>
+<script src="/buy/buy.js"></script>
+</body>
+</html>
