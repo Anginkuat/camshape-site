@@ -2,10 +2,11 @@
 (function () {
   var shop = window.camshapeShop;
   var params = new URLSearchParams(location.search);
-  // Paddle's emails send people here to pay for something it already set up, or to change their card.
-  // Paddle's script sees this in the address and opens its window by itself. The order form stays hidden,
-  // so nobody who only came to change a card starts a second subscription.
-  var fromPaddle = /^txn_[a-z0-9]{26}$/.test(params.get('_ptxn') || '');
+  // Paddle's emails send people here to pay for something it already set up or to change their card (_ptxn),
+  // or because a payment failed (_pdlt). Paddle's script sees either in the address and opens its window by
+  // itself, so they must stay there. The order form stays hidden, so nobody who only came to change a card
+  // starts a second subscription.
+  var fromPaddle = /^txn_[a-z0-9]{26}$/.test(params.get('_ptxn') || '') || !!params.get('_pdlt');
 
   var $ = function (id) { return document.getElementById(id); };
   var button = $('pay'), problem = $('problem');

@@ -191,6 +191,7 @@ nav{display:flex;align-items:center;gap:20px;max-width:1180px;margin:0 auto;padd
 .links a{color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;padding:10px 0}
 .links a:hover{color:var(--red)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 26px;border-radius:999px;font:700 16px Manrope,sans-serif;text-decoration:none;border:2px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer}
+[hidden]{display:none!important}
 .btn.main{background:var(--red);border-color:var(--red);color:#fff}
 .links .btn{min-height:42px;padding:8px 20px;color:#fff}
 .btn:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
@@ -421,9 +422,9 @@ Then add this section here, between #machines and #pricing:
 </div>
 <h3 style="margin-top:44px">Pro plans</h3>
 <div class="plans">
-<div class="plan"><h3>Pro monthly</h3><div class="price">$14.99 <span>/ month</span></div><ul><li>One-month free trial, card needed</li><li>Then billed monthly until you cancel</li><li>Cancel any time</li></ul><a class="btn" href="/buy/?plan=monthly">Start free trial</a></div>
-<div class="plan"><h3>Pro yearly</h3><div class="price">$129 <span>/ year</span></div><ul><li class="save">Pay yearly and save $50.88 versus month-to-month (about 28%)</li><li>One-month free trial, card needed</li><li>Then billed yearly until you cancel</li><li>Cancel any time</li></ul><a class="btn" href="/buy/?plan=yearly">Start free trial</a></div>
-<div class="plan pro featured"><span class="badge">Best value for most shops</span><div class="when">Early adopters: $199 until April 12, 2027</div><h3>Pro lifetime</h3><div class="price">$399 <span>once</span></div><ul><li>$199 for early adopters from January 12 to April 12, 2027</li><li>Paid once, no renewals</li><li>Includes future Pro updates</li></ul><a class="btn main" href="/buy/?plan=lifetime">Buy lifetime</a></div>
+<div class="plan"><div class="when" data-until-sale>From January 12, 2027</div><h3>Pro monthly</h3><div class="price">$14.99 <span>/ month</span></div><ul><li>One-month free trial, card needed</li><li>Then billed monthly until you cancel</li><li>Cancel any time</li></ul><a class="btn" data-from-sale hidden href="/buy/?plan=monthly">Start free trial</a></div>
+<div class="plan"><div class="when" data-until-sale>From January 12, 2027</div><h3>Pro yearly</h3><div class="price">$129 <span>/ year</span></div><ul><li class="save">Pay yearly and save $50.88 versus month-to-month (about 28%)</li><li>One-month free trial, card needed</li><li>Then billed yearly until you cancel</li><li>Cancel any time</li></ul><a class="btn" data-from-sale hidden href="/buy/?plan=yearly">Start free trial</a></div>
+<div class="plan pro featured"><span class="badge">Best value for most shops</span><div class="when">Early adopters: $199 until April 12, 2027</div><h3>Pro lifetime</h3><div class="price">$399 <span>once</span></div><ul><li>$199 for early adopters from January 12 to April 12, 2027</li><li>Paid once, no renewals</li><li>Includes future Pro updates</li></ul><a class="btn main" data-from-sale hidden href="/buy/?plan=lifetime">Buy lifetime</a></div>
 </div>
 <p class="anchor">One lifetime license costs less than VCarve Pro ($699), and early adopters pay $199, less than VCarve Desktop ($349). The free version stays free for good.</p>
 <details class="compare"><summary>Compare free and Pro, feature by feature</summary>
@@ -553,6 +554,7 @@ and add the name to the footer line: "&copy; 2026 CAMSHAPE LLC, made by NAME." -
   });
 })();
 </script>
+<script src="/buy/buttons.js"></script>
 <!-- Counts visits (Cloudflare Web Analytics, no cookies). Described in the privacy policy. -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c7e4d7d91fe446618e3648fef7d11298"}'></script>
 </body>

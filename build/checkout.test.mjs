@@ -63,3 +63,25 @@ test('the prices shown match the terms of sale', () => {
   const terms = file('terms/index.html');
   for (const price of ['$14.99', '$129', '$399', '$199']) assert.ok(buy.includes(price) && terms.includes(price), price);
 });
+
+/** Runs buttons.js at a moment and says whether the buy buttons show. */
+function buttonsShow(now, hostname = 'camshape.app') {
+  const button = { hidden: true }, label = { hidden: false };
+  class Now extends Date { static now() { return Date.parse(now); } }
+  const document = { querySelectorAll: (q) => [q === '[data-from-sale]' ? button : label] };
+  vm.runInNewContext(file('buy/buttons.js'), { document, Date: Now, location: { hostname } });
+  assert.equal(label.hidden, !button.hidden);
+  return !button.hidden;
+}
+
+test('the buy buttons appear at midnight in Utah on January 12', () => {
+  assert.equal(buttonsShow('2027-01-11T23:59:59-07:00'), false);
+  assert.equal(buttonsShow('2027-01-12T00:00:00-07:00'), true);
+  assert.equal(buttonsShow('2026-12-25T00:00:00-07:00', 'localhost'), true);
+});
+
+test('each plan has a buy button, hidden to start with', () => {
+  const links = [...file('index.html').matchAll(/<a [^>]*href="\/buy\/\?plan=(\w+)"/g)];
+  assert.deepEqual(links.map((m) => m[1]), ['monthly', 'yearly', 'lifetime']);
+  for (const [tag] of links) assert.match(tag, /data-from-sale hidden/);
+});
