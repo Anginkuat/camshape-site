@@ -15,9 +15,9 @@
 
   var TERMS = {
     monthly: { today: '$0', button: 'Start free trial',
-      text: 'Your first month is free. Then your card is charged $14.99 every month until you cancel. Cancel before the free month ends and you pay nothing.' },
+      text: "Your first month is free. Then you're charged $14.99 (plus any tax) every month until you cancel. Cancel before the free month ends and you pay nothing. If the price changes, we'll email you at least 30 days before. The free trial is meant to be used once per person." },
     yearly: { today: '$0', button: 'Start free trial',
-      text: 'Your first month is free. Then your card is charged $129 every year until you cancel. Cancel before the free month ends and you pay nothing.' }
+      text: "Your first month is free. Then you're charged $129 (plus any tax) every year until you cancel. Cancel before the free month ends and you pay nothing. If the price changes, we'll email you at least 30 days before. The free trial is meant to be used once per person." }
   };
 
   function setLifetimePrice() {
