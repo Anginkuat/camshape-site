@@ -1,24 +1,31 @@
 // The buy page: shows what the picked plan costs, then opens Paddle's payment window.
 (function () {
   var shop = window.camshapeShop;
-  var early = Date.now() < window.camshapeEarlyAdopterEnds;
   var params = new URLSearchParams(location.search);
   // Paddle's emails send people here to pay for something it already set up, or to change their card.
-  // Paddle's script sees this in the address and opens its window by itself.
+  // Paddle's script sees this in the address and opens its window by itself. The order form stays hidden,
+  // so nobody who only came to change a card starts a second subscription.
   var fromPaddle = /^txn_[a-z0-9]{26}$/.test(params.get('_ptxn') || '');
 
   var $ = function (id) { return document.getElementById(id); };
   var button = $('pay'), problem = $('problem');
   var ready = false;
+  var early; // Whether the page is showing the early adopter price.
 
   var TERMS = {
     monthly: { today: '$0', button: 'Start free trial',
       text: 'Your first month is free. Then your card is charged $14.99 every month until you cancel. Cancel before the free month ends and you pay nothing.' },
     yearly: { today: '$0', button: 'Start free trial',
-      text: 'Your first month is free. Then your card is charged $129 every year until you cancel. Cancel before the free month ends and you pay nothing.' },
-    lifetime: { today: early ? '$199' : '$399', button: 'Buy lifetime',
-      text: early ? 'You pay once. It never renews. This is the early adopter price, $200 off, until April 12, 2027.' : 'You pay once. It never renews.' }
+      text: 'Your first month is free. Then your card is charged $129 every year until you cancel. Cancel before the free month ends and you pay nothing.' }
   };
+
+  function setLifetimePrice() {
+    early = Date.now() < window.camshapeEarlyAdopterEnds;
+    TERMS.lifetime = early
+      ? { today: '$199', button: 'Buy lifetime', text: 'You pay once. It never renews. This is the early adopter price, $200 off, until April 12, 2027.' }
+      : { today: '$399', button: 'Buy lifetime', text: 'You pay once. It never renews.' };
+    if (!early) $('lifetime-price').textContent = '$399 once';
+  }
 
   function plan() { return document.querySelector('input[name="plan"]:checked').value; }
 
@@ -33,18 +40,21 @@
   function fail(text) {
     ready = false;
     button.hidden = true;
+    $('from-paddle').hidden = true;
     problem.textContent = text;
     problem.hidden = false;
   }
 
   function completed(transaction) {
-    if (fromPaddle) { // Not a new purchase, so there is no new key to show.
+    if (fromPaddle) { // A new card or a first payment: we can't tell which, so the text covers both.
       window.Paddle.Checkout.close();
-      $('order').hidden = true;
+      $('from-paddle').hidden = true;
       $('done').hidden = false;
       return;
     }
-    location.assign('/thanks/?txn=' + encodeURIComponent(transaction));
+    // Handed over inside this tab, so the purchase number is never in an address.
+    try { sessionStorage.setItem('camshape-txn', transaction); } catch (e) {}
+    location.assign('/thanks/');
   }
 
   function start() {
@@ -62,18 +72,23 @@
 
   function open() {
     var picked = plan();
+    var wasEarly = early;
+    setLifetimePrice();
+    if (picked === 'lifetime' && early !== wasEarly) { // The offer ended while the page was open.
+      show();
+      return; // Let them see the new price before they press again.
+    }
     var order = { items: [{ priceId: shop.prices[picked], quantity: 1 }] };
-    // Checked again now, in case the page was left open past the end of the offer.
-    if (picked === 'lifetime' && Date.now() < window.camshapeEarlyAdopterEnds) order.discountId = shop.earlyAdopter;
+    if (picked === 'lifetime' && early) order.discountId = shop.earlyAdopter;
     window.Paddle.Checkout.open(order);
   }
 
-  if (!early) $('lifetime-price').textContent = '$399 once';
-  var wanted = document.querySelector('input[name="plan"][value="' + (TERMS.hasOwnProperty(params.get('plan')) ? params.get('plan') : 'yearly') + '"]');
-  wanted.checked = true;
+  setLifetimePrice();
+  var wanted = TERMS.hasOwnProperty(params.get('plan')) ? params.get('plan') : 'yearly';
+  document.querySelector('input[name="plan"][value="' + wanted + '"]').checked = true;
   document.querySelectorAll('input[name="plan"]').forEach(function (input) { input.addEventListener('change', show); });
   button.addEventListener('click', open);
-  $('order').hidden = false;
+  $(fromPaddle ? 'from-paddle' : 'order').hidden = false;
   show();
 
   if (!shop) return fail('You can only buy camshape Pro at camshape.app.');

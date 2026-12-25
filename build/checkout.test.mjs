@@ -49,13 +49,13 @@ test('the early adopter price ends with April 12 in Utah', () => {
   assert.equal(ends.toLocaleString('en-US', { timeZone: 'America/Denver' }), '4/13/2027, 12:00:00 AM');
 });
 
-test('the buy and thank-you pages stay out of search, and other companies\' scripts stay off the buy page', () => {
+test('the buy and thank-you pages stay out of search, and run no other company\'s scripts', () => {
   for (const page of ['buy/index.html', 'thanks/index.html']) {
     assert.match(file(page), /<meta name="robots" content="noindex, nofollow">/);
-    assert.doesNotMatch(file(page), /esm\.sh|heycatch/i);
+    assert.doesNotMatch(file(page), /<script[^>]+src="https?:|esm\.sh|heycatch/i);
+    assert.match(file(page), /<meta name="referrer" content="strict-origin">/);
     assert.ok(!file('sitemap.xml').includes(page.replace('index.html', '')));
   }
-  assert.doesNotMatch(file('buy/index.html'), /<script[^>]+src="https?:/);
 });
 
 test('the prices shown match the terms of sale', () => {

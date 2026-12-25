@@ -6,6 +6,7 @@
 <title>Thank you for getting camshape Pro</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Your camshape Pro order is done. Here's your license key and how to turn on Pro.">
+<meta name="referrer" content="strict-origin">
 <link rel="canonical" href="https://camshape.app/thanks/">
 <link rel="icon" href="/img/camshape-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/page.css">
@@ -25,15 +26,12 @@
 .btn.primary{background:var(--red);border-color:var(--red);color:#fff!important}
 </style>
 <script>
-// Paddle's checkout sends the buyer here with the purchase number (txn_...). Keep it for this tab only,
-// then take it out of the address bar, so it isn't in the history, a shared link or the visit counter.
+// The buy page leaves the purchase number (txn_...) in this tab. Move it to this page's own history entry:
+// a refresh still finds it, and the site's other pages, which run a visit counter, can't look it up.
 (function () {
-  var params = new URLSearchParams(location.search);
-  var txn = params.get('txn') || params.get('transaction_id') || params.get('_ptxn');
-  if (txn && /^txn_[a-z0-9]{26}$/.test(txn)) {
-    try { sessionStorage.setItem('camshape-txn', txn); } catch (e) {}
-  }
-  if (location.search) history.replaceState(null, '', location.pathname + location.hash);
+  var txn = null;
+  try { txn = sessionStorage.getItem('camshape-txn'); sessionStorage.removeItem('camshape-txn'); } catch (e) {}
+  if (txn && /^txn_[a-z0-9]{26}$/.test(txn)) history.replaceState({ txn: txn }, '', location.pathname);
 })();
 </script>
 </head>
@@ -81,8 +79,7 @@
 // made in the last day; Paddle's sale can take a few seconds to reach it, so try a few times.
 // With no purchase number, or if the server can't be reached, the page says the key is on its way by email.
 (function () {
-  var txn = null;
-  try { txn = sessionStorage.getItem('camshape-txn'); } catch (e) {}
+  var txn = history.state && history.state.txn;
   if (!txn || !window.fetch || !window.camshapeShop) return;
   var $ = function (id) { return document.getElementById(id); };
   var show = function (which) {
@@ -119,7 +116,5 @@
   });
 })();
 </script>
-<!-- Counts visits (Cloudflare Web Analytics, no cookies). Described in the privacy policy. -->
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c7e4d7d91fe446618e3648fef7d11298"}'></script>
 </body>
 </html>
