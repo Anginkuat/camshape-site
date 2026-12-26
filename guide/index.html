@@ -55,7 +55,7 @@
   "url": "https://camshape.app/"
  },
  "datePublished": "2026-12-16T20:54:11-07:00",
- "dateModified": "2026-12-23T23:30:00-07:00",
+ "dateModified": "RELEASE_ISO",
  "inLanguage": "en"
 }
 </script>
@@ -134,7 +134,7 @@ link it from the guide's byline, and change the Article's "author" above to:
   "sameAs": ["PROFILE LINKS HE RUNS, e.g. LinkedIn, GitHub, Instagram"]}
 -->
 <h1>camshape guide</h1>
-<p>For camshape 0.4.4</p>
+<p>For camshape 0.4.5</p>
 <p class="intro">camshape is made to explain itself as you go, and most buttons tell you what they do when you hover over them. The camshape guide is for when you want the whole picture: what each part of the app does, and how to get from a part to a finished job on your machine.</p>
 
 <h2 id="start">Getting started</h2>
@@ -167,9 +167,10 @@ link it from the guide's byline, and change the Article's "author" above to:
 <p>Every change you make in camshape can be undone and redone.</p>
 
 <h2 id="open">Open a part</h2>
-<p>camshape opens <strong>STEP</strong> and <strong>STL</strong> 3D parts, <strong>DXF</strong> and <strong>SVG</strong> drawings, and Part Studios from <strong>Onshape</strong>.</p>
+<p>camshape opens <strong>STEP</strong>, <strong>STL</strong> and <strong>3MF</strong> 3D parts, <strong>DXF</strong> and <strong>SVG</strong> drawings, and Part Studios from <strong>Onshape</strong>.</p>
 <ul>
-<li><strong>3D parts:</strong> camshape works out which face goes down on the bed. If it picked the wrong one, change <span class="ui">Which face goes down on the bed?</span> Every flat face of the part becomes an outline you can click.</li>
+<li><strong>3D parts:</strong> camshape works out which face goes down on the bed. If it picked the wrong one, change <span class="ui">Which face goes down on the bed?</span> Every flat face of the part becomes an outline you can click. A file drawn slightly out of level is turned to sit flat, and camshape says by how much.</li>
+<li><strong>STL and 3MF:</strong> use the STEP file if you have one. camshape tidies up small flaws in STL and 3MF files, but a STEP file is exact.</li>
 <li><strong>Drawings:</strong> check <span class="ui">File units</span>, so a drawing made in inches doesn't come in a twenty-fifth of its size.</li>
 </ul>
 <h3>From Onshape</h3>
@@ -217,7 +218,7 @@ link it from the guide's byline, and change the Article's "author" above to:
 <tr><td><strong>V-carve</strong></td><td>Lettering and shapes with a V-bit. Outline cuts one V-groove along each line; Fill carves the whole shape, deeper where it's wider and sharp in the corners.</td></tr>
 <tr><td><strong>Form carve</strong></td><td>Carves with any bit shape. Follow line cuts a groove along a line, Edge shapes the part's edge like a router table, and Fill carves the whole shape. A round nose bit gives a rounded channel, an ogee bit the groove on a cabinet door.</td></tr>
 <tr><td><strong>V-bit inlay</strong></td><td>A matching pocket and plug for inlaying one wood into another. The plug comes out mirrored so it fits upside down.</td></tr>
-<tr><td><strong>3D rough / finish</strong></td><td>Shaped surfaces, roughed with a flat end mill and finished with a ball end mill, in parallel lines, waterline loops round steep walls, or both.</td></tr>
+<tr><td><strong>3D rough / finish</strong></td><td>Shaped surfaces, roughed with a flat end mill and finished with a ball end mill, in parallel lines, waterline loops round steep walls, or both. Keep the roughing: a finish on its own takes the whole depth in one go.</td></tr>
 </table>
 <h3>Choosing outlines</h3>
 <p>Click <span class="ui">Select outlines…</span> on an operation. The stock gets out of the way, and you click outlines in the 3D view. The selected ones stand out. Click <span class="ui">Change outlines…</span> to change them later.</p>
@@ -239,11 +240,12 @@ link it from the guide's byline, and change the Article's "author" above to:
 <p>Pick a laser as the machine under Setup, and camshape changes its operations, settings and checks to suit the laser.</p>
 <picture><source type="image/webp" srcset="../img/laser-800.webp 800w, ../img/laser.webp 1600w" sizes="(max-width: 860px) 90vw, 760px"><img src="../img/laser.jpg" srcset="../img/laser-800.jpg 800w, ../img/laser.jpg 1600w" sizes="(max-width: 860px) 90vw, 760px" width="1600" height="1000" alt="A plywood coaster set up for a diode laser, with a fill engrave and a cut-out" loading="lazy"></picture>
 <h3>Set up your laser</h3>
-<p>Under <span class="ui">Machines…</span>, tell camshape about your laser. camshape works out its automatic laser settings from these.</p>
+<p>Under <span class="ui">Machines…</span>, click <span class="ui">+ Add machine</span>, pick your kind of laser and tell camshape about it. camshape works out its automatic laser settings from these.</p>
 <ul>
 <li><strong>Kind of laser:</strong> blue diode (about 450 nm), infrared diode (1,064 nm), CO2 tube (10,600 nm) or fiber (1,064 nm).</li>
+<li><strong>Controller:</strong> grblHAL or grbl 1.1. CO2 and fiber lasers need one of these too: camshape can't be used with cabinet lasers that have a Ruida controller, or with galvo fiber markers.</li>
 <li><strong>Laser power (W)</strong> and <strong>Dot size</strong>.</li>
-<li><strong>Air assist:</strong> a pump blowing air at the cut. It clears the smoke so the beam cuts faster, and keeps flames off the edges. Without it, automatic cutting speeds are about 30% slower. If the pump is wired to the controller's coolant output, set <span class="ui">Air assist switched</span> to M8 (flood) or M7 (mist), and the program turns it on and off.</li>
+<li><strong>Air assist:</strong> a pump blowing air at the cut. It clears the smoke so the beam cuts faster, and keeps flames off the edges. Without it, automatic cutting speeds are about 30% slower. If the pump is wired to the controller's coolant output, set <span class="ui">Air assist switched</span> to M8 (flood) or M7 (mist), and the program turns it on and off. On grbl 1.1, use M8: standard grbl doesn't know M7.</li>
 <li><strong>Kerf</strong> and <strong>Scan offset:</strong> measured with <a href="#calibrate">Calibrate…</a>.</li>
 </ul>
 <p>Turn on laser mode in the controller (<kbd>$32=1</kbd>; the setting is described in the <a href="https://github.com/gnea/grbl/wiki/Grbl-v1.1-Configuration">Grbl v1.1 configuration guide</a>). camshape's laser G-code uses M4, so laser power scales with speed and corners burn less where the laser slows down.</p>
@@ -261,6 +263,7 @@ link it from the guide's byline, and change the Article's "author" above to:
 <tr><td><strong>Laser fill engrave</strong></td><td>Fills closed shapes with back-and-forth lines. <strong>Overscan</strong> runs the head past the ends of each line with the laser off, so it's at full speed where it burns. <strong>Crosshatch</strong> fills a second time at 90° for a more even burn, and takes twice as long. <strong>Trace the outline too</strong> goes round the edge after filling, for a crisp edge.</td></tr>
 <tr><td><strong>Laser picture</strong></td><td>Engraves a photo or picture: the darker each spot, the more power. Click <span class="ui">Load picture…</span>, drag it in the view to move it, and drag a corner to resize it. The preview shows how it will burn at these settings.</td></tr>
 </table>
+<p>camshape's laser output has run on a real diode laser with grblHAL. It hasn't run on a CO2 or fiber laser, or on grbl 1.1, yet. On one of those, do a dry run first, then test the settings on scrap.</p>
 <p>If the left and right edges of a fill come out jagged, run the scan offset test under Calibrate. When a setting works, save it, and new operations on that material and thickness start with it. <span class="ui">Use my saved setting</span> brings it back.</p>
 
 <h2 id="simulate">Simulate</h2>
@@ -305,7 +308,7 @@ link it from the guide's byline, and change the Article's "author" above to:
 <li><strong>Touch plate:</strong> sets Z automatically, with the plate's thickness.</li>
 <li><strong>Add my own lines to the program:</strong> at the start, the end and each tool change.</li>
 </ul>
-<p>Outputs for grblHAL and grbl 1.1, FluidNC, Carbide Motion, Mach3 and Mach4, LinuxCNC, Masso, Onefinity and Buildbotics, Centroid Acorn, ShopBot, the Laguna SmartShop with its tool changer, and lasers on grblHAL. <a href="../#machines">See which have run on a real machine.</a></p>
+<p>Outputs for grblHAL and grbl 1.1, FluidNC, Carbide Motion, Mach3 and Mach4, LinuxCNC, Masso, Onefinity and Buildbotics, Centroid Acorn, ShopBot, the Laguna SmartShop with its tool changer, and lasers on grblHAL or grbl 1.1. <a href="../#machines">See which have run on a real machine.</a></p>
 
 <h2 id="tools">Your tools</h2>
 <p>Each machine has its own tool library, under <span class="ui">Edit tools…</span>: end mills, V-bits, ball and bull nose bits, and form bits (Roman ogee, ogee, classical, cove, round nose). Type the sizes off the packaging, or read a bit's shape from the maker's drawing (DXF) or 3D model (STEP, STL).</p>
@@ -327,9 +330,19 @@ link it from the guide's byline, and change the Article's "author" above to:
 <li><strong>Appearance:</strong> light, dark, or Classic, the earlier blue look.</li>
 <li><strong>View controls:</strong> Onshape, SolidWorks, Fusion, Blender or camshape's original.</li>
 <li><strong>Updates:</strong> camshape looks for a new version when it starts, and <span class="ui">Update ready</span> appears at the top when there is one. Every update is signed, and camshape installs it only if the signature checks out. You can turn this off, or check by hand.</li>
+<li><strong>License:</strong> turns camshape Pro on and off. See below.</li>
 <li><strong>About:</strong> the version, the license agreement and the third-party notices.</li>
 </ul>
 <p>camshape works without the internet and needs no account. It only goes online to check for updates, when you import from Onshape and, if you use a Pro license, to check it from time to time. See the <a href="../privacy/">privacy policy</a>.</p>
+
+<h3>camshape Pro</h3>
+<p>Pro features are free for everyone until January 12, 2027, so you don't need a key before then. After that, exporting a job that uses one needs camshape Pro. You can still open, change, simulate and save the job without it, and every safety check stays free. <a href="../#pricing">See what's in Pro.</a></p>
+<ul>
+<li><strong>Turn on Pro:</strong> open Settings, paste your license key under <strong>License</strong> and press <span class="ui">Turn on Pro</span>. You need the internet for this.</li>
+<li><strong>Your computers:</strong> one license covers up to 3. On a fourth, camshape asks which one to replace.</li>
+<li><strong>Offline:</strong> Pro keeps working without the internet for up to 30 days at a time, or up to 90 days with lifetime once that computer has been on your license for 30 days.</li>
+<li><strong>Lost your key?</strong> Type the email address you bought Pro with, and camshape emails the key again.</li>
+</ul>
 
 <h2 id="help">Problems and help</h2>
 <ul>

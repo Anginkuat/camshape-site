@@ -55,7 +55,7 @@
   "url": "https://camshape.app/"
  },
  "datePublished": "2026-12-22T21:55:07-07:00",
- "dateModified": "2026-12-24T00:30:00-07:00",
+ "dateModified": "RELEASE_ISO",
  "inLanguage": "en"
 }
 </script>
@@ -190,7 +190,7 @@ analytics.init({
 <div class="row">
 <h3>Design tools</h3>
 <div class="pair">
-<div class="side us"><span class="who">camshape</span><b>Bring your CAD file</b><p>None of its own. Open an Onshape link, or a STEP, STL, DXF or SVG file.</p></div>
+<div class="side us"><span class="who">camshape</span><b>Bring your CAD file</b><p>None of its own. Open an Onshape link, or a STEP, STL, 3MF, DXF or SVG file.</p></div>
 <div class="side them"><span class="who">VCarve</span><b>Full 2D design</b><p>Full 2D design tools for lettering, signs and shapes.</p></div>
 </div>
 </div>
@@ -223,9 +223,9 @@ analytics.init({
 <div class="pick us"><h3>Pick camshape if</h3><p>you design parts in Onshape or another CAD program, work on a Mac, or want everyday jobs planned and checked without paying for a whole suite.</p></div>
 </div>
 <h2>How do I switch from VCarve to camshape?</h2>
-<p>Export your designs from VCarve as DXF or SVG (or STEP or STL for 3D parts), add your bits to camshape once, and pick your controller when you add the machine.</p>
+<p>Export your designs from VCarve as DXF or SVG (or STEP, STL or 3MF for 3D parts), add your bits to camshape once, and pick your controller when you add the machine.</p>
 <ol class="steps">
-<li><b>Your designs</b><span>Export them from VCarve as DXF or SVG and open them in camshape. For 3D parts, use STEP or STL.</span></li>
+<li><b>Your designs</b><span>Export them from VCarve as DXF or SVG and open them in camshape. For 3D parts, use STEP, STL or 3MF.</span></li>
 <li><b>Your bits</b><span>VCarve&#x27;s tool database doesn&#x27;t come across yet. We&#x27;re working on importing tool libraries from other programs. Until then, you add each bit once per machine in camshape, by typing the sizes off the packaging or by opening the maker&#x27;s STEP, STL or DXF file for it.</span></li>
 <li><b>Your machine</b><span>Pick your controller when you add the machine, and paste its settings (the <a href="https://github.com/gnea/grbl/wiki/Grbl-v1.1-Configuration">grbl <kbd>$$</kbd> list</a>) from gSender, UGS or ioSender. The machines table on the home page shows which outputs have run on a real machine.</span></li>
 </ol>
@@ -234,9 +234,9 @@ analytics.init({
 <h2>What can't camshape do yet?</h2>
 <p>camshape is new, and it doesn't do everything yet:</p>
 <ul>
-<li>It has no drawing tools of its own. You draw the part in a CAD program and open it as an Onshape link or a STEP, STL, DXF or SVG file. 3MF files don't open yet.</li>
+<li>It has no drawing tools of its own. You draw the part in a CAD program and open it as an Onshape link or a STEP, STL, 3MF, DXF or SVG file.</li>
 <li>It's for 3-axis CNC routers and lasers. Metal-cutting milling machines and 4- and 5-axis machines aren't supported yet.</li>
-<li>Its output has run on real grblHAL and grbl 1.1 routers, the Laguna SmartShop BR-ATC and a diode laser on grblHAL. The outputs for FluidNC, Carbide Motion, Mach3 and Mach4, LinuxCNC, Masso and other controllers follow each maker's documentation but haven't run on a real machine yet.</li>
+<li>Its output has run on real grblHAL and grbl 1.1 routers, the Laguna SmartShop BR-ATC and a diode laser on grblHAL. The outputs for FluidNC, Carbide Motion, Mach3 and Mach4, LinuxCNC, Masso and other controllers, and for lasers on grbl 1.1, follow each maker's documentation but haven't run on a real machine yet.</li>
 <li>Chamfers, facing, V-carves, inlays and form carving aren't checked against the part.</li>
 <li>Its automatic speeds and feeds are starting points, and run times are estimates.</li>
 <li>Tool libraries from other programs don't import yet.</li>

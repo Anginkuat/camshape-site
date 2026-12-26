@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>camshape: known issues in 0.4.4</title>
-<meta name="description" content="Known problems in camshape 0.4.4 and how to work around them, plus the bugs from 0.4.2 that 0.4.4 fixes, for anyone still on the older version.">
+<title>camshape: known issues in 0.4.5</title>
+<meta name="description" content="Known problems in camshape 0.4.5 and how to work around them, plus the bugs from 0.4.4 and 0.4.2 that are now fixed, for anyone still on an older version.">
 <link rel="canonical" href="https://camshape.app/known-issues/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="camshape">
-<meta property="og:title" content="camshape: known issues in 0.4.4">
-<meta property="og:description" content="Known problems in camshape 0.4.4 and how to work around them, plus the bugs from 0.4.2 that 0.4.4 fixes, for anyone still on the older version.">
+<meta property="og:title" content="camshape: known issues in 0.4.5">
+<meta property="og:description" content="Known problems in camshape 0.4.5 and how to work around them, plus the bugs from 0.4.4 and 0.4.2 that are now fixed, for anyone still on an older version.">
 <meta property="og:url" content="https://camshape.app/known-issues/">
 <meta property="og:image" content="https://camshape.app/img/main.jpg">
 <meta property="og:image:width" content="1600">
@@ -37,8 +37,8 @@
 {
  "@context": "https://schema.org",
  "@type": "Article",
- "headline": "camshape: known issues in 0.4.4",
- "description": "Known problems in camshape 0.4.4 and how to work around them, plus the bugs from 0.4.2 that 0.4.4 fixes, for anyone still on the older version.",
+ "headline": "camshape: known issues in 0.4.5",
+ "description": "Known problems in camshape 0.4.5 and how to work around them, plus the bugs from 0.4.4 and 0.4.2 that are now fixed, for anyone still on an older version.",
  "url": "https://camshape.app/known-issues/",
  "mainEntityOfPage": "https://camshape.app/known-issues/",
  "image": "https://camshape.app/img/main.jpg",
@@ -55,7 +55,7 @@
   "url": "https://camshape.app/"
  },
  "datePublished": "2026-12-21T20:58:25-07:00",
- "dateModified": "2026-12-24T00:30:00-07:00",
+ "dateModified": "RELEASE_ISO",
  "inLanguage": "en"
 }
 </script>
@@ -78,20 +78,31 @@ analytics.init({
 <body>
 <header><nav><a class="logo" href="/"><img src="/img/camshape-mark.svg" width="30" height="30" alt="">camshape</a></nav></header>
 <main class="doc">
-<h1>Known issues in camshape 0.4.4</h1>
-<p>Last updated: December 22, 2026</p>
-<p>Thanks for trying camshape early. A big stress test with a lot of odd files turned up some problems in 0.4.2. Most are fixed in 0.4.4, which is out now: camshape offers it as an update, or you can <a href="https://github.com/Anginkuat/camshape-releases/releases/latest">download it</a>. The fixed ones are listed below with workarounds, in case you're still on 0.4.2.</p>
+<h1>Known issues in camshape 0.4.5</h1>
+<p>Last updated: RELEASE_DATE</p>
+<p>Thanks for trying camshape early. This page lists what we know is still wrong in camshape 0.4.5, then what it fixed, with workarounds in case you're on an older version. <strong>If you cut 3D jobs, update from 0.4.4:</strong> 0.4.5 fixes two problems that could damage your work or let a part come loose.</p>
 <p>camshape blocks many bad cuts, but it can't catch everything, so always look over the simulation and air cut a new job first.</p>
-<h2>What isn't fixed yet in 0.4.4?</h2>
-<p>These problems are still open in camshape 0.4.4. Most have a workaround, given after each one.</p>
+<h2>What isn't fixed yet in 0.4.5?</h2>
+<p>These problems are still open in camshape 0.4.5. Most have a workaround, given after each one.</p>
 <ul>
-<li>Steps along the outside edge of a part and sloped or curved faces aren't cut by Shape it. Add a pocket, profile or 3D rough / finish for them by hand.</li>
+<li>Steps along the outside edge of a part and sloped or curved faces aren't cut by Shape it. It tells you what it left. Add a pocket, profile or 3D rough / finish for them by hand.</li>
+<li>A 3D finish with no roughing before it cuts the whole depth in one go, with no warning. Add a 3D rough first.</li>
 <li>A hole with the thread modeled in is never made. Model it at the tap drill size, or add the hole by hand.</li>
 <li>SVG text isn't imported. Convert text to paths first.</li>
-<li>STLs with a top that's a tiny bit uneven, parts far from zero, parts slightly out of level, and bodies that touch or overlap can get planned wrong. Sometimes the export is blocked with a message that doesn't name the real cause, but more often cuts are just missing, like the holes on a part far from zero, with little or no warning. Before you export, compare the simulation with your part. Use STEP if you can, and make sure the part is drawn level.</li>
-<li>A part tilted even half a degree gets stood on its edge, and a hollow part gets stood on its end. Set which way is up by hand.</li>
-<li>3MF files (the format published by the <a href="https://3mf.io/spec/">3MF Consortium</a>) can't be opened yet. Use STEP or STL.</li>
+<li>camshape now tidies up small flaws in STL and 3MF files, but a very rough file can still be planned wrong. Compare the simulation with your part, and use STEP if you can.</li>
 <li>A 0.3 mm wall between two pockets gets no warning, a coarse curve can be reported as square inside corners, and very large parts are slow to plan.</li>
+</ul>
+<h2>Which problems does 0.4.5 fix?</h2>
+<p>camshape 0.4.5 fixes these. If you're still on 0.4.4, the workaround is after each one.</p>
+<ul>
+<li><strong>A 3D finish can move into solid stock at full speed</strong> when there's no roughing before it. Always add a 3D rough first.</li>
+<li><strong>3D cuts can cut away the Cut out's tabs,</strong> so the part can come loose. Hold the part down with screws or tape as well, clear of the cuts.</li>
+<li><strong>Some letters in names can act as commands on grblHAL,</strong> even inside a comment. An × can slow the quick moves, an Ä can open the safety door and an ß can be an emergency stop. Use only plain letters and numbers in the names of jobs, operations, bits and machines, and in your own program lines.</li>
+<li>The newest grblHAL refuses the speed and acceleration tests. There's no workaround on 0.4.4.</li>
+<li>A damaged project file can set a safe height below the top of the stock, or make camshape hang. Only open project files from people you trust.</li>
+<li>STLs with a top that's a tiny bit uneven, parts far from zero, and bodies that touch or overlap can get planned wrong. Often cuts are just missing, with little or no warning. Use STEP if you can, and compare the simulation with your part.</li>
+<li>A part tilted even half a degree gets stood on its edge, and a hollow part gets stood on its end. Set which way is up by hand.</li>
+<li>3MF files (the format published by the <a href="https://3mf.io/spec/">3MF Consortium</a>) can't be opened. Use STEP or STL.</li>
 </ul>
 <h2>Which problems found on December 21 does 0.4.4 fix?</h2>
 <p>camshape 0.4.4 fixes these four. If you're still on 0.4.2, the workaround is after each one.</p>
@@ -116,8 +127,8 @@ analytics.init({
 <li>An STL with a few extra bytes at the end won't open, a damaged STL just says it isn't an STL file, and an empty STEP file shows a size of -Infinity.</li>
 <li>Shapes under about 2 mm can be taken for holes.</li>
 </ul>
-<h2>Should I update to 0.4.4?</h2>
-<p>Yes. camshape 0.4.4 fixes the problems listed as fixed above, and camshape offers it as an update when it starts, and the <a href="https://github.com/Anginkuat/camshape-releases/blob/main/CHANGELOG.md">changelog</a> lists every change in it. You can also <a href="https://github.com/Anginkuat/camshape-releases/releases/latest">download camshape 0.4.4</a> from GitHub.</p>
+<h2>Should I update to 0.4.5?</h2>
+<p>Yes. camshape 0.4.5 has every fix on this page. camshape offers it as an update when it starts, and the <a href="https://github.com/Anginkuat/camshape-releases/blob/main/CHANGELOG.md">changelog</a> lists every change in it. You can also <a href="https://github.com/Anginkuat/camshape-releases/releases/latest">download camshape 0.4.5</a> from GitHub.</p>
 <h2>How do I report a problem?</h2>
 <p>Click Report a problem (the speech bubble at the top of camshape), say what happened and save the file, then email it to <a href="mailto:support@camshape.app">support@camshape.app</a> with a screenshot if you can. camshape never sends the file by itself. The file includes a short summary of your job, such as the operation types and kind of machine, and your Onshape keys and links are left out. If you run into any of the problems on this page or anything else, that file is the quickest way to get it fixed. Thanks!</p>
 </main>

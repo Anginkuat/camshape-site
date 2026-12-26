@@ -55,7 +55,7 @@
   "url": "https://camshape.app/"
  },
  "datePublished": "2026-12-22T21:55:07-07:00",
- "dateModified": "2026-12-24T00:30:00-07:00",
+ "dateModified": "RELEASE_ISO",
  "inLanguage": "en"
 }
 </script>
@@ -176,14 +176,14 @@ analytics.init({
 <div class="row">
 <h3>Other makers&#x27; machines</h3>
 <div class="pair">
-<div class="side us"><span class="who">camshape</span><b>Free on supported machines</b><p>Free G-code for grbl, grblHAL, FluidNC, Mach3 and Mach4, LinuxCNC, Masso, Onefinity, ShopBot and more, plus lasers on grblHAL.</p></div>
+<div class="side us"><span class="who">camshape</span><b>Free on supported machines</b><p>Free G-code for grbl, grblHAL, FluidNC, Mach3 and Mach4, LinuxCNC, Masso, Onefinity, ShopBot and more, plus lasers on grblHAL or grbl 1.1.</p></div>
 <div class="side them"><span class="who">Carbide Create</span><b>Needs Pro</b><p>Carbide 3D says you need a Pro license to use Carbide Create with another CNC machine (<a href="https://carbide3d.com/carbidecreate/core-vs-pro/">Core vs Pro</a>).</p></div>
 </div>
 </div>
 <div class="row">
 <h3>Where your part comes from</h3>
 <div class="pair">
-<div class="side us"><span class="who">camshape</span><b>Your CAD file</b><p>A part you designed elsewhere: an Onshape link, or a STEP, STL, DXF or SVG file.</p></div>
+<div class="side us"><span class="who">camshape</span><b>Your CAD file</b><p>A part you designed elsewhere: an Onshape link, or a STEP, STL, 3MF, DXF or SVG file.</p></div>
 <div class="side them"><span class="who">Carbide Create</span><b>Its own drawing tools</b><p>Draw it in Carbide Create&#x27;s own 2D design tools, or import a file.</p></div>
 </div>
 </div>
@@ -216,9 +216,9 @@ analytics.init({
 <div class="pick us"><h3>Pick camshape if</h3><p>your machine isn&#x27;t a Carbide 3D machine, you design parts in Onshape or another CAD program, or you&#x27;d like the job planned for you and checked before you cut.</p></div>
 </div>
 <h2>How do I switch from Carbide Create to camshape?</h2>
-<p>Export your designs as DXF, SVG, STEP or STL, add your bits to camshape once, and pick Carbide Motion or your own controller when you add the machine.</p>
+<p>Export your designs as DXF, SVG, STEP, STL or 3MF, add your bits to camshape once, and pick Carbide Motion or your own controller when you add the machine.</p>
 <ol class="steps">
-<li><b>Your designs</b><span>Export them as DXF or SVG for flat parts, or STEP or STL for 3D parts, and open them in camshape.</span></li>
+<li><b>Your designs</b><span>Export them as DXF or SVG for flat parts, or STEP, STL or 3MF for 3D parts, and open them in camshape.</span></li>
 <li><b>Your bits</b><span>Carbide Create&#x27;s tool library doesn&#x27;t come across yet. We&#x27;re working on importing tool libraries from other programs. Until then, you add each bit once per machine in camshape, by typing the sizes off the packaging or by opening the maker&#x27;s STEP, STL or DXF file for it.</span></li>
 <li><b>Your machine</b><span>camshape has a G-code output for Carbide Motion, so you can keep using a Shapeoko or Nomad with it. That output hasn&#x27;t run on a real Carbide machine yet, so air cut your first job and tell us how it went.</span></li>
 </ol>
@@ -227,9 +227,9 @@ analytics.init({
 <h2>What can't camshape do yet?</h2>
 <p>camshape is new, and it doesn't do everything yet:</p>
 <ul>
-<li>It has no drawing tools of its own. You draw the part in a CAD program and open it as an Onshape link or a STEP, STL, DXF or SVG file. 3MF files don't open yet.</li>
+<li>It has no drawing tools of its own. You draw the part in a CAD program and open it as an Onshape link or a STEP, STL, 3MF, DXF or SVG file.</li>
 <li>It's for 3-axis CNC routers and lasers. Metal-cutting milling machines and 4- and 5-axis machines aren't supported yet.</li>
-<li>Its output has run on real grblHAL and grbl 1.1 routers, the Laguna SmartShop BR-ATC and a diode laser on grblHAL. The outputs for FluidNC, Carbide Motion, Mach3 and Mach4, LinuxCNC, Masso and other controllers follow each maker's documentation but haven't run on a real machine yet.</li>
+<li>Its output has run on real grblHAL and grbl 1.1 routers, the Laguna SmartShop BR-ATC and a diode laser on grblHAL. The outputs for FluidNC, Carbide Motion, Mach3 and Mach4, LinuxCNC, Masso and other controllers, and for lasers on grbl 1.1, follow each maker's documentation but haven't run on a real machine yet.</li>
 <li>Chamfers, facing, V-carves, inlays and form carving aren't checked against the part.</li>
 <li>Its automatic speeds and feeds are starting points, and run times are estimates.</li>
 <li>Tool libraries from other programs don't import yet.</li>
