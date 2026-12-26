@@ -49,6 +49,7 @@
   function completed(transaction) {
     if (fromPaddle) { // A new card or a first payment: we can't tell which, so the text covers both.
       window.Paddle.Checkout.close();
+      pageBehind(false);
       $('from-paddle').hidden = true;
       $('done').hidden = false;
       return;
@@ -58,12 +59,19 @@
     location.assign('/thanks/');
   }
 
+  // While Paddle's window is open, the keyboard and screen readers skip the page behind it.
+  function pageBehind(off) {
+    document.querySelectorAll('body > header, body > main, body > footer').forEach(function (part) { part.inert = off; });
+  }
+
   function start() {
     if (shop.sandbox) window.Paddle.Environment.set('sandbox');
     window.Paddle.Initialize({
       token: shop.token,
       checkout: { settings: { displayMode: 'overlay', locale: 'en', showAddDiscounts: false, allowDiscountRemoval: false } },
       eventCallback: function (e) {
+        if (e.name === 'checkout.loaded') pageBehind(true);
+        if (e.name === 'checkout.closed') { pageBehind(false); if (!fromPaddle) button.focus(); }
         if (e.name === 'checkout.completed') completed(e.data.transaction_id);
       }
     });
