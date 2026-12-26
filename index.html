@@ -224,8 +224,6 @@ svg{display:block;max-width:100%;height:auto}
 .plan.pro{border:2px solid var(--red)}
 .plan.featured{box-shadow:0 12px 32px rgba(215,50,42,.16);transform:scale(1.04);position:relative;z-index:1}
 @media (max-width:860px){.plan.featured{transform:none}}
-.tiers{max-width:760px}
-.tiers .price{font-size:28px}
 .plan .when{font-weight:700;color:var(--red);font-size:15px;margin-bottom:6px}
 .price{font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1;margin:8px 0 4px}
 .price span{font-size:16px;font-weight:600;color:var(--mute);letter-spacing:0}
@@ -273,6 +271,20 @@ footer h3{color:#fff;font-size:16px}
 .notfor{margin-top:28px;color:var(--mute)}
 .compare{max-width:760px;margin:28px auto 0;text-align:left}
 .compare summary{font-size:17px}
+.three{max-width:1080px}
+.plan .terms{font-size:15px;color:var(--mute);margin:6px 0 0}
+.plan .terms .save{display:block;margin-bottom:4px}
+.plan li.lead-in{padding-left:0;font-weight:700}.plan li.lead-in::before{content:none}
+.plan>.btn{margin-top:auto}
+.billing{border:0;padding:4px;margin:10px 0 4px;display:inline-flex;align-self:flex-start;gap:2px;background:var(--soft);border-radius:999px;position:relative}
+.billing input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.billing label{min-height:40px;display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:999px;font-weight:700;font-size:15px;white-space:nowrap;cursor:pointer;color:var(--mute)}
+.billing label span{font-size:13px;color:var(--red)}
+.billing input:checked+label{background:var(--bg);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.billing input:focus-visible+label{outline:3px solid var(--red);outline-offset:2px}
+#plan-pro:has(#bill-y:checked) .bill-m,#plan-pro:has(#bill-m:checked) .bill-y{display:none}
+.ctable tbody th{font-size:inherit;color:inherit;font-weight:400}
+.ctable tbody th+td{text-align:center;width:22%}
 .ctable{width:100%;border-collapse:collapse;font-size:16px;margin-top:14px}
 .ctable th,.ctable td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 .ctable th{font-size:14px;color:var(--mute)}
@@ -416,34 +428,34 @@ Then add this section here, between #machines and #pricing:
 <section class="band center" id="pricing"><div class="wrap">
 <h2>Free forever. Pro from January 12.</h2>
 <p>camshape has a free version that stays free for good, with everything you need to take a part from model to G-code. Only the professional features cost money, from January 12, 2027. Until then, those are free for everyone too, from December 22.</p>
-<div class="plans tiers">
-<div class="plan"><div class="when">Free, forever</div><h3>camshape</h3><div class="price">$0</div><ul><li>Open Onshape parts and your own files</li><li>Profile, pocket, drill and facing cuts</li><li>Basic V-carving</li><li>Shape it, safety checks and simulation</li><li>G-code for every supported router and laser</li><li>Machine calibration</li><li>Feeds that learn from your cuts</li><li>Every update to the free version</li></ul></div>
-<div class="plan pro"><div class="when">Free in early access, paid from January 12</div><h3>camshape Pro</h3><div class="price">Everything free, plus</div><ul><li>Adaptive clearing</li><li>3D carving</li><li>V-carving with an end mill clearing the floor</li><li>Inlays and form carving</li><li>Nesting parts on a sheet</li><li>Two-sided jobs</li><li>Automatic tool changes (jobs with 2 or more bits)</li></ul></div>
-</div>
-<h3 style="margin-top:44px">Pro plans</h3>
-<div class="plans">
-<div class="plan"><div class="when" data-until-sale>From January 12, 2027</div><h3>Pro monthly</h3><div class="price">$14.99 <span>/ month</span></div><ul><li>One-month free trial, card or PayPal needed</li><li>Then billed monthly until you cancel</li><li>Cancel any time</li></ul><a class="btn" data-from-sale hidden href="/buy/?plan=monthly">Start free trial</a></div>
-<div class="plan"><div class="when" data-until-sale>From January 12, 2027</div><h3>Pro yearly</h3><div class="price">$129 <span>/ year</span></div><ul><li class="save">Pay yearly and save $50.88 versus month-to-month (about 28%)</li><li>One-month free trial, card or PayPal needed</li><li>Then billed yearly until you cancel</li><li>Cancel any time</li></ul><a class="btn" data-from-sale hidden href="/buy/?plan=yearly">Start free trial</a></div>
-<div class="plan pro featured"><span class="badge">Best value for most shops</span><div class="when">Early adopters: $199 until April 12, 2027</div><h3>Pro lifetime</h3><div class="price">$399 <span>once</span></div><ul><li>$199 for early adopters from January 12 to April 12, 2027</li><li>Paid once, no renewals</li><li>Includes future Pro updates</li></ul><a class="btn main" data-from-sale hidden href="/buy/?plan=lifetime">Buy lifetime</a></div>
+<div class="plans three">
+<div class="plan"><div class="when">Free, forever</div><h3>camshape</h3><div class="price">$0</div><ul><li>Open Onshape parts and your own files</li><li>Profile, pocket, drill and facing cuts</li><li>Basic V-carving</li><li>Shape it, safety checks and simulation</li><li>G-code for every supported router and laser</li><li>Every update to the free version</li></ul></div>
+<div class="plan" id="plan-pro"><div class="when" data-until-sale>Free in early access, paid from January 12, 2027</div><h3>camshape Pro</h3>
+<fieldset class="billing"><legend class="sr">Pay for Pro</legend>
+<input type="radio" name="billing" id="bill-m" value="monthly"><label for="bill-m">Monthly</label>
+<input type="radio" name="billing" id="bill-y" value="yearly" checked><label for="bill-y">Yearly <span>save 28%</span></label>
+</fieldset>
+<div class="price bill-m">$14.99 <span>/ month</span></div>
+<div class="price bill-y">$129 <span>/ year</span></div>
+<p class="terms bill-m">One-month free trial, card or PayPal needed. Then billed monthly until you cancel. Cancel any time.</p>
+<p class="terms bill-y"><b class="save">Save $50.88 a year versus monthly (about 28%).</b> One-month free trial, card or PayPal needed. Then billed yearly until you cancel. Cancel any time.</p>
+<ul><li class="lead-in">Everything in the free version, plus:</li><li>Adaptive clearing</li><li>3D carving</li><li>V-carving with an end mill clearing the floor</li><li>Inlays and form carving</li><li>Nesting parts on a sheet</li><li>Two-sided jobs</li><li>Automatic tool changes (jobs with 2 or more bits)</li></ul>
+<a class="btn bill-m" data-from-sale hidden href="/buy/?plan=monthly">Start free trial</a><a class="btn bill-y" data-from-sale hidden href="/buy/?plan=yearly">Start free trial</a></div>
+<div class="plan pro featured" id="plan-lifetime"><span class="badge">Best value for most shops</span><div class="when">Early adopters: $199 until April 12, 2027</div><h3>Pro lifetime</h3><div class="price">$399 <span>once</span></div><p class="terms">From January 12, 2027. Early adopters pay $199 from January 12 to April 12, 2027.</p><ul><li class="lead-in">Everything in Pro, plus:</li><li>Paid once, no renewals</li><li>Includes future Pro updates</li></ul><a class="btn main" data-from-sale hidden href="/buy/?plan=lifetime">Buy lifetime</a></div>
 </div>
 <p class="anchor">One lifetime license costs less than VCarve Pro ($699), and early adopters pay $199, less than VCarve Desktop ($349). The free version stays free for good.</p>
 <details class="compare"><summary>Compare free and Pro, feature by feature</summary>
 <table class="ctable">
-<thead><tr><th>Feature</th><th>Free</th><th>Pro</th></tr></thead>
+<thead><tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col">Pro, any plan</th></tr></thead>
 <tbody>
-<tr><td>Open Onshape parts and your own files</td><td>Yes</td><td>Yes</td></tr>
-<tr><td>Profile, pocket, drill and facing cuts</td><td>Yes</td><td>Yes</td></tr>
-<tr><td>Shape it, safety checks and simulation</td><td>Yes</td><td>Yes</td></tr>
-<tr><td>G-code for every supported router and laser</td><td>Yes</td><td>Yes</td></tr>
-<tr><td>Machine calibration</td><td>Yes</td><td>Yes</td></tr>
-<tr><td>Feeds that learn from your cuts</td><td>Yes</td><td>Yes</td></tr>
-<tr><td>V-carving</td><td>Basic</td><td>Also with an end mill clearing the floor</td></tr>
-<tr><td>Inlays and form carving</td><td>No</td><td>Yes</td></tr>
-<tr><td>Adaptive clearing</td><td>No</td><td>Yes</td></tr>
-<tr><td>3D carving</td><td>No</td><td>Yes</td></tr>
-<tr><td>Nesting parts on a sheet</td><td>No</td><td>Yes</td></tr>
-<tr><td>Two-sided jobs</td><td>No</td><td>Yes</td></tr>
-<tr><td>Automatic tool changes (jobs with 2 or more bits)</td><td>No</td><td>Yes</td></tr>
+<tr><th scope="row">The basics: Onshape parts and your own files; profile, pocket, drill and facing cuts; Shape it, safety checks and simulation; G-code for every supported router and laser; machine calibration; feeds that learn from your cuts</th><td>Yes</td><td>Yes</td></tr>
+<tr><th scope="row">V-carving</th><td>Basic</td><td>Also with an end mill clearing the floor</td></tr>
+<tr><th scope="row">Inlays and form carving</th><td>No</td><td>Yes</td></tr>
+<tr><th scope="row">Adaptive clearing</th><td>No</td><td>Yes</td></tr>
+<tr><th scope="row">3D carving</th><td>No</td><td>Yes</td></tr>
+<tr><th scope="row">Nesting parts on a sheet</th><td>No</td><td>Yes</td></tr>
+<tr><th scope="row">Two-sided jobs</th><td>No</td><td>Yes</td></tr>
+<tr><th scope="row">Automatic tool changes (jobs with 2 or more bits)</th><td>No</td><td>Yes</td></tr>
 </tbody>
 </table>
 </details>
