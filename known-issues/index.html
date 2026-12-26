@@ -55,7 +55,7 @@
   "url": "https://camshape.app/"
  },
  "datePublished": "2026-12-21T20:58:25-07:00",
- "dateModified": "2026-12-24T00:30:00-07:00",
+ "dateModified": "2026-12-25T22:00:41-07:00",
  "inLanguage": "en"
 }
 </script>
@@ -79,11 +79,18 @@ analytics.init({
 <header><nav><a class="logo" href="/"><img src="/img/camshape-mark.svg" width="30" height="30" alt="">camshape</a></nav></header>
 <main class="doc">
 <h1>Known issues in camshape 0.4.4</h1>
-<p>Last updated: December 22, 2026</p>
+<p>Last updated: December 25, 2026</p>
 <p>Thanks for trying camshape early. A big stress test with a lot of odd files turned up some problems in 0.4.2. Most are fixed in 0.4.4, which is out now: camshape offers it as an update, or you can <a href="https://github.com/Anginkuat/camshape-releases/releases/latest">download it</a>. The fixed ones are listed below with workarounds, in case you're still on 0.4.2.</p>
 <p>camshape blocks many bad cuts, but it can't catch everything, so always look over the simulation and air cut a new job first.</p>
-<h2>What isn't fixed yet in 0.4.4?</h2>
-<p>These problems are still open in camshape 0.4.4. Most have a workaround, given after each one.</p>
+<h2>Which problems in 0.4.4 should I know about before I cut?</h2>
+<p>We found these three after 0.4.4 came out. They can damage your work or your machine, or let a part come loose. The next update will fix them. Until then, please use the workaround after each one.</p>
+<ul>
+<li><strong>A 3D finish can move into solid stock at full speed</strong> when there's no roughing before it. Always add a 3D rough first.</li>
+<li><strong>3D cuts can cut away the Cut out's tabs,</strong> so the part can come loose. Hold the part down with screws or tape as well, clear of the cuts.</li>
+<li><strong>Some letters in names can act as commands on grblHAL,</strong> even inside a comment. An × can slow the quick moves, an Ä can open the safety door and an ß can be an emergency stop. Use only plain letters and numbers in the names of jobs, operations, bits and machines, and in your own program lines.</li>
+</ul>
+<h2>What else isn't fixed yet in 0.4.4?</h2>
+<p>These problems are also still open in camshape 0.4.4. Most have a workaround, given after each one.</p>
 <ul>
 <li>Steps along the outside edge of a part and sloped or curved faces aren't cut by Shape it. Add a pocket, profile or 3D rough / finish for them by hand.</li>
 <li>A hole with the thread modeled in is never made. Model it at the tap drill size, or add the hole by hand.</li>
