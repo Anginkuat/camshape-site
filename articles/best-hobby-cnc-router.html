@@ -1,0 +1,92 @@
+<h2>Key takeaways</h2>
+<ul>
+<li>Most hobby CNC routers are small 3-axis machines for 2D and 2.5D work in wood and plastics, and many run grbl or grblHAL.</li>
+<li>Desktop routers fit sign work and parts cut from sheet goods; hobby mills trade work area for the rigidity metal parts need.</li>
+<li>Budget for bits, spoilboard, dust collection, hold-downs, and safety gear; in our made-up example, first-year extras run $360 to $1,059.</li>
+<li>Look at what your CAM checks. For 3D parts, camshape blocks export when a profile, pocket, drill or 3D cut would go into the finished part. No program catches everything, so air cut every new job first.</li>
+<li>Match CAM to your controller: it needs a G-code output made for your machine, and an automatic tool changer needs CAM that manages tool changes.</li>
+</ul>
+<p>The best hobby CNC router for your shop depends on three things: the machine class that fits your projects and space, the budget left over after bits, spoilboard, and dust collection, and CAM software you can actually run on everyday 2D and 2.5D jobs. This guide covers all three, including free software. It helps you pick a kind of machine; it doesn't test or rank models.</p>
+<h2 id="what-makes-a-cnc-router-a-hobby-machine-rather-than-a-pro-machin">What makes a CNC router a hobby machine rather than a pro machine?</h2>
+<p>There is no official line, but a hobby router is usually a small, light machine for 3-axis 2D and 2.5D work: profiles, pockets, drilling, V-carving. Many run <a href="https://github.com/grbl/grbl">grbl</a> or <a href="https://github.com/grblHAL/core">grblHAL</a>, which are open-source motion controllers. Others use their own maker's controller. Most sit on a bench, plug into a household circuit, and cut wood and plastics, with light cuts in aluminum on the stiffer ones.</p>
+<p>Price bands are wide. The smallest desktop routers can cost less than a VCarve license, while a Laguna SmartShop with an automatic tool changer is a professional machine at a professional price. It has an industrial controller with its own style of G-code, not grbl.</p>
+<p>What stays much the same is the software side. With many hobby machines you choose your own CAM, plan the job, and export the G-code yourself. <a href="https://camshape.app/">camshape</a> is built to make that part easier.</p>
+<h2 id="router-mill-or-3d-capable-cnc-which-fits-your-projects">Router, mill, or 3D-capable CNC: which fits your projects?</h2>
+<h3>Desktop routers for 2D and 2.5D work</h3>
+<p>A desktop router is the right class for signs, small cabinet parts, and other parts cut from sheet goods. These machines cut wood, plastics, and other soft materials with 2D profiles, pockets, drilling, and V-carving, which covers most everyday jobs in a small shop. If your parts come from plywood or MDF, start here, and cut full sheets down to fit the bed first.</p>
+<h3>When a hobby CNC mill is the better buy</h3>
+<p>A hobby mill earns its place when your parts are metal and small: aluminum brackets, small steel parts, precision fits. Mills trade work area for rigidity, so a small mill can usually hold tighter tolerances on a two-inch block of 6061 than a light router can. Match the machine to the material, not the other way around. A mill also needs CAM made for mills: camshape is for routers and lasers, and doesn't support metal-cutting mills yet.</p>
+<h3>Hobby 3D CNC router builds and what they trade away</h3>
+<p>You don't need a special machine for carved relief work: most 3-axis routers can do it, with CAM that has 3D toolpaths and enough Z travel for the part. What a build from a kit or plans can buy you is more work area for the money. The trade is assembly time, calibration, and more to learn before your first part.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th><th>Best for</th><th>Trade-off</th></tr>
+</thead>
+<tbody>
+<tr>
+<td>Desktop router</td><td>Signs, parts from sheet goods, 2D/2.5D</td><td>Limited metal work</td></tr>
+<tr>
+<td>Hobby mill</td><td>Metal, small precision parts</td><td>Small work area</td></tr>
+<tr>
+<td>Router from a kit or plans</td><td>More work area for the money</td><td>Build and calibration time</td></tr>
+</tbody>
+</table>
+<p>Whichever class you pick, you need CAM that turns your model into toolpaths and G-code for that machine. For routers, the <a href="https://camshape.app/guide/">camshape guide</a> walks through planning a job, simulating it, and exporting it.</p>
+<h2 id="how-much-workshop-space-and-power-does-a-hobby-cnc-router-need">How much workshop space and power does a hobby CNC router need?</h2>
+<p>A desktop router fits on a heavy bench: plan for the machine's footprint plus clearance around it for workholding and dust collection. Dust collection needs floor room of its own, and it isn't optional. Breathing wood dust can harm your lungs and may cause cancer (<a href="https://www.osha.gov/wood-dust">OSHA</a>). Collect it at the bit, and clean up with a vacuum that has a HEPA filter instead of sweeping or blowing it around (<a href="https://www.hse.gov.uk/woodworking/faqs.htm">HSE</a>, the UK's safety agency). A cyclone separator keeps the filter from clogging, but doesn't replace it.</p>
+<p><strong>Before you cut:</strong> wear safety glasses and hearing protection, keep your hands out while the machine runs, and never leave it unattended (<a href="https://ag.purdue.edu/department/fnr/lab-sites/woodresearch/safety/cnc-router.html">Purdue University</a>). Fasten the work down well, and check that no clamp or screw is in the bit's path. Unplug the router or lock out the spindle before you change a bit. Run every new job as an air cut first, with the bit lifted clear of the stock and a hand near the stop button.</p>
+<p>On power, most small routers and spindles run on a standard household circuit, but bigger spindles may not. At full load, a 1.5 kW spindle needs at least 12.5 amps at 120V, and a 2.2 kW one at least 18 amps, before any losses in its drive. That is why many 2.2 kW spindles are made for 220-240V. Go by the input amps and breaker size in the manual for your spindle's drive, don't run a shop vac on the same circuit, and have an electrician add a circuit if you need one.</p>
+<p>Software prices vary just as much. VCarve is $349 for Desktop and $699 for Pro on <a href="https://www.vectric.com/products/vcarve/">Vectric's site</a>, while <a href="https://camshape.app/vs/carbide-create/">camshape against Carbide Create</a> compares two programs with free versions.</p>
+<h2 id="which-cam-software-works-with-hobby-cnc-routers-and-what-is-free">Which CAM software works with hobby CNC routers, and what is free?</h2>
+<h3>What the paid programs cost and what they expect of you</h3>
+<p>As of December 2026, Vectric VCarve is $349 for Desktop or $699 for Pro, paid once. Carbide Create Pro is $120 a year, or $360 for a perpetual license. An Estlcam license is $59 with a year of updates, and it keeps working after that. Paid Fusion is a subscription that includes CAM. In any CAM program, it helps to know what a toolpath is, how tabs hold a part down, and why holes and pockets come before the final cut-out.</p>
+<h3>Free CAM options and where they stop</h3>
+<p>Fusion is free for personal, non-commercial use, without rapid moves or automatic tool changes (<a href="https://help.autodesk.com/view/fusion360/ENU/?caas=caas%2Fsfdcarticles%2Fsfdcarticles%2FFusion-360-Free-License-Changes.html">Autodesk</a>). Carbide Create's free version comes with Carbide 3D's machines and doesn't work with others (<a href="https://carbide3d.com/carbidecreate/">Carbide 3D</a>). Estlcam is free to try for as long as you want, with longer and longer waits when you open and save files (<a href="https://www.estlcam.de/">Estlcam</a>). Whichever you use, a simulation only helps if you watch it: look for cuts into the finished part and cuts too deep into the spoilboard before you export.</p>
+<h3>Where camshape fits for hobby routers</h3>
+<p>We make camshape, so weigh this accordingly. The free version covers profile, pocket, drill, and facing cuts, basic V-carving, and a simulation that carves the stock at real speed or up to 1000x faster, with run time estimated from your machine's own settings. Nesting, two-sided jobs, 3D carving, adaptive clearing, and automatic tool changes are in Pro, which is free for everyone until January 12, 2027. Before export, camshape checks the job. With a 3D model, it blocks the G-code if a profile, pocket, drill or 3D cut would go into the finished part. It also blocks cuts too deep into the spoilboard, and two tools that share a number. The check on the finished part doesn't cover DXF or SVG drawings, chamfers, facing, V-carves, inlays, or form carving, and it can't see your clamps, so watch the simulation and air cut first. Shape it, the button that plans the job, gives a plain reason for every step. Square inside corners get a warning, with dogbone or T-bone corners one click away. VCarve has design tools that camshape doesn't, and the <a href="https://camshape.app/vs/vectric-vcarve/">camshape vs VCarve comparison</a> lays out who each one suits.</p>
+<h2 id="what-do-hobby-cnc-router-plans-require-before-you-build-instead">What do hobby CNC router plans require before you build instead of buy?</h2>
+<p>Building from plans costs you time as well as money: sourcing extrusion, rails, lead screws and a controller, then wiring the controller, squaring the gantry, and calibrating steps per millimeter on every axis. Expect it to take many hours of assembly and tuning before your first air cut, and check whether the plans include the electronics and a parts list. Fit an emergency stop you can reach, and have someone qualified check any household-voltage wiring.</p>
+<p>The software side is the same either way, with one catch: a home-built machine needs CAM that writes G-code for whatever controller you fit. Carbide Create, for example, needs its Pro version for a machine Carbide 3D didn't make (<a href="https://carbide3d.com/carbidecreate/">Carbide 3D</a>). camshape's free version writes G-code for grbl, grblHAL, and several other controllers. No software can tell if your gantry is out of square, so cut a test square and measure it before you trust the machine with good stock. If you'd rather cut parts than build a machine, a desktop router with a working controller is the shorter path to chips.</p>
+<h2 id="what-budget-should-you-expect-beyond-the-machine-itself">What budget should you expect beyond the machine itself?</h2>
+<p>The machine is only part of the bill. Plan for end mills and V-bits you will break or dull, MDF for spoilboard replacements, a dust shoe and vacuum, clamps or another hold-down system, safety glasses and hearing protection, and software.</p>
+<h3>A worked first-year budget</h3>
+<p>Here is a made-up first-year budget for a desktop router running 2D and 2.5D jobs. The hardware prices are round numbers to show how it adds up, not quotes, and it assumes you already own a shop vac and safety gear:</p>
+<table>
+<thead>
+<tr>
+<th>Item</th><th>Cost</th></tr>
+</thead>
+<tbody>
+<tr>
+<td>Router bits (assorted, plus replacements)</td><td>$150</td></tr>
+<tr>
+<td>Spoilboard material (several MDF sheets)</td><td>$60</td></tr>
+<tr>
+<td>Dust shoe and shop vac hookup</td><td>$80</td></tr>
+<tr>
+<td>Clamps and hold-down hardware</td><td>$70</td></tr>
+<tr>
+<td>CAM software</td><td>$0-$699</td></tr>
+</tbody>
+</table>
+<p>Software is the widest swing. Estlcam lists at $59, Carbide Create Pro at $120 a year, and Vectric VCarve at $349 or $699. camshape has a free version that stays free, and Pro is $129 a year from January 12, 2027. In this example, the first-year total lands between $360 and $1,059, and the low end assumes free CAM.</p>
+<h2 id="how-do-the-best-home-cnc-routers-compare-on-work-area-and-materi">How do the best home CNC routers compare on work area and materials?</h2>
+<p>Work areas vary a lot. The small "3018" machines are named for a bed of roughly 300 x 180 mm, and larger hobby routers reach 30 inches or more a side. Check the maker's cutting area, not the size of the frame. If your projects are mostly signs or parts under 12 inches square, a bed a little bigger than that is fine. Cabinet panels need a much bigger bed, and uncut 4 x 8 ft sheets need a full-size machine.</p>
+<p>What a router can cut depends more on its spindle and stiffness than on bed size or controller. Wood and plastics are everyday work. Many hobby routers can cut aluminum with light passes, the right bit, and the work held firmly, but check what your machine's maker says first. Steel is not a sensible job for this class.</p>
+<p>The controller matters for your CAM choice, because G-code differs from one to the next. Pick CAM with an output (a "post processor") for yours: <a href="https://www.estlcam.de/">Estlcam</a>, camshape, and many others have one for grbl. Machines with an automatic tool changer, like the Laguna SmartShop, also need CAM that manages tool changes and which bit sits in which slot.</p>
+<h2 id="which-machine-and-cam-pairing-should-you-start-with">Which machine and CAM pairing should you start with?</h2>
+<p>Start from your projects, not the machine. Flat signs, brackets, and boxes need a desktop router with a work area that fits your stock. Thick stock needs enough Z clearance for the stock and the bit. Two-sided parts need an accurate way to line up the second side, such as dowel holes, because flipping a part only works if side two lands where side one left off.</p>
+<p>Next, match CAM to your controller. If several programs support it, what changes the choice is you: how you like to design, and how much help you want planning the job.</p>
+<p>If this is your first time using CAM, pick software that helps you plan the job and checks it before export. camshape fits that path: it plans holes and pockets before the cut-out, adds tabs, simulates the run, and, with a 3D model, blocks many cuts that would hit the finished part. Its plan is a starting point, not a guarantee, so look over every operation, then air cut. The free version stays free, and from January 12, 2027 Pro is $14.99 a month or $129 a year if you outgrow it.</p>
+<h2 id="faq">FAQ</h2>
+<h3>Can I run a hobby CNC router with free software only?</h3>
+<p>Yes. Fusion is free for personal, non-commercial use, and Carbide Create has a free version for Carbide 3D's own machines. camshape's free version covers profile, pocket, drill, and facing cuts and basic V-carving on any router it supports, with a simulation and export checks. Nesting and two-sided jobs are in camshape Pro. You also need a sender, the program that runs the G-code on your machine, and free ones exist for grbl.</p>
+<h3>Is a hobby CNC router good for cutting aluminum?</h3>
+<p>It can be, for light work. Many hobby routers can cut aluminum with shallow passes, the right bit, and firm workholding, but check what your machine's maker says first. Wear eye protection, because the chips are sharp and hot. Steel is not a sensible job for this class. If your parts are mostly metal and small, like brackets or precision fits, look at a hobby mill, which gives up work area for rigidity.</p>
+<h3>Do I need CAM software if my router came with its own software?</h3>
+<p>Not always. If the bundled software supports your machine and does the jobs you want, start with it. Some of it is tied to the maker's machines, like the free version of Carbide Create. Whatever you use, you need something that plans the toolpaths, cuts holes and pockets before the cut-out, and lets you check the job before it reaches your controller.</p>
+<h3>How long does it take to learn CAM as a beginner?</h3>
+<p>There is no fixed number. The ideas to learn first are toolpaths, tabs, machining order, and speeds and feeds. Software that plans the job and explains each step can help you learn while you make parts. Start with small, simple parts in cheap material, and air cut each new job.</p>
+<h3>What controller should a hobby CNC router use?</h3>
+<p>Many hobby routers run grbl or grblHAL, which are open-source motion controllers with a wide choice of software. Others, such as Carbide 3D's machines, are made to work with their maker's own programs. Either can be a good choice. Check that the CAM you want has an output for the controller before you buy, and if the machine has an automatic tool changer, that the CAM can manage tool changes.</p>
