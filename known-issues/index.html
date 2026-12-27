@@ -98,6 +98,7 @@ analytics.init({
 <li><strong>A 3D finish can move into solid stock at full speed</strong> when there's no roughing before it. Always add a 3D rough first.</li>
 <li><strong>3D cuts can cut away the Cut out's tabs,</strong> so the part can come loose. Hold the part down with screws or tape as well, clear of the cuts.</li>
 <li><strong>Some letters in names can act as commands on grblHAL,</strong> even inside a comment. An × can slow the quick moves, an Ä can open the safety door and an ß can be an emergency stop. Use only plain letters and numbers in the names of jobs, operations, bits and machines, and in your own program lines.</li>
+<li><strong>Pieces closer together than the bit is wide, like letters, can get cut into.</strong> Usually the export is blocked, but the message doesn't say how to fix it. Use a thinner bit, or move the pieces further apart in your design.</li>
 <li>The newest grblHAL refuses the speed and acceleration tests. There's no workaround on 0.4.4.</li>
 <li>A damaged project file can set a safe height below the top of the stock, or make camshape hang. Only open project files from people you trust.</li>
 <li>STLs with a top that's a tiny bit uneven, parts far from zero, and bodies that touch or overlap can get planned wrong. Often cuts are just missing, with little or no warning. Use STEP if you can, and compare the simulation with your part.</li>
