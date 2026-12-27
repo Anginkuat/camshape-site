@@ -8,6 +8,7 @@
   },
   "scripts": {
     "build": "node build/build.mjs",
+    "photo": "node build/photo.mjs",
     "test": "node --test 'build/*.test.mjs'"
   },
   "dependencies": {
