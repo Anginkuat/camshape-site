@@ -6,7 +6,8 @@
 <li>One axis off and the other right points at the machine: backlash or steps per mm.</li>
 <li>A light finishing pass is the first fix to try for bending. It costs a minute or two and doesn't change any machine settings.</li>
 </ul>
-<p>We cut a jig from 3/4" plywood with two rectangular holes, each drawn at 3.360 x 4.660 in. They measured 3.345 x 4.642 in. That's 0.015 to 0.018 in too small, or 0.0075 to 0.009 in on each side. The bit measured exactly 0.375 in, and the G-code was right for a 0.375 in bit. So where did the missing size go?</p>
+<p>We cut a jig from 3/4" plywood. Two of its holes are the same size, drawn at 3.360 x 4.660 in. They measured 3.345 x 4.642 in. That's 0.015 to 0.018 in too small, or 0.0075 to 0.009 in on each side. The bit measured exactly 0.375 in, and the G-code was right for a 0.375 in bit. So where did the missing size go?</p>
+<figure><img src="/img/blog/cnc-parts-wrong-size/finished-jig.jpg" alt="A plywood jig with three rectangular holes and a notch, held up over the router bed" width="720" height="860"><figcaption>The finished jig. The two smaller holes are the ones we measured.</figcaption></figure>
 <p>This guide uses that jig to show how to find out why a part is the wrong size, and which fix to try first.</p>
 <p><strong>Before you cut a test:</strong> wear safety glasses and hearing protection, keep your hands out while the machine runs, and never leave it unattended (<a href="https://ag.purdue.edu/department/fnr/lab-sites/woodresearch/safety/cnc-router.html">Purdue University</a>). Fasten the work down well, clear of the bit's path. Collect the dust, because breathing wood dust can harm your lungs and may cause cancer (<a href="https://www.osha.gov/wood-dust">OSHA</a>). Stop the spindle and unplug or lock it out before you measure anything on the machine or touch the bit.</p>
 <h2 id="what-does-the-error-tell-you">What does the pattern of the error tell you?</h2>
@@ -32,6 +33,7 @@
 <p>A spinning bit is a thin bar held at one end, and cutting pushes on it sideways. When it bends, or the machine flexes with it, the wall ends up somewhere other than where the program put it. That's called deflection.</p>
 <p>The cutting direction matters. In a climb cut, the push is mostly toward or away from the wall, so it shows up as a size error. In a conventional cut, it's mostly along the wall (<a href="https://www.cnccookbook.com/climb-milling-versus-conventional-milling">CNCCookbook</a>). If the bit is pushed away from the wall, it leaves material behind: holes come out small and outsides come out big.</p>
 <p>Our jig was set up for exactly that: a climb cut at 559 inches per minute, with no finishing pass.</p>
+<figure><img src="/img/blog/cnc-parts-wrong-size/jig-on-router.jpg" alt="The jig cut into a plywood sheet on the router bed, with the waste pieces still in its holes" width="720" height="800"><figcaption>The jig straight after the cut, with the waste pieces still in the holes.</figcaption></figure>
 <h3>How to reduce it</h3>
 <ul>
 <li><strong>Add a finishing pass.</strong> Leave a thin skin on the walls, about 0.012 in (0.3 mm), then take it off in one light pass. A light cut pushes the bit far less.</li>
@@ -60,14 +62,16 @@
 <p><strong>new steps per mm = old steps per mm x distance you asked for / distance it moved</strong></p>
 <p>Write down the old value first. And don't use this setting to hide bending or backlash: it might fix one hole and make every other size wrong.</p>
 <h2 id="so-what-happened-to-our-jig">So what happened to our jig?</h2>
-<p>We cut it on a Laguna SmartShop, a full-size router with a rack and pinion drive. Here's what we know:</p>
+<p>We cut it on a full-size router with a rack and pinion drive. Here's what we know:</p>
 <ul>
 <li>The program was right for a 0.375 in bit, and the bit measured 0.375 in.</li>
 <li>Both holes were small, by a similar amount in X (0.015 in) and Y (0.018 in).</li>
 <li>It was a fast climb cut with no finishing pass.</li>
 </ul>
+<p>And here's what we don't know. We only checked the outside with a tape measure, which can't show an error this small. If calipers had shown the outside too big, that would have pointed to the bit being pushed off the wall. We also haven't checked a long part, so steps per mm isn't ruled out yet.</p>
 <p>Our best explanation is bending and backlash together. The similar error in both directions fits the bit and machine being pushed off the wall, and slack in the rack and pinion would make the holes smaller too. We haven't measured the backlash on that machine, so we can't say how much came from each.</p>
-<p>To find out, we'd cut the same hole again with one change, a light finishing pass. If the error mostly goes away, it was bending. What's left is worth checking with a dial indicator.</p>
+<p>To find out, we'd cut the same hole again with one change, a light finishing pass. If the error mostly goes away, it was bending. What's left is worth checking with a dial indicator and a long test move.</p>
+<p>The lesson for next time: measure a hole and an outside edge with calipers before the part leaves the shop.</p>
 <h2 id="what-order-should-you-check-things-in">What order should you check things in?</h2>
 <ol>
 <li><strong>The drawing.</strong> Check the size in your CAM, and that inches didn't come in as millimeters.</li>
