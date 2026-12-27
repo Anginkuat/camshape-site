@@ -23,6 +23,16 @@ Update `fact-checker/camshape-facts.md` at each camshape release: the agent chec
 An edit made in HeyCatch later goes through the same steps. To take an article down, delete its two
 files from `articles/`. `build/` holds the code; it cleans the articles' HTML with `sanitize-html`.
 
+### Photos in articles
+
+On the Mac, `npm run photo -- <article-slug> ~/Desktop/jig.heic` makes a photo web-sized, removes where and when
+it was taken, saves it in `img/blog/<article-slug>/` and prints the line to paste into the article's `.html`. Write
+its description and caption. Check that nothing private shows in the picture itself.
+
+Only photos in `img/blog/` show; pictures from anywhere else are dropped, HeyCatch's included. The build stops if a
+photo is missing, has no description or still holds such details. Branches named `claude/article-...` may change only
+`articles/`, so an article with photos goes on a branch with another name.
+
 `<!--blog-link-->` in a page's menu becomes the Blog link once an article is published.
 
 ## Trying it on your computer
