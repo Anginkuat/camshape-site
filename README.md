@@ -13,8 +13,8 @@ HeyCatch writes the articles, and **only articles in `articles/` are published**
    needs the secret `HEYCATCH_API_KEY` (the `hck_lv_...` key from HeyCatch > Settings > Integrations).
    This asks for it without showing it: `gh secret set HEYCATCH_API_KEY -R Anginkuat/camshape-site`
 2. A Claude agent follows `fact-checker/instructions.md`: it checks each new or changed article, fixes
-   it and opens a pull request. Its second
-   commit shows the fixes.
+   it, has the `article-reader` agent (`.claude/agents/`) look for filler and gaps as a reader would, and opens
+   a pull request. Its second commit shows the changes.
 3. **Merge** the pull request to publish the article. Close it to turn that version down. Merge only if
    "Files changed" shows just the article's two files, both in `articles/`, and the checks are green.
 

@@ -64,7 +64,7 @@ it down. If nothing is left, stop there and say so. Check at most 3 articles in 
    - Supported by a source: correct it. Well known in the trade, but no page would open: keep it if it is
      low risk, and list it under "Please check". Otherwise cut it, or say only what is certain. Never
      invent a number, quote, source, test or customer.
-   - Change what needs changing and leave the rest. Keep the order of the sections, "Key takeaways" first,
+   - Fix facts first and leave the wording for step 4. Keep the order of the sections, "Key takeaways" first,
      the FAQ last, and every `id` on an `h2`. Reword a heading only if it is no longer true.
    - Plain, short sentences in American English. The app is always lowercase `camshape`.
    - Say nothing bad about another company or product that its maker's own page doesn't support.
@@ -72,8 +72,13 @@ it down. If nothing is left, stop there and say so. Check at most 3 articles in 
    - **Don't rescue a bad article.** If its main advice is unsafe or wrong, or it sells camshape for
      something camshape doesn't do, open the pull request as a draft with a title starting
      `Don't publish:` and give the reasons. Needing many small fixes is not a reason by itself.
-4. Read the corrected article once more from the top, as a beginner who will do what it says.
-5. Run `npm test` and `npm run build`. Commit the fixes: `Fact-check: <slug>`. Check with
+4. Have the `article-reader` agent (`.claude/agents/article-reader.md`) read the corrected article. If you
+   can't start agents, follow that file yourself. Make the cuts and changes you agree with, even large ones.
+   Never cut a safety warning, a source, a limit on what camshape does, or a number the reader needs, and
+   check any new wording like the rest. If it says "Not worth publishing yet", open the pull request as a
+   draft and give its reason.
+5. Read the article once more from the top, as a beginner who will do what it says.
+6. Run `npm test` and `npm run build`. Commit the fixes: `Fact-check: <slug>`. Check with
    `git diff --name-only origin/main...HEAD` that only the article's two files changed.
 
 ## Open the pull request
@@ -85,6 +90,8 @@ isn't a programmer and has two minutes:
 - **Please check:** what you couldn't confirm, or what only the owner can know. Leave out if empty.
 - **What I changed:** a table with what it said, what it says now, and why, with the source link. Safety
   first, then camshape, then facts. At most 10 rows; put the rest in one "Smaller fixes" line.
+- **What the reader check changed:** one or two lines: what was cut or added, and roughly how much shorter
+  the article is.
 - **Checked and fine:** the main claims you confirmed, with sources, in a few lines.
 - The output of `node build/incoming.mjs preview <slug>`, so the owner can read the corrected article.
 - To finish: "Merge to publish it. Close to turn it down. HeyCatch still has the original."
