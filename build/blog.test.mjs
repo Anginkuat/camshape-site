@@ -5,7 +5,8 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { readApproved, reviewBranch, waitingForReview, writeForReview } from './approved.mjs';
 import { fetchArticles } from './heycatch.mjs';
-import { cleanArticle, isSafeSlug, renderIndex, renderPost, sitemapEntries, withContents } from './render.mjs';
+import { hasNotes, orientationOf, sizeOf, withoutNotes } from './jpeg.mjs';
+import { cleanArticle, isSafeSlug, photoProblems, renderIndex, renderPost, sitemapEntries, withContents } from './render.mjs';
 
 const KEY = 'hck_lv_test';
 const article = (slug, more = {}) => ({
@@ -155,4 +156,47 @@ test('the sitemap lists the blog and every article', () => {
   const xml = sitemapEntries([article('a'), article('b', { updated: '2026-11-01' })]);
   assert.match(xml, /blog\/<\/loc><lastmod>2026-11-01/);
   assert.match(xml, /blog\/a<\/loc><lastmod>2026-10-15/);
+});
+
+const segment = (marker, body) => {
+  const head = Buffer.from([0xff, marker, 0, 0]);
+  head.writeUInt16BE(body.length + 2, 2);
+  return Buffer.concat([head, body]);
+};
+/** A tiny JPEG outline, 40 x 30, with the given notes in front. */
+const jpeg = (...notes) => Buffer.concat([
+  Buffer.from([0xff, 0xd8]), ...notes,
+  segment(0xc0, Buffer.from([8, 0, 30, 0, 40, 1, 1, 0x11, 0])),
+  Buffer.from([0xff, 0xda, 0, 2, 1, 2, 3, 0xff, 0xd9]),
+]);
+const exif = segment(0xe1, Buffer.concat([
+  Buffer.from('Exif\0\0MM\0*\0\0\0\x08\0\x01', 'latin1'), Buffer.from([1, 0x12, 0, 3, 0, 0, 0, 1, 0, 6, 0, 0, 0, 0, 0, 0]),
+]));
+const colors = segment(0xe2, Buffer.from('ICC_PROFILE\0colors', 'latin1'));
+
+test('photos: keeps the site\'s own, drops pictures from anywhere else', () => {
+  const kept = cleanArticle('<figure><img src="/img/blog/a/jig.jpg" alt="A jig" width="40" height="30" onerror="x()"><figcaption>Jig</figcaption></figure>');
+  assert.equal(kept, '<figure><img src="/img/blog/a/jig.jpg" alt="A jig" width="40" height="30" loading="lazy" /><figcaption>Jig</figcaption></figure>');
+  for (const src of ['https://x.com/a.jpg', '//x.com/a.jpg', 'data:image/png;base64,x', '/img/main.jpg', '/img/blog/../main.jpg', '/img/blog/a/x.svg', '/img/blog/a/b.jpg?x'])
+    assert.doesNotMatch(cleanArticle(`<p>Hi<img src="${src}" alt="x"></p>`), /<img/);
+});
+
+test('photos: place and camera notes are removed, colors are kept', () => {
+  const photo = jpeg(exif, colors, segment(0xfe, Buffer.from('home')));
+  assert.equal(orientationOf(photo), 6);
+  assert.equal(hasNotes(photo), true);
+  assert.deepEqual(withoutNotes(photo), jpeg(colors));
+  assert.equal(hasNotes(jpeg(colors)), false);
+  assert.deepEqual(sizeOf(photo), { width: 40, height: 30 });
+  assert.throws(() => hasNotes(Buffer.from('not a photo')), /not a JPEG/);
+});
+
+test('photos: says what is wrong before publishing', () => {
+  const img = (more) => `<img src="/img/blog/a/jig.jpg" ${more}>`;
+  const good = img('alt="A jig" width="40" height="30"');
+  assert.deepEqual(photoProblems(good, () => jpeg()), []);
+  assert.match(photoProblems(good, () => null).join(), /missing/);
+  assert.match(photoProblems(good, () => jpeg(exif)).join(), /where it was taken/);
+  assert.match(photoProblems(img('width="40" height="30"'), () => jpeg()).join(), /description/);
+  assert.match(photoProblems(img('alt="A jig"'), () => jpeg()).join(), /width="40"/);
 });

@@ -5,7 +5,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } fr
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readApproved } from './approved.mjs';
-import { renderIndex, renderPost, sitemapEntries } from './render.mjs';
+import { photoProblems, renderIndex, renderPost, sitemapEntries } from './render.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, '_site');
@@ -15,6 +15,9 @@ const BLOG_LINK = '<!--blog-link-->';
 const NOT_PAGES = /^(articles\/|build\/|fact-checker\/|\.github\/|\.gitignore$|README\.md$|package(-lock)?\.json$)/;
 
 const articles = readApproved(join(ROOT, 'articles'));
+const readPhoto = (src) => (existsSync(join(ROOT, src)) ? readFileSync(join(ROOT, src)) : null);
+const problems = articles.flatMap((a) => photoProblems(a.content_html, readPhoto).map((p) => `articles/${a.slug}.html: ${p}`));
+if (problems.length) throw new Error(problems.join('\n'));
 
 rmSync(OUT, { recursive: true, force: true });
 const files = execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], { cwd: ROOT, encoding: 'utf8' })
