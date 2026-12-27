@@ -3,15 +3,14 @@
 <li>Measure a hole and an outside edge before you change anything. The pattern of the error points to the cause.</li>
 <li>Holes too small and outsides too big usually means the bit isn't reaching the line: it's bending away from the wall, or it's narrower than you told your CAM.</li>
 <li>Holes too big and outsides too small means the cut is wider than your CAM thinks, often because the bit wobbles as it spins.</li>
-<li>One axis off and the other right points at the machine: backlash or steps per mm.</li>
-<li>A light finishing pass is the first fix to try for bending. It costs a minute or two and doesn't change any machine settings.</li>
+<li>One axis off and the other right points at the machine: backlash or steps per mm. Both axes can have backlash too.</li>
+<li>A light finishing pass is the first fix to try for bending. It doesn't change any machine settings.</li>
 </ul>
 <p>We cut a jig from 3/4" plywood. Two of its holes are the same size, drawn at 3.360 x 4.660 in. They measured 3.345 x 4.642 in. That's 0.015 to 0.018 in too small, or 0.0075 to 0.009 in on each side. The bit measured exactly 0.375 in, and the G-code was right for a 0.375 in bit. So where did the missing size go?</p>
-<figure><img src="/img/blog/cnc-parts-wrong-size/finished-jig.jpg" alt="A plywood jig with three rectangular holes and a notch, held up over the router bed" width="720" height="860"><figcaption>The finished jig. The two smaller holes are the ones we measured.</figcaption></figure>
-<p>This guide uses that jig to show how to find out why a part is the wrong size, and which fix to try first.</p>
+<figure><img src="/img/blog/cnc-parts-wrong-size/finished-jig.jpg" alt="A plywood jig with three rectangular holes and a notch, held up over the router bed" width="720" height="860"><figcaption>The finished jig. We measured the two smaller holes: the one in front, and the one partly hidden at the top.</figcaption></figure>
 <p><strong>Before you cut a test:</strong> wear safety glasses and hearing protection, keep your hands out while the machine runs, and never leave it unattended (<a href="https://ag.purdue.edu/department/fnr/lab-sites/woodresearch/safety/cnc-router.html">Purdue University</a>). Fasten the work down well, clear of the bit's path. Collect the dust, because breathing wood dust can harm your lungs and may cause cancer (<a href="https://www.osha.gov/wood-dust">OSHA</a>). Stop the spindle and unplug or lock it out before you measure anything on the machine or touch the bit.</p>
 <h2 id="what-does-the-error-tell-you">What does the pattern of the error tell you?</h2>
-<p>Measure one hole and one outside size, in both X and Y. Use calipers, take each measurement in two or three places, and brush off any fuzz first. Then find your pattern:</p>
+<p>First, check the size and units of the drawing in your CAM. Then measure one hole and one outside size, in both X and Y. Use calipers, take each measurement in two or three places, and brush off any fuzz first. Find your pattern here:</p>
 <table>
 <thead>
 <tr><th>What you measure</th><th>Likely cause</th><th>Try first</th></tr>
@@ -19,26 +18,27 @@
 <tbody>
 <tr><td>Holes too small, outsides too big, about the same in X and Y</td><td>The bit is bending away from the wall, or is narrower than its setting</td><td>Measure the bit, then add a finishing pass</td></tr>
 <tr><td>Holes too big, outsides too small, about the same in X and Y</td><td>The cut is wider than the bit's setting</td><td>Cut a test slot and use its real width</td></tr>
-<tr><td>X is off and Y is right, or the other way round</td><td>Backlash, or steps per mm on that axis</td><td>Check that axis for play</td></tr>
+<tr><td>Holes and outsides both too small, by about the same amount on short and long parts</td><td>Backlash on both axes</td><td>Check both axes for play</td></tr>
+<tr><td>X is off and Y is right, or the other way round (circles come out oval)</td><td>Backlash, or steps per mm on that axis</td><td>Check that axis for play</td></tr>
 <tr><td>Everything is too big or too small, and long parts are off by more than short ones</td><td>Steps per mm, or the drawing's scale</td><td>Check the drawing's units, then a long move</td></tr>
-<tr><td>Square inside corners won't take a square part</td><td>A round bit can't cut a square corner</td><td>Dogbone or T-bone corners</td></tr>
+<tr><td>Square inside corners won't take a square part</td><td>A round bit can't cut a square corner</td><td>Dogbone or T-bone corners: small extra cuts that make room for the square part's corner</td></tr>
 </tbody>
 </table>
-<p>More than one cause can act at once, so fix the biggest one, cut the test again, and look at what's left.</p>
+<p>More than one cause can act at once. Instead of recutting the whole part, use a small test in scrap of the same material: a square hole and a square block, each about 2 in a side and 1/8 in deep. Fix the likeliest cause, cut the test again, and see what's left.</p>
 <h2 id="is-the-bit-really-the-size-on-the-package">Is the bit really the size on the package?</h2>
 <p>Your CAM keeps the center of the bit half a bit's width away from the line. If the bit is 0.010 in narrower than its setting, every wall is off by 0.005 in, and a hole ends up 0.010 in too small. Resharpened bits are narrower than new ones, so check those first.</p>
-<p>Measuring the bit is a good start, but it only tells you its size when it's standing still. If it wobbles in the collet, called runout, it cuts a slot wider than itself. The better test is to cut a short, shallow slot in one pass and measure the slot.</p>
+<p>Measuring the bit is a good start, but it only tells you its size when it's standing still. If it wobbles in the collet (the sleeve that grips the bit), called runout, it cuts a slot wider than itself. The better test is to cut a short, shallow slot in one pass and measure the slot.</p>
 <p>Our bit measured 0.375 in, so a narrow bit wasn't the problem. Runout wasn't either: it makes holes bigger, and ours were small.</p>
 <h2 id="is-the-bit-bending-away-from-the-wall">Is the bit bending away from the wall?</h2>
 <p>A spinning bit is a thin bar held at one end, and cutting pushes on it sideways. When it bends, or the machine flexes with it, the wall ends up somewhere other than where the program put it. That's called deflection.</p>
-<p>The cutting direction matters. In a climb cut, the push is mostly toward or away from the wall, so it shows up as a size error. In a conventional cut, it's mostly along the wall (<a href="https://www.cnccookbook.com/climb-milling-versus-conventional-milling">CNCCookbook</a>). If the bit is pushed away from the wall, it leaves material behind: holes come out small and outsides come out big.</p>
+<p>The cutting direction matters. With a normal clockwise bit, a climb cut has the finished wall on the bit's right as it moves forward, and a conventional cut has it on the left. In a climb cut, the push is mostly toward or away from the wall, so it shows up as a size error. In a conventional cut, it's mostly along the wall (<a href="https://www.cnccookbook.com/climb-milling-versus-conventional-milling">CNCCookbook</a>). If the bit is pushed away from the wall, it leaves material behind: holes come out small and outsides come out big.</p>
 <p>Our jig was set up for exactly that: a climb cut at 559 inches per minute, with no finishing pass.</p>
 <figure><img src="/img/blog/cnc-parts-wrong-size/jig-on-router.jpg" alt="The jig cut into a plywood sheet on the router bed, with the waste pieces still in its holes" width="720" height="800"><figcaption>The jig straight after the cut, with the waste pieces still in the holes.</figcaption></figure>
 <h3>How to reduce it</h3>
 <ul>
 <li><strong>Add a finishing pass.</strong> Leave a thin skin on the walls, about 0.012 in (0.3 mm), then take it off in one light pass. A light cut pushes the bit far less.</li>
 <li><strong>Shorten the bit's stick-out.</strong> The more bit hangs out of the holder, the more likely it is to bend (<a href="https://www.harveyperformance.com/in-the-loupe/tool-deflection-remedies/">Harvey Performance</a>). Keep enough out that the collet nut stays clear of the work.</li>
-<li><strong>Use the widest bit that fits.</strong> A wider bit is stiffer.</li>
+<li><strong>Use the widest bit that fits.</strong> A wider bit is stiffer. Our <a href="https://camshape.app/blog/1-4-end-mill-size-flutes-shank-cnc-router">1/4" end mill guide</a> covers choosing one.</li>
 <li><strong>Take less at a time.</strong> Use a shallower pass first. If you slow the feed a lot, slow the spindle too, or the bit can rub and burn the wood.</li>
 <li><strong>Try the finishing pass in the conventional direction.</strong> <a href="https://tormach.com/articles/climb-milling-versus-conventional-milling-sneaky-cnc-tricks">Tormach</a> suggests it when deflection is a problem. Test it on scrap, because it can leave a rougher edge in some woods.</li>
 </ul>
@@ -46,7 +46,7 @@
 <p>Backlash is slack in the drive. When an axis changes direction, the motor turns a little before the machine moves. It can happen with lead screws, and with a rack and pinion, where a small gear rolls along a toothed bar.</p>
 <p>In a rectangular hole, the bit goes one way along X and then comes back. If the first bit of each return is lost in the slack, the machine travels less than it was told, and the hole comes out small. Cutting forces can also push the machine around inside that slack, so the error isn't always tidy.</p>
 <h3>How to measure it</h3>
-<p>You need a dial indicator and a few minutes. Do this with the spindle locked out and no bit fitted, and keep your hands clear while the axis moves.</p>
+<p>You need a dial indicator, a gauge that shows tiny movements. Do this with the spindle locked out and no bit fitted, and keep your hands clear while the axis moves.</p>
 <ol>
 <li>If your controller has backlash compensation, turn it off for the test.</li>
 <li>Fix the indicator so its tip presses against the spindle mount, in line with the axis you're testing.</li>
@@ -62,16 +62,11 @@
 <p><strong>new steps per mm = old steps per mm x distance you asked for / distance it moved</strong></p>
 <p>Write down the old value first. And don't use this setting to hide bending or backlash: it might fix one hole and make every other size wrong.</p>
 <h2 id="so-what-happened-to-our-jig">So what happened to our jig?</h2>
-<p>We cut it on a full-size router with a rack and pinion drive. Here's what we know:</p>
-<ul>
-<li>The program was right for a 0.375 in bit, and the bit measured 0.375 in.</li>
-<li>Both holes were small, by a similar amount in X (0.015 in) and Y (0.018 in).</li>
-<li>It was a fast climb cut with no finishing pass.</li>
-</ul>
-<p>And here's what we don't know. We only checked the outside with a tape measure, which can't show an error this small. If calipers had shown the outside too big, that would have pointed to the bit being pushed off the wall. We also haven't checked a long part, so steps per mm isn't ruled out yet.</p>
-<p>Our best explanation is bending and backlash together. The similar error in both directions fits the bit and machine being pushed off the wall, and slack in the rack and pinion would make the holes smaller too. We haven't measured the backlash on that machine, so we can't say how much came from each.</p>
-<p>To find out, we'd cut the same hole again with one change, a light finishing pass. If the error mostly goes away, it was bending. What's left is worth checking with a dial indicator and a long test move.</p>
-<p>The lesson for next time: measure a hole and an outside edge with calipers before the part leaves the shop.</p>
+<p>We cut it on a full-size router with a rack and pinion drive. The bit and the program were right, so that leaves the cut or the machine.</p>
+<p>Our best guess is bending and backlash together. It was a fast climb cut with no finishing pass, and slack in the drive would make the holes smaller too. We haven't measured the backlash, so we can't say how much came from each.</p>
+<p>Steps per mm isn't ruled out either. The holes were 0.015 in small on the 3.360 in side and 0.018 in small on the 4.660 in side. That's about 0.4% each way, and we haven't checked a long part.</p>
+<p>We only checked the outside with a tape measure, which can't show an error this small. Calipers on that edge would have told us more: too big points to bending, too small to backlash or steps per mm.</p>
+<p>Next, we'll cut the same hole again with one change, a light finishing pass. If the error mostly goes away, it was bending. If not, we'll check for backlash with a dial indicator, then test a long move.</p>
 <h2 id="what-order-should-you-check-things-in">What order should you check things in?</h2>
 <ol>
 <li><strong>The drawing.</strong> Check the size in your CAM, and that inches didn't come in as millimeters.</li>
@@ -87,13 +82,9 @@
 <li><strong>Bit width test:</strong> cuts a slot. Enter the width you measure, and camshape uses it to place the walls of profiles and pockets.</li>
 <li><strong>Size check (X and Y):</strong> cuts around a square. Enter its size in X and Y, and camshape tells you whether the error looks like the bit or the machine.</li>
 </ul>
-<p>Profiles and pockets also have a "Stock to leave" setting and a finishing pass. Switch from Beginner to Advanced mode if you don't see them. The <a href="https://camshape.app/guide/">camshape guide</a> covers the rest. These tests help you find the error, but they can't fix a loose machine.</p>
+<p>Profiles and pockets also have a "Stock to leave" setting and a finishing pass. Switch from Beginner to Advanced mode if you don't see them. These tests help you find the error, but they can't fix a loose machine. More in the <a href="https://camshape.app/guide/">camshape guide</a>.</p>
 <h2 id="faq">FAQ</h2>
-<h3>Why are my CNC holes too small?</h3>
-<p>Most often the bit is bending away from the wall, or it's narrower than the size in your CAM. Backlash can also do it. Measure the bit, then add a light finishing pass and compare.</p>
 <h3>Can I just tell my CAM the bit is a different size?</h3>
 <p>Yes, if a test slot shows the bit really cuts a different width. If the error comes from bending, a changed bit size only works for that bit, speed and material, so try a finishing pass first.</p>
 <h3>How accurate should a hobby CNC router be?</h3>
-<p>It depends on the machine, the bit and the material, so test yours. For wood parts that fit together, plan a small gap and cut a test joint in scrap instead of relying on exact sizes.</p>
-<h3>Why are my circles oval?</h3>
-<p>If X and Y measure differently, look at the machine: backlash, a loose part, or steps per mm on one axis.</p>
+<p>We can't give one number for every machine. For wood parts that fit together, plan a small gap and cut a test joint in scrap.</p>
