@@ -23,6 +23,10 @@ Update `fact-checker/camshape-facts.md` at each camshape release: the agent chec
 At a camshape release, set its date before merging: `node build/release-date.mjs 2026-12-31`. The tests fail,
 so nothing is published, while a page still has a `RELEASE_` marker in it.
 
+The two download buttons in `index.html` go straight to that version's installers. For each release, change the
+version in both links and in the "Version" line above them (a test checks they match). Merge only after the app's release is
+published: until then the links don't work.
+
 An edit made in HeyCatch later goes through the same steps. To take an article down, delete its two
 files from `articles/`. `build/` holds the code; it cleans the articles' HTML with `sanitize-html`.
 
