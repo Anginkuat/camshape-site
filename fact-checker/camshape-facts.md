@@ -1,15 +1,16 @@
 # Facts about camshape for checking articles
 
-For **camshape 0.4.4**, the released version. Update this at each release. The website's own pages say the
+For **camshape 0.4.5**, the released version. Update this at each release. The website's own pages say the
 rest: what's free and what's in Pro, the machine table, the guide and the known issues. This file is
 public: put only released, public facts in it.
 
 ## Lasers
 
-- The output is G-code for lasers with a **grblHAL** controller in laser mode (`$32=1`). Lasers with other
-  controllers, such as most galvo fiber markers and many cabinet CO2 lasers, can't use it.
+- The output is G-code for lasers with a **grblHAL or grbl 1.1** controller in laser mode (`$32=1`). Lasers
+  with other controllers, such as most galvo fiber markers and many cabinet CO2 lasers (Ruida), can't use it.
 - Kinds of laser it has automatic settings for: blue diode (about 450 nm), infrared diode (1,064 nm), CO2
-  (10,600 nm) and fiber (1,064 nm). It has run on a real diode laser. **CO2 and fiber: not yet.**
+  (10,600 nm) and fiber (1,064 nm). It has run on a real diode laser. **CO2, fiber and any laser on
+  grbl 1.1: not yet.**
 - Settings are worked out from the kind of laser, its optical power, dot size and air assist, and the
   material and its thickness. They are starting points: test on scrap first.
 - Operations: Laser cut / line, Laser fill engrave, Laser picture.
@@ -64,4 +65,4 @@ any other metal.
 - camshape makes G-code files. It doesn't control the machine: a separate sender program does.
 - It can't catch everything. Never write that it guarantees a safe or correct cut.
 - The simulation plays at real speed or up to 1000x faster. Run times are estimates.
-- It runs on Windows and Mac. Opens STEP, STL, DXF, SVG and Onshape parts.
+- It runs on Windows and Mac. Opens STEP, STL, 3MF, DXF, SVG and Onshape parts.
