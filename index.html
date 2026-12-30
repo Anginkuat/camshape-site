@@ -324,6 +324,38 @@ nav.js .logo{font-size:20px;gap:6px}
 /* End phone visitors */
 
 /* First screen */
+header nav{max-width:calc(1180px + 2*max(5vw,16px))}
+.hero.center{text-align:left}
+.hero .wrap{display:grid;gap:36px 56px;align-items:center}
+.hero .hero-text h1{max-width:15ch;margin-inline:0;text-wrap:balance}
+.hero .hero-text p{margin-inline:0}
+.hero .hero-text .lead{margin-bottom:0}
+.hero .cta{justify-content:flex-start}
+.hero .get{margin-inline:0}
+.hero{padding-bottom:clamp(36px,6vw,64px)}
+.hero .proof{font-size:15px;margin-top:4px;margin-bottom:0}
+.nb{white-space:nowrap}
+.duo{margin:0 auto;width:100%;max-width:640px;position:relative;padding-top:18px}
+.duo img{display:block;width:100%;height:auto}
+.duo .on-screen img{border-radius:16px}
+.duo .in-hand{position:absolute;right:-6px;top:0;width:36%}
+.duo .in-hand img{border-radius:12px;border:5px solid var(--bg);box-shadow:0 10px 30px rgba(0,0,0,.28)}
+.duo figcaption{font-size:14px;color:var(--mute);margin-top:12px;line-height:1.45}
+@media (min-width:960px){
+.hero{padding-block:clamp(40px,5vw,72px) clamp(48px,6vw,88px)}
+.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)}
+.hero h1{font-size:clamp(40px,4.3vw,56px)}
+.duo .in-hand{right:-20px}
+}
+@media (max-width:959px){
+.hero .wrap{display:flex;flex-direction:column;align-items:stretch;gap:0}
+.hero-text{display:contents}
+.duo{order:1;margin:18px 0 0}
+.hero .cta,.hero .get{order:2}
+.hero .small{order:3;margin-top:14px}
+.hero .proof{order:4}
+}
+@media (max-width:600px){.hero .hero-text h1{font-size:34px;margin-bottom:.35em}}
 /* End first screen */
 
 /* Story and order */
@@ -362,9 +394,9 @@ analytics.init({
 
 <main id="top">
 <section class="band hero center"><div class="wrap">
-<span class="pill">Free early access is open now</span>
-<h1>CAM that's easy for beginners and capable for pros</h1>
-<p class="lead">CAM turns your part into G-code for your CNC router or laser. camshape does it for hobbyists and small shops on grbl, grblHAL and similar machines: open a part from Onshape or a STEP, STL, 3MF, DXF or SVG file, press Shape it, watch the simulation, and export. It explains every choice in plain words and checks the job before you cut, so you get parts off the machine the same day without becoming a CAM programmer.</p>
+<div class="hero-text">
+<h1>Free CAM that plans your cuts and tells you why</h1>
+<p class="lead">Open a part from Onshape, or a STEP, STL, 3MF, DXF or SVG file, and press Shape it. camshape plans the job for your CNC router or laser, shows you the cut, and writes the <span class="nb">G-code</span>.</p>
 <!-- hero buttons -->
 <div class="cta on-desk"><a class="btn main" href="#download">Download for Windows or Mac</a><a class="btn" href="#how">See the four steps</a></div>
 <div class="get on-phone" id="get-link">
@@ -376,13 +408,14 @@ analytics.init({
 <button class="share" type="button" hidden>Or send the link to yourself another way</button>
 </div>
 <!-- end hero buttons -->
-<p class="small">Version 0.4.5 for Windows and Mac. Free forever, with Pro free during early access. Runs on your own computer, with no account.</p>
-<figure class="shot">
-<picture><source type="image/webp" srcset="img/main-800.webp 800w, img/main.webp 1600w" sizes="(max-width: 1030px) 92vw, 980px"><img src="img/main.jpg" srcset="img/main-800.jpg 800w, img/main.jpg 1600w" sizes="(max-width: 1030px) 92vw, 980px" width="1600" height="1000" alt="camshape in dark mode with the built-in sample part: the part and stock panel on the left, the part and its toolpaths in 3D in the middle, and the settings for a bore operation on the right" loading="eager"></picture>
-<figcaption class="small" style="margin-top:10px">The built-in sample part, ready to export.</figcaption>
+<p class="small">Version 0.4.5 for Windows and Mac. No account needed. <span data-until-sale>Pro features are free too until January 12.</span></p>
+<p class="proof">Already run on real grblHAL and grbl 1.1 routers, a Laguna SmartShop and a diode laser. <a href="#machines">See every machine</a></p>
+</div>
+<figure class="duo">
+<picture class="on-screen"><source type="image/webp" srcset="img/jig-toolpaths-600.webp 600w, img/jig-toolpaths.webp 960w" sizes="(max-width: 700px) 92vw, 620px"><img src="img/jig-toolpaths.jpg" width="960" height="696" alt="A jig with three square openings in camshape's 3D view, with the path of the bit drawn in red around every edge" fetchpriority="high"></picture>
+<picture class="in-hand"><source type="image/webp" srcset="img/jig-part-330.webp 330w, img/jig-part.webp 660w" sizes="(max-width: 700px) 32vw, 212px"><img src="img/jig-part.jpg" width="660" height="792" alt="The same jig cut from plywood, held up over the router bed"></picture>
+<figcaption>The same jig, planned in camshape and then cut on a Laguna SmartShop router.</figcaption>
 </figure>
-<!-- AUDIT D1.5 (desired-result visualization): waiting on a photo from Rhys of a finished part cut with camshape G-code (no text on the photo). Add it beside the screenshot, for example:
-<figure class="shot"><img src="img/finished-part.jpg" width="1600" height="1000" alt="..." loading="lazy"><figcaption class="small">A part cut from camshape G-code on my own router.</figcaption></figure> -->
 </div></section>
 
 <section class="band center"><div class="wrap">
