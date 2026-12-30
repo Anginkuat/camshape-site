@@ -393,6 +393,12 @@ header nav{max-width:calc(1180px + 2*max(5vw,16px))}
 /* End plans */
 
 /* Download */
+.os .mine{display:none;font-size:14px;font-weight:700;color:var(--redt,var(--red))}
+.os.known .yours{border-color:var(--red)}
+.os.known .yours .mine{display:block}
+.os.known>div:not(.yours) .btn.main{background:transparent;border-color:var(--ink);color:var(--ink)}
+.firstrun{max-width:760px;margin:28px auto 0;text-align:left;display:grid;gap:4px;border-top:1px solid var(--line);padding-top:20px}
+.center .firstrun p{margin:0;max-width:none}
 /* End download */
 </style>
 <!-- Visits and clicks (HeyCatch). Keeps nothing in the browser and stores no internet address: the privacy policy promises both. -->
@@ -639,10 +645,19 @@ and add the name to the footer line: "&copy; 2026 CAMSHAPE LLC, made by NAME." -
 </div>
 <!-- installers -->
 <div class="os">
-<div><b>Windows</b><span class="small">Windows 10 (April 2018 update or later) or 11, 64-bit</span><span class="small">The installer isn't code-signed yet, so the first time:</span><ol><li>Run the installer and accept the license agreement.</li><li>If Windows says it protected your PC, click More info, then Run anyway.</li></ol><a class="btn main dl" href="https://github.com/Anginkuat/camshape-releases/releases/download/v0.4.5/camshape_0.4.5_x64-setup.exe">Download for Windows</a></div>
-<div><b>Mac</b><span class="small">macOS 11 Big Sur or later, Apple silicon or Intel</span><span class="small">The app isn't signed by Apple yet, so the first time:</span><ol><li>Drag camshape into Applications and open it. Close the message macOS shows.</li><li>Go to System Settings, Privacy &amp; Security, scroll down and click Open Anyway.</li></ol><a class="btn main dl" href="https://github.com/Anginkuat/camshape-releases/releases/download/v0.4.5/camshape_0.4.5_universal.dmg">Download for Mac</a></div>
+<div data-os="windows"><span class="mine">For this computer</span><b>Windows</b><span class="small">Windows 10 (April 2018 update or later) or 11, 64-bit</span><span class="small">The installer isn't code-signed yet, so the first time:</span><ol><li>Run the installer and accept the license agreement.</li><li>If Windows says it protected your PC, click More info, then Run anyway.</li></ol><a class="btn main dl" href="https://github.com/Anginkuat/camshape-releases/releases/download/v0.4.5/camshape_0.4.5_x64-setup.exe">Download for Windows</a></div>
+<div data-os="mac"><span class="mine">For this computer</span><b>Mac</b><span class="small">macOS 11 Big Sur or later, Apple silicon or Intel</span><span class="small">The app isn't signed by Apple yet, so the first time:</span><ol><li>Drag camshape into Applications and open it. Close the message macOS shows.</li><li>Go to System Settings, Privacy &amp; Security, scroll down and click Open Anyway.</li></ol><a class="btn main dl" href="https://github.com/Anginkuat/camshape-releases/releases/download/v0.4.5/camshape_0.4.5_universal.dmg">Download for Mac</a></div>
 </div>
-<p style="margin-top:18px"><b>Before you cut:</b> CNC machines and lasers can injure people and start fires, and any toolpath can be wrong. Check the simulation, air cut a new job first, and stay with the machine. You're responsible for what you run: see the <a href="https://github.com/Anginkuat/camshape-releases/blob/main/EULA.md">license agreement</a>.</p>
+<script>
+// Point out the installer for this computer. Both stay on the page.
+(function(){
+  var ua=navigator.userAgent,os=/Windows NT/.test(ua)?'windows':/Macintosh/.test(ua)&&!(navigator.maxTouchPoints>1)?'mac':'';
+  var card=os&&document.querySelector('.os [data-os='+os+']');
+  if(card){card.classList.add('yours');card.parentNode.classList.add('known');}
+})();
+</script>
+<div class="firstrun"><h3>No part ready? Start with the sample.</h3><p>The first time you open camshape, press Try the sample part. You can plan it with Shape it, watch the simulation and see the G-code, all before you go near your machine.</p></div>
+<p style="margin-top:28px"><b>Before you cut:</b> CNC machines and lasers can injure people and start fires, and any toolpath can be wrong. Check the simulation, air cut a new job first, and stay with the machine. You're responsible for what you run: see the <a href="https://github.com/Anginkuat/camshape-releases/blob/main/EULA.md">license agreement</a>.</p>
 <p class="small" style="margin-top:12px">Needs 3D graphics with WebGL 2, which almost every computer from the last ten years has. <a href="known-issues/">Known issues</a> &middot; <a href="https://github.com/Anginkuat/camshape-releases/blob/main/CHANGELOG.md">What's changed</a></p>
 </div></section>
 
