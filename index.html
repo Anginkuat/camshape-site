@@ -70,7 +70,7 @@
    "name": "Is camshape free?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Yes. The free version stays free for good, with every update to it. Pro adds the professional features, like adaptive clearing, 3D carving and inlays, and those are free too during early access, from December 22, 2026. Pro goes on sale on January 12, 2027: $14.99 a month or $129 a year after a one-month free trial, or $399 once for life. Early adopters can buy lifetime for $199 until April 12, 2027. See pricing."
+    "text": "Yes. The free version stays free for good, with every update to it. Pro adds the professional features, like adaptive clearing, 3D carving and inlays. Those are free too until January 12, 2027. From then, Pro is $14.99 a month or $129 a year after a one-month free trial, or $399 once for life. Early adopters can buy lifetime for $199 until April 12, 2027. See pricing."
    }
   },
   {
@@ -388,6 +388,8 @@ header nav{max-width:calc(1180px + 2*max(5vw,16px))}
 /* End story and order */
 
 /* Plans */
+.price .now{font-size:inherit;font-weight:inherit;color:inherit;letter-spacing:inherit}
+.plan .soon{margin:auto 0 0;font-weight:700}
 /* End plans */
 
 /* Download */
@@ -569,10 +571,10 @@ Then add this section here, between #machines and #pricing:
 <p class="small">camshape has been downloaded N times since December 2026.</p>
 </div></section> -->
 <section class="band center" id="pricing"><div class="wrap">
-<h2>Free forever. Pro from January 12.</h2>
-<p>camshape has a free version that stays free for good, with everything you need to take a part from model to G-code. Only the professional features cost money, from January 12, 2027. Until then, those are free for everyone too, from December 22.</p>
+<h2>Free forever. <span data-until-sale>Pro from January 12.</span><span data-from-sale hidden>Pro when you need more.</span></h2>
+<p>camshape has a free version that stays free for good, with everything you need to take a part from model to G-code. Only the professional features cost money, <span data-until-sale>and until January 12, 2027 those are free for everyone too.</span><span data-from-sale hidden>and the monthly and yearly plans start with a free month.</span></p>
 <div class="plans three">
-<div class="plan"><div class="when">Free, forever</div><h3>camshape</h3><div class="price">$0</div><ul><li>Open Onshape parts and your own files</li><li>Profile, pocket, drill and facing cuts</li><li>Basic V-carving</li><li>Shape it, safety checks and simulation</li><li>G-code for every supported router and laser</li><li>Every update to the free version</li></ul></div>
+<div class="plan"><div class="when">Free, forever</div><h3>camshape</h3><div class="price">$0</div><ul><li>Open Onshape parts and your own files</li><li>Profile, pocket, drill and facing cuts</li><li>Basic V-carving</li><li>Shape it, safety checks and simulation</li><li>G-code for every supported router and laser</li><li>Every update to the free version</li></ul><a class="btn" href="#download">Get camshape free</a></div>
 <div class="plan" id="plan-pro"><div class="when" data-until-sale>Free in early access, paid from January 12, 2027</div><h3>camshape Pro</h3>
 <fieldset class="billing"><legend class="sr">Pay for Pro</legend>
 <input type="radio" name="billing" id="bill-m" value="monthly"><label for="bill-m">Monthly</label>
@@ -583,10 +585,10 @@ Then add this section here, between #machines and #pricing:
 <p class="terms bill-m">One-month free trial, card needed. Then billed monthly until you cancel. Cancel any time.</p>
 <p class="terms bill-y"><b class="save">Save $50.88 a year versus monthly (about 28%).</b> One-month free trial, card needed. Then billed yearly until you cancel. Cancel any time.</p>
 <ul><li class="lead-in">Everything in the free version, plus:</li><li>Adaptive clearing</li><li>3D carving</li><li>V-carving with an end mill clearing the floor</li><li>Inlays and form carving</li><li>Nesting parts on a sheet</li><li>Two-sided jobs</li><li>Automatic tool changes (jobs with 2 or more bits)</li></ul>
-<a class="btn bill-m" data-from-sale hidden href="/buy/?plan=monthly">Start free trial</a><a class="btn bill-y" data-from-sale hidden href="/buy/?plan=yearly">Start free trial</a></div>
-<div class="plan pro featured" id="plan-lifetime"><span class="badge">Best value for most shops</span><div class="when">Early adopters: $199 until April 12, 2027</div><h3>Pro lifetime</h3><div class="price">$399 <span>once</span></div><p class="terms">From January 12, 2027. Early adopters pay $199 from January 12 to April 12, 2027.</p><ul><li class="lead-in">Everything in Pro, plus:</li><li>Paid once, no renewals</li><li>Includes future Pro updates</li></ul><a class="btn main" data-from-sale hidden href="/buy/?plan=lifetime">Buy lifetime</a></div>
+<a class="btn bill-m" data-from-sale hidden href="/buy/?plan=monthly">Start free trial</a><a class="btn bill-y" data-from-sale hidden href="/buy/?plan=yearly">Start free trial</a><a class="btn" data-until-sale href="#download">Try Pro free now</a></div>
+<div class="plan pro featured" id="plan-lifetime"><span class="badge">Best value for most shops</span><div class="when" data-early>Early adopter price, January 12 to April 12, 2027</div><h3>Pro lifetime</h3><div class="price"><span data-early class="now">$199</span><span data-full hidden class="now">$399</span> <span>once</span></div><p class="terms" data-early>$399 once from April 13, 2027.</p><ul><li class="lead-in">Everything in Pro, plus:</li><li>Paid once, no renewals</li><li>Includes future Pro updates</li></ul><a class="btn main" data-from-sale hidden href="/buy/?plan=lifetime">Buy lifetime</a><p class="soon" data-until-sale>On sale January 12</p></div>
 </div>
-<p class="anchor">One lifetime license costs less than VCarve Pro ($699), and early adopters pay $199, less than VCarve Desktop ($349). The free version stays free for good.</p>
+<p class="anchor">For comparison, VCarve Desktop is $349 and VCarve Pro is $699.<span data-early> Lifetime Pro is $199 for early adopters.</span></p>
 <details class="compare"><summary>Compare free and Pro, feature by feature</summary>
 <table class="ctable">
 <thead><tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col">Pro, any plan</th></tr></thead>
@@ -659,7 +661,7 @@ and add the name to the footer line: "&copy; 2026 CAMSHAPE LLC, made by NAME." -
 </div>
 </div>
 <div>
-<details><summary>Is camshape free?</summary><p>Yes. The free version stays free for good, with every update to it. Pro adds the professional features, like adaptive clearing, 3D carving and inlays, and those are free too during early access, from December 22, 2026. Pro goes on sale on January 12, 2027: $14.99 a month or $129 a year after a one-month free trial, or $399 once for life. Early adopters can buy lifetime for $199 until April 12, 2027. <a href="#pricing">See pricing.</a></p></details>
+<details><summary>Is camshape free?</summary><p>Yes. The free version stays free for good, with every update to it. Pro adds the professional features, like adaptive clearing, 3D carving and inlays. Those are free too until January 12, 2027. From then, Pro is $14.99 a month or $129 a year after a one-month free trial, or $399 once for life. Early adopters can buy lifetime for $199 until April 12, 2027. <a href="#pricing">See pricing.</a></p></details>
 <details><summary>What if camshape stops?</summary><p>Your projects and G-code are saved on your computer, and the G-code runs on your machine with or without camshape. If camshape ever stops, I'll release a final version that works without a license, so your copy keeps running. <a href="#built-to-last">See Built to last.</a></p></details>
 <details><summary>Can I get a refund?</summary><p>Yes. You can get a full refund within 14 days of your first paid charge, a yearly renewal or a lifetime purchase, with no reason needed. See the <a href="refunds/">refund policy</a>.</p></details>
 <details><summary>Which machines does it work with?</summary><p>grblHAL and grbl 1.1 routers, FluidNC, Carbide Motion (Shapeoko, Nomad), Mach3 and Mach4, LinuxCNC, Masso, Onefinity and Buildbotics, Centroid Acorn, ShopBot, the Laguna SmartShop with its tool changer, and lasers on grblHAL or grbl 1.1. <a href="#machines">See which have run on a real machine.</a></p></details>
@@ -703,6 +705,13 @@ and add the name to the footer line: "&copy; 2026 CAMSHAPE LLC, made by NAME." -
 })();
 </script>
 <!-- offer dates -->
+<script>
+// The early adopter price ends with April 12, 2027 in Utah, at the same moment as Paddle's discount. After it, the page shows the full price.
+if(Date.now()>=Date.parse('2027-04-13T06:00:00Z')){
+  document.querySelectorAll('[data-early],.banner').forEach(function(e){e.hidden=true;});
+  document.querySelectorAll('[data-full]').forEach(function(e){e.hidden=false;});
+}
+</script>
 <!-- end offer dates -->
 
 <script>
