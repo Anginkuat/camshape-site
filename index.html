@@ -239,6 +239,7 @@ details{border-bottom:1px solid var(--line);padding:16px 0}
 summary{cursor:pointer;font-weight:700;font-size:18px;min-height:30px}
 details p{margin:10px 0 0}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+.about{align-items:center}.about figure{margin:0;max-width:440px}.duo{position:relative;padding:0 13% 7% 0}.duo img{display:block;width:100%;height:auto;border-radius:16px}.duo .inset{position:absolute;right:0;bottom:0;width:40%;border:5px solid var(--bg);border-radius:14px}.about figcaption{margin-top:12px}.about p+p{margin-top:16px}
 .signup{margin:16px 0 0;max-width:460px}
 .signup form{display:flex;gap:8px}
 .signup input{flex:1;min-width:0;font:inherit;font-size:17px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:12px 18px}
@@ -614,10 +615,19 @@ Then add this section here, between #machines and #pricing:
 <p class="small" style="margin-top:12px">Beta testers, invited by email, get Pro free for life on up to 3 computers. Want to be one? Email <a href="mailto:support@camshape.app?subject=camshape%20beta%20tester">support@camshape.app</a> and tell us about your machine.</p>
 </div></section>
 
+<section class="band" id="about"><div class="wrap cols about">
+<figure><div class="duo"><picture><source type="image/webp" srcset="img/rhys-400.webp 400w, img/rhys.webp 724w" sizes="(max-width:860px) 75vw, 400px"><img src="img/rhys.jpg" width="724" height="905" alt="Rhys, the maker of camshape" loading="lazy"></picture><picture><source type="image/webp" srcset="img/jig-on-router.webp"><img class="inset" src="img/jig-on-router.jpg" width="360" height="360" alt="A plywood jig just cut free on a router" loading="lazy"></picture></div><figcaption class="small">Me, and a plywood jig I cut with camshape on my Laguna SmartShop.</figcaption></figure>
+<div>
+<h2>Hi, I'm Rhys. I make camshape.</h2>
+<p>I cut real parts with it in my own shop, on a Laguna SmartShop, a small desktop router and a diode laser. So when something's awkward at the machine, I notice it too.</p>
+<p>Have a question, an idea, or a part that won't come out right? Email <a href="mailto:support@camshape.app">support@camshape.app</a>. It comes straight to me.</p>
+</div>
+</div></section>
+
 <section class="band" id="built-to-last" style="border-top:1px solid var(--line)"><div class="wrap cols">
 <div>
 <h2>Built to last</h2>
-<p>I build camshape and use it in my own shop every week. Here's what that means for you:</p>
+<p>Here's what you can count on:</p>
 <!-- AUDIT D3.3 (founder-led trust): waiting on Rhys's OK to show his name, a photo and a link. Then add here, for example:
 <div class="founder"><picture><source type="image/webp" srcset="img/founder-800.webp 800w, img/founder.webp 1600w" sizes="(max-width: 860px) 90vw, 760px"><img src="img/founder.jpg" srcset="img/founder-800.jpg 800w, img/founder.jpg 1600w" sizes="(max-width: 860px) 90vw, 760px" width="1600" height="1000" width="96" height="96" alt="NAME in the shop" style="border-radius:50%"></picture><p><b>NAME</b>, maker of camshape<br><a href="LINK">LinkedIn or forum profile</a></p></div>
 and add the name to the footer line: "&copy; 2026 CAMSHAPE LLC, made by NAME." -->
@@ -625,7 +635,7 @@ and add the name to the footer line: "&copy; 2026 CAMSHAPE LLC, made by NAME." -
 <ul class="ticks">
 <li><b>Your work doesn't depend on us:</b> your projects are saved on your computer, and camshape writes standard G-code your machine runs with or without camshape.</li>
 <li><b>Updates in the open:</b> we aim for a new release every two weeks, each one listed with its date in the <a href="https://github.com/Anginkuat/camshape-releases/blob/main/CHANGELOG.md">changelog</a>.</li>
-<li><b>Tested on real machines:</b> every release passes hundreds of automated tests and runs on my own router and laser before it ships.</li>
+<li><b>Tested on real machines:</b> every release passes hundreds of automated tests, and I cut with camshape on my own router and laser.</li>
 <li><b>A real company:</b> camshape is made by CAMSHAPE LLC in Utah, and <a href="mailto:support@camshape.app">support@camshape.app</a> comes straight to me.</li>
 <li><b>If camshape ever stops:</b> I'll release a final version that works without a license, so your copy keeps running.</li>
 </ul>
