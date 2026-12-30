@@ -203,12 +203,7 @@ nav{display:flex;align-items:center;gap:20px;max-width:1180px;margin:0 auto;padd
 .small{font-size:14px;color:var(--mute)}
 .shot{max-width:980px;margin:40px auto 0;filter:drop-shadow(0 30px 40px rgba(0,0,0,.16))}
 .shot img,.shots img{border-radius:14px;display:block;width:100%;height:auto}
-.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;margin-top:40px;text-align:left}
-.shots figure{margin:0}
-.shots figcaption{margin-top:10px}
 svg{display:block;max-width:100%;height:auto}
-.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:40px;margin-top:40px;text-align:left}
-.why b{display:block;font-size:44px;line-height:1;color:var(--red);font-weight:800;letter-spacing:-.03em;margin-bottom:10px}
 .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:36px 40px;margin-top:40px}
 .feat svg{width:36px;height:36px;margin-bottom:12px;color:var(--ink)}
 .how{background:var(--dark);color:#eeeef0}
@@ -359,6 +354,37 @@ header nav{max-width:calc(1180px + 2*max(5vw,16px))}
 /* End first screen */
 
 /* Story and order */
+.reasons{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px 48px;margin-top:32px;align-items:start}
+.reasons figure{margin:0}
+.reasons figcaption{font-size:14px;color:var(--mute);margin-top:12px}
+.reasons img{display:block;width:100%;height:auto;border-radius:14px}
+.jobplan{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.jobplan li{display:grid;grid-template-columns:28px 1fr;padding:12px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.5}
+.jobplan li::before{content:attr(value);font-weight:700;color:var(--redt,var(--red))}
+.jobplan b{display:block}
+.jobplan span{color:var(--mute)}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px 48px;margin-top:48px}
+.checks ul{margin:0;padding-left:20px}
+.checks li{margin:6px 0}
+.checks li::marker{color:var(--red)}
+.withphoto{display:grid;gap:32px 48px;align-items:start}
+.withphoto figure{margin:0}
+.withphoto figure img{display:block;width:100%;height:auto;border-radius:14px}
+.withphoto figcaption{font-size:14px;color:var(--mute);margin-top:10px}
+.withphoto .mtable{margin-top:20px}
+@media (min-width:960px){.withphoto{grid-template-columns:minmax(0,1fr) 300px}}
+@media (max-width:959px){.withphoto figure{max-width:300px}}
+/* On phones, features open one at a time from their names. */
+.fold h3{margin:0}
+.fold h3 button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;min-height:52px;padding:10px 0;cursor:pointer}
+.fold h3 button::after{content:"";flex:none;width:9px;height:9px;margin-right:4px;border:solid var(--redt,var(--red));border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .15s}
+.fold h3 button[aria-expanded=true]::after{transform:rotate(225deg)}
+.fold h3 button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.feat.fold{gap:0;margin-top:20px}
+.feat.fold>div{border-bottom:1px solid var(--line)}
+.feat.fold svg{display:none}
+.feat.fold p{padding-bottom:16px;margin:0}
+@media (prefers-reduced-motion:reduce){.fold h3 button::after{transition:none}}
 /* End story and order */
 
 /* Plans */
@@ -418,22 +444,64 @@ analytics.init({
 </figure>
 </div></section>
 
-<section class="band center"><div class="wrap">
-<h2>CAM, done differently</h2>
-<p>Most hobby CAM starts from a flat drawing, and you set up every cut yourself, so it's easy to be afraid of ruining stock or breaking bits. camshape starts from the model you already have, plans the cuts for you, and checks them before you cut.</p>
-<div class="why">
-<div><b>Click</b><h3>Shape it plans the job</h3><p>Holes and pockets first, the cut-out last with tabs, and a plain reason for every step. Every flat face of a 3D part is an outline you can click.</p></div>
-<div><b>Check</b><h3>Checks before you cut</h3><p>For 3D parts, export is blocked if a profile, pocket, drill or 3D cut would go into the finished part. If you chose to cut inside the part, or flipped an outline, you get a warning instead. It's also blocked for cuts too deep into the spoilboard, or if two tools share a number. Inside corners a round bit can't reach get a warning, with dogbone or T-bone corners one click away.</p></div>
-<div><b>Cut</b><h3>Help at the machine</h3><p>A step-by-step machine checklist, a printable setup sheet, and calibration cuts that make parts come out the right size.</p></div>
-</div>
-<div class="shots">
-<figure><picture><source type="image/webp" srcset="img/plan-800.webp 800w, img/plan.webp 1600w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 45vw, 360px"><img src="img/plan.jpg" srcset="img/plan-800.jpg 800w, img/plan.jpg 1600w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 45vw, 360px" width="1600" height="1000" alt="The job plan from Shape it: each operation with a plain-English reason" loading="lazy"></picture><figcaption class="small">Shape it's plan, with a reason for every step.</figcaption></figure>
-<figure><picture><source type="image/webp" srcset="img/simulate-800.webp 800w, img/simulate.webp 1600w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 45vw, 360px"><img src="img/simulate.jpg" srcset="img/simulate-800.jpg 800w, img/simulate.jpg 1600w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 45vw, 360px" width="1600" height="1000" alt="The simulation partway through the job, with the bit cutting the stock" loading="lazy"></picture><figcaption class="small">The simulation carves the stock as the bit will.</figcaption></figure>
-<figure><picture><source type="image/webp" srcset="img/checklist-800.webp 800w, img/checklist.webp 1600w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 45vw, 360px"><img src="img/checklist.jpg" srcset="img/checklist-800.jpg 800w, img/checklist.jpg 1600w" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 45vw, 360px" width="1600" height="1000" alt="The machine checklist, step by step at the machine" loading="lazy"></picture><figcaption class="small">The machine checklist walks you through the job.</figcaption></figure>
+<section class="band how" id="how"><div class="wrap">
+<h2>How a job goes</h2>
+<p class="small">Four steps from a model to a finished part.</p>
+<div class="steps">
+<div><b>Open a part</b><span>STEP, STL, 3MF, DXF or SVG, or an Onshape link. camshape picks which face goes down on the bed.</span></div>
+<div><b>Set up the stock</b><span>Machine, material, stock size, where the part sits and where zero is. Drag the part into place if you like.</span></div>
+<div><b>Press Shape it</b><span>camshape plans the whole job and explains each step. Change anything you like: every flat face of a 3D part is an outline you can click.</span></div>
+<div><b>Simulate and export</b><span>Watch the cut, then export G-code. camshape checks the job and blocks the problems it can detect, with the reason. Then the machine checklist takes you through the job at the machine.</span></div>
 </div>
 </div></section>
 
-<section class="band" style="background:var(--soft)" id="features"><div class="wrap">
+<section class="band" id="why"><div class="wrap">
+<h2>Every cut comes with a reason</h2>
+<p>Most hobby CAM starts from a flat drawing, and you set up every cut yourself, so it's easy to be afraid of ruining stock or breaking bits. camshape starts from the model you already have, plans the cuts for you, and says why it chose each one.</p>
+<div class="reasons">
+<figure>
+<ol class="jobplan">
+<li value="2"><div><b>Bore 1 hole (22 mm)</b><span>1 hole with no drill of its size in your tools: 3/8 spirals down round each one, 7.14 mm per turn.</span></div></li>
+<li value="3"><div><b>Drill 2 holes (3.2 mm, through)</b><span>2 holes the size of the bit: 3.175 mm (1/8") flat end mill plunges straight down, no drill needed.</span></div></li>
+<li value="7"><div><b>Pocket 5 mm deep</b><span>Clears 2 areas down to 5 mm with 6 mm flat end mill, 4.5 mm per pass.</span></div></li>
+<li value="8"><div><b>Cut out</b><span>Cuts the part free with 6 mm flat end mill. It runs last so the part is held while everything else is cut. The bit runs on the waste side, so the part keeps its size. 4 tabs per outline keep it attached.</span></div></li>
+</ol>
+<figcaption>Steps 2, 3, 7 and 8 of the 8 that Shape it planned for the sample part, in camshape's own words.</figcaption>
+</figure>
+<figure>
+<picture><source type="image/webp" srcset="img/simulating-600.webp 600w, img/simulating.webp 1177w" sizes="(max-width: 960px) 92vw, 566px"><img src="img/simulating.jpg" width="1177" height="848" alt="camshape simulating a bit holder: the bit is partway through a pocket, with the red Shape it button on the left and the settings for the cut on the right" loading="lazy"></picture>
+<figcaption>Watch the whole job on screen before the bit touches any wood.</figcaption>
+</figure>
+</div>
+<div class="checks">
+<div><h3>camshape blocks the export if</h3><ul><li>a profile, pocket, drill or 3D cut would go into the finished part of a 3D model</li><li>a cut goes too deep into the spoilboard</li><li>two tools share a number</li></ul></div>
+<div><h3>It warns you if</h3><ul><li>you chose to cut inside the part, or flipped an outline</li><li>a round bit can't reach an inside corner, with dogbone or T-bone corners one click away</li></ul></div>
+<div><h3>At the machine, it gives you</h3><ul><li>a checklist that goes step by step</li><li>a setup sheet to print</li><li>calibration cuts that make parts come out the right size</li></ul></div>
+</div>
+</div></section>
+
+<section class="band" style="background:var(--soft)" id="machines"><div class="wrap">
+<h2>Works with the machine you have</h2>
+<p>camshape makes G-code files. Send them with the program you already use, such as gSender, UGS, ioSender or CNCjs. Save &amp; open in sender saves the file and opens it there.</p>
+<div class="withphoto">
+<table class="mtable">
+<thead><tr><th>Machine</th><th>Run on a real machine?</th></tr></thead>
+<tbody>
+<tr><td><b>grblHAL routers</b></td><td><span class="yes">Yes:</span> air cuts and a clean real cut</td></tr>
+<tr><td><b>grbl 1.1 routers</b> (3018 machines, older Shapeoko and X-Carve)</td><td><span class="yes">Yes:</span> an air cut and a clean real cut on a FoxAlien 3020</td></tr>
+<tr><td><b>Laguna SmartShop BR-ATC</b>, with its automatic tool changer</td><td><span class="yes">Yes:</span> an air cut and a real cut</td></tr>
+<tr><td><b>Lasers on grblHAL</b> (laser mode on): blue and infrared diodes, CO2 and fiber</td><td><span class="yes">Yes:</span> cuts, fills and pictures on a diode laser. CO2 and fiber not yet.</td></tr>
+<tr><td><b>Lasers on grbl 1.1</b> (laser mode on): the same kinds</td><td>Not yet. It follows grbl's own documentation.</td></tr>
+<tr><td><b>Other controllers:</b> FluidNC, Carbide Motion (Shapeoko, Nomad), Mach3 and Mach4, LinuxCNC, Masso, Onefinity and Buildbotics, Centroid Acorn, ShopBot</td><td>Not yet. Each follows its maker's own documentation.</td></tr>
+</tbody>
+</table>
+<figure><picture><source type="image/webp" srcset="img/smartshop-360.webp 360w, img/smartshop.webp 720w" sizes="300px"><img src="img/smartshop.jpg" width="720" height="840" alt="A white Laguna SmartShop router with its dust hose, cutting a sheet of plywood" loading="lazy"></picture><figcaption>A Laguna SmartShop cutting a plywood jig with G-code from camshape.</figcaption></figure>
+</div>
+<p class="small" style="margin-top:18px">CO2 and fiber lasers need a grblHAL or grbl 1.1 controller too. camshape can't be used with cabinet lasers that have a Ruida controller, or with galvo fiber markers.</p>
+<p class="small">Always air cut a new job first. If you run an output that hasn't run on a machine yet, please tell us how it went at <a href="mailto:support@camshape.app">support@camshape.app</a>. It's the most useful thing an early tester can do.</p>
+</div></section>
+
+<section class="band" id="features"><div class="wrap">
 <h2>Everything a router job needs</h2>
 <p>Built in a working shop by someone who found the big CAM suites too much for everyday jobs. You shouldn't need a $349 to $699 CAM license to cut a cabinet part or a sign, so the free version covers everyday router jobs.</p>
 <div class="feat">
@@ -449,7 +517,7 @@ analytics.init({
 </div>
 </div></section>
 
-<section class="band" id="laser"><div class="wrap">
+<section class="band" style="background:var(--soft)" id="laser"><div class="wrap">
 <h2>A laser that knows the material</h2>
 <p>Tell camshape what laser you have and what's under it, and it works out the rest. The same parts, the same Shape it button, the same checks.</p>
 <figure class="shot">
@@ -466,17 +534,18 @@ analytics.init({
 </div>
 </div></section>
 
-<section class="band how" id="how"><div class="wrap">
-<h2>How a job goes</h2>
-<p class="small">Four steps from a model to a finished part.</p>
-<div class="steps">
-<div><b>Open a part</b><span>STEP, STL, 3MF, DXF or SVG, or an Onshape link. camshape picks which face goes down on the bed.</span></div>
-<div><b>Set up the stock</b><span>Machine, material, stock size, where the part sits and where zero is. Drag the part into place if you like.</span></div>
-<div><b>Press Shape it</b><span>camshape plans the whole job and explains each step. Change anything you like.</span></div>
-<div><b>Simulate and export</b><span>Watch the cut, then export G-code. camshape checks the job and blocks the problems it can detect, with the reason. Then the machine checklist takes you through the job at the machine.</span></div>
-</div>
-</div></section>
-
+<script>
+// On phones, turn the long lists of features into names that open one at a time. Without scripts everything just shows.
+if(matchMedia('(max-width:600px)').matches)document.querySelectorAll('#features .feat,#laser .feat').forEach(function(g){
+  g.classList.add('fold');
+  g.querySelectorAll(':scope>div').forEach(function(d,i){
+    var h=d.querySelector('h3'),p=d.querySelector('p'),b=document.createElement('button');
+    b.type='button';b.textContent=h.textContent;h.textContent='';h.appendChild(b);
+    p.id=g.parentNode.parentNode.id+'-'+i;b.setAttribute('aria-controls',p.id);b.setAttribute('aria-expanded','false');p.hidden=true;
+    b.addEventListener('click',function(){p.hidden=!p.hidden;b.setAttribute('aria-expanded',String(!p.hidden));});
+  });
+});
+</script>
 <section class="band" id="who"><div class="wrap">
 <h2>Made for your first cut and your thousandth</h2>
 <div class="auds">
@@ -485,24 +554,6 @@ analytics.init({
 <div class="aud"><h3>Professionals</h3><p>Adaptive clearing, 3D finishing, two-sided jobs, nesting and a tool-changer post when the work gets serious.</p></div>
 </div>
 <p class="notfor">camshape is built for CNC routers and lasers. Metal-cutting milling machines (such as a Haas, a Tormach or a converted benchtop mill) and 4- and 5-axis machines aren't supported yet. Mills are on the roadmap. If your machine has a price tag in the six figures, check in with us in six months.</p>
-</div></section>
-
-<section class="band" style="background:var(--soft)" id="machines"><div class="wrap">
-<h2>Works with the machine you have</h2>
-<p>camshape makes G-code files. Send them with the program you already use, such as gSender, UGS, ioSender or CNCjs. Save &amp; open in sender saves the file and opens it there.</p>
-<table class="mtable">
-<thead><tr><th>Machine</th><th>Run on a real machine?</th></tr></thead>
-<tbody>
-<tr><td><b>grblHAL routers</b></td><td><span class="yes">Yes:</span> air cuts and a clean real cut</td></tr>
-<tr><td><b>Laguna SmartShop BR-ATC</b>, with its automatic tool changer</td><td><span class="yes">Yes:</span> an air cut and a real cut</td></tr>
-<tr><td><b>Lasers on grblHAL</b> (laser mode on): blue and infrared diodes, CO2 and fiber</td><td><span class="yes">Yes:</span> cuts, fills and pictures on a diode laser. CO2 and fiber not yet.</td></tr>
-<tr><td><b>Lasers on grbl 1.1</b> (laser mode on): the same kinds</td><td>Not yet. It follows grbl's own documentation.</td></tr>
-<tr><td><b>grbl 1.1 routers</b> (3018 machines, older Shapeoko and X-Carve)</td><td><span class="yes">Yes:</span> an air cut and a clean real cut on a FoxAlien 3020</td></tr>
-<tr><td><b>Other controllers:</b> FluidNC, Carbide Motion (Shapeoko, Nomad), Mach3 and Mach4, LinuxCNC, Masso, Onefinity and Buildbotics, Centroid Acorn, ShopBot</td><td>Not yet. Each follows its maker's own documentation.</td></tr>
-</tbody>
-</table>
-<p class="small" style="margin-top:18px">CO2 and fiber lasers need a grblHAL or grbl 1.1 controller too. camshape can't be used with cabinet lasers that have a Ruida controller, or with galvo fiber markers.</p>
-<p class="small">Always air cut a new job first. If you run an output that hasn't run on a machine yet, please tell us how it went at <a href="mailto:support@camshape.app">support@camshape.app</a>. It's the most useful thing an early tester can do.</p>
 </div></section>
 
 <!-- AUDIT D3.1 + D3.2 (quantity and story proof): waiting on Rhys. Needs 3 to 5 beta testers' OK to publish one line each
