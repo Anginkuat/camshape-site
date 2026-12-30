@@ -169,7 +169,7 @@
 @font-face{font-family:Manrope;src:url(fonts/Manrope-latin.woff2) format("woff2");font-weight:200 800;font-display:swap}
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#111315);--ink:light-dark(#121417,#eeeef0);--mute:light-dark(#5a6068,#a6abb2);
---red:light-dark(#e0362c,#ff5a4f);--soft:light-dark(#f4f3f1,#1a1c1f);--line:light-dark(#e3e3e6,#2a2d31);
+--red:light-dark(#d7322a,#ff5a4f);--redt:light-dark(#c42a20,#ff5a4f);--onred:light-dark(#ffffff,#111315);--soft:light-dark(#f4f3f1,#1a1c1f);--line:light-dark(#e3e3e6,#2a2d31);
 --dark:light-dark(#121417,#0a0b0c);--hl:light-dark(#fff2b8,#4a3f12);--card:light-dark(#ffffff,#16181b)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:76px}
@@ -179,7 +179,7 @@ h1{font-size:clamp(36px,5.4vw,56px)}
 h2{font-size:clamp(28px,3.6vw,42px)}
 h3{font-size:20px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
 p{margin:0 0 1em;max-width:62ch}
-a{color:var(--red)}
+a{color:var(--redt)}
 .banner{background:#c42a20;color:#fff;text-align:center;font-weight:700;font-size:15px;padding:9px 16px}
 .band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1180px;margin:0 auto}
@@ -189,12 +189,13 @@ nav{display:flex;align-items:center;gap:20px;max-width:1180px;margin:0 auto;padd
 .logo{font:800 24px Manrope,sans-serif;letter-spacing:-.03em;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px}
 .links{display:flex;gap:22px;flex-wrap:wrap;align-items:center;margin-left:auto}
 .links a{color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;padding:10px 0}
-.links a:hover{color:var(--red)}
+.links a:hover{color:var(--redt)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 26px;border-radius:999px;font:700 16px Manrope,sans-serif;text-decoration:none;border:2px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer}
 .btn.main{background:var(--red);border-color:var(--red);color:#fff}
 .links .btn{min-height:42px;padding:8px 20px;color:#fff}
 .btn:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-.pill{display:inline-block;background:var(--soft);color:var(--red);font-weight:700;font-size:15px;border-radius:999px;padding:8px 18px;margin-bottom:22px}
+.btn.main,.links .btn.main{color:var(--onred)}
+.pill{display:inline-block;background:var(--soft);color:var(--redt);font-weight:700;font-size:15px;border-radius:999px;padding:8px 18px;margin-bottom:22px}
 .hero{padding-bottom:0}
 .hero h1{max-width:16ch;margin-inline:auto}
 .hero p.lead{font-size:20px;color:var(--mute);max-width:58ch}
@@ -223,7 +224,7 @@ svg{display:block;max-width:100%;height:auto}
 .plan.pro{border:2px solid var(--red)}
 .plan.featured{box-shadow:0 12px 32px rgba(215,50,42,.16);transform:scale(1.04);position:relative;z-index:1}
 @media (max-width:860px){.plan.featured{transform:none}}
-.plan .when{font-weight:700;color:var(--red);font-size:15px;margin-bottom:6px}
+.plan .when{font-weight:700;color:var(--redt);font-size:15px;margin-bottom:6px}
 .price{font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1;margin:8px 0 4px}
 .price span{font-size:16px;font-weight:600;color:var(--mute);letter-spacing:0}
 .plan ul{padding:0;margin:18px 0 24px;list-style:none;flex:1}
@@ -233,7 +234,7 @@ svg{display:block;max-width:100%;height:auto}
 .mtable{width:100%;border-collapse:collapse;margin-top:28px;text-align:left;font-size:16px}
 .mtable th,.mtable td{padding:12px 14px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .mtable th{font-size:14px;color:var(--mute);font-weight:700}
-.yes{color:var(--red);font-weight:700}
+.yes{color:var(--redt);font-weight:700}
 .os{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin:32px auto 0;max-width:760px;text-align:left}
 .os>div{display:flex;flex-direction:column;gap:6px;padding:26px;border-radius:18px;background:var(--card);border:2px solid var(--line)}
 .os b{font-size:22px}
@@ -264,7 +265,7 @@ footer h3{color:#fff;font-size:16px}
 /* 375px pass: keep the main Download button on the first phone screen, and give FAQ rows and menu links 44px tap targets. */
 @media (max-width:480px){.hero{padding-top:28px}.hero .pill{margin-bottom:14px}.hero h1{font-size:32px}.hero .cta{margin-top:18px}nav{gap:10px 14px;padding-block:8px}.links{gap:4px 14px}.links a:not(.btn){display:inline-flex;align-items:center;min-height:44px}summary{min-height:44px;display:flex;align-items:center}}
 @media (max-width:480px){.hero p.lead{font-size:17px}.ctable{font-size:15px}.ctable td+td,.ctable th+th{width:auto}}
-.badge{display:inline-block;align-self:flex-start;background:var(--red);color:#fff;font-weight:700;font-size:13px;border-radius:999px;padding:4px 12px;margin-bottom:10px}
+.badge{display:inline-block;align-self:flex-start;background:var(--red);color:var(--onred);font-weight:700;font-size:13px;border-radius:999px;padding:4px 12px;margin-bottom:10px}
 .save{font-weight:700;color:var(--ink)}
 .anchor{margin:22px auto 0;max-width:62ch;font-weight:600}
 .notfor{margin-top:28px;color:var(--mute)}
@@ -279,7 +280,7 @@ footer h3{color:#fff;font-size:16px}
 .billing{border:0;padding:4px;margin:10px 0 4px;display:inline-flex;align-self:flex-start;gap:2px;background:var(--soft);border-radius:999px;position:relative}
 .billing input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
 .billing label{min-height:40px;display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:999px;font-weight:700;font-size:15px;white-space:nowrap;cursor:pointer;color:var(--mute)}
-.billing label span{font-size:13px;color:var(--red)}
+.billing label span{font-size:13px;color:var(--redt)}
 .billing input:checked+label{background:var(--bg);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
 .billing input:focus-visible+label{outline:3px solid var(--red);outline-offset:2px}
 #plan-pro:has(#bill-y:checked) .bill-m,#plan-pro:has(#bill-m:checked) .bill-y{display:none}
