@@ -44,6 +44,14 @@ test('any other address sells nothing', () => {
   for (const host of ['camshape-site.workers.dev', 'example.com', '127.0.0.1', '']) assert.ok(!shopAt(host).camshapeShop);
 });
 
+test('Pro is sold in the United States and Canada, except Quebec', () => {
+  const sells = (country_code, postal_code) => shopAt('camshape.app').camshapeSellsTo({ country_code, postal_code });
+  for (const [country, code] of [['US', '84101'], ['CA', 'M5V 3L9'], ['CA', 'K1A 0B1'], ['CA', 'E1A 1A1']]) assert.equal(sells(country, code), true, code);
+  for (const [country, code] of [['CA', 'H2Y 1C6'], ['CA', 'g1r 4p5'], ['CA', ' J8X 3X7'], ['GB', 'SW1A 1AA'], ['DE', '10115'], ['FR']]) assert.equal(sells(country, code), false, code);
+  assert.equal(shopAt('camshape.app').camshapeSellsTo(null), true); // no address yet
+  for (const page of ['buy/index.html', 'terms/index.html', 'index.html']) assert.match(file(page), /only to buyers in the United States and Canada, except Quebec/, page);
+});
+
 test('the early adopter price ends with April 12 in Utah', () => {
   const ends = new Date(shopAt('camshape.app').camshapeEarlyAdopterEnds);
   assert.equal(ends.toLocaleString('en-US', { timeZone: 'America/Denver' }), '4/13/2027, 12:00:00 AM');

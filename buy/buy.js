@@ -59,6 +59,18 @@
     location.assign('/thanks/');
   }
 
+  // Closes the payment window before the card step when the address is somewhere we don't sell. Someone sent
+  // here by Paddle already has an order, so they can always pay or change their card.
+  function checkPlace(data) {
+    var address = data && data.customer && data.customer.address;
+    if (fromPaddle || window.camshapeSellsTo(address)) return;
+    window.Paddle.Checkout.close();
+    pageBehind(false);
+    problem.textContent = 'Sorry, we can’t sell camshape Pro there yet. For now it’s only for buyers in the United States and Canada, except Quebec. You haven’t been charged. The free version works everywhere.';
+    problem.hidden = false;
+    problem.scrollIntoView({ block: 'center' });
+  }
+
   // While Paddle's window is open, the keyboard and screen readers skip the page behind it.
   function pageBehind(off) {
     document.querySelectorAll('body > header, body > main, body > footer').forEach(function (part) { part.inert = off; });
@@ -73,6 +85,7 @@
         if (e.name === 'checkout.loaded') pageBehind(true);
         if (e.name === 'checkout.closed') { pageBehind(false); if (!fromPaddle) button.focus(); }
         if (e.name === 'checkout.completed') completed(e.data.transaction_id);
+        else if (e.name !== 'checkout.closed') checkPlace(e.data);
       }
     });
     ready = true;
@@ -87,6 +100,7 @@
       show();
       return; // Let them see the new price before they press again.
     }
+    problem.hidden = true;
     var order = { items: [{ priceId: shop.prices[picked], quantity: 1 }] };
     if (picked === 'lifetime' && early) order.discountId = shop.earlyAdopter;
     window.Paddle.Checkout.open(order);
