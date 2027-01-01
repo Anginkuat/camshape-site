@@ -1,6 +1,7 @@
 // Turns HeyCatch articles into the blog's HTML. Nothing here reads files or the network, so the
 // same code can run in a Cloudflare Worker after the site moves (camshape repo, docs/site-move.md).
 import sanitizeHtml from 'sanitize-html';
+import { hasNotes, sizeOf } from './jpeg.mjs';
 
 export const SITE = 'https://camshape.app';
 
@@ -13,17 +14,43 @@ export const isSafeSlug = (slug) =>
 
 export const postUrl = (slug) => `${SITE}/blog/${slug}`;
 
+/** Photos come only from this site's own folder, so an article can't load anything from elsewhere. */
+const PHOTO = /^\/img\/blog\/[a-z0-9_-]+\/[a-z0-9_-]+\.jpg$/;
+
 /** Articles come from outside: keep the text and its structure, drop scripts, styles and the rest. */
 export function cleanArticle(html) {
   return sanitizeHtml(String(html ?? ''), {
     allowedTags: [
       'h2', 'h3', 'h4', 'p', 'br', 'hr', 'ul', 'ol', 'li', 'a', 'blockquote', 'strong', 'b', 'em', 'i',
       'code', 'pre', 'table', 'caption', 'thead', 'tbody', 'tfoot', 'tr', 'th', 'td',
+      'figure', 'figcaption', 'img',
     ],
-    allowedAttributes: { a: ['href'], h2: ['id'], th: ['colspan', 'rowspan', 'scope'], td: ['colspan', 'rowspan'] },
+    allowedAttributes: { img: ['src', 'alt', 'width', 'height', 'loading'], a: ['href'], h2: ['id'], th: ['colspan', 'rowspan', 'scope'], td: ['colspan', 'rowspan'] },
     allowedSchemes: ['https', 'http', 'mailto'],
     allowProtocolRelative: false,
+    transformTags: { img: (tagName, attribs) => ({ tagName, attribs: { ...attribs, loading: 'lazy' } }) },
+    exclusiveFilter: ({ tag, attribs }) => tag === 'img' && !PHOTO.test(attribs.src ?? ''),
   });
+}
+
+/** What's wrong with an article's photos, as sentences. `read(src)` gives a photo's bytes, or null. */
+export function photoProblems(html, read) {
+  const problems = [];
+  sanitizeHtml(cleanArticle(html), {
+    allowedTags: ['img'],
+    allowedAttributes: { img: ['src', 'alt', 'width', 'height'] },
+    onOpenTag: (tag, { src, alt, width, height }) => {
+      if (tag !== 'img') return;
+      const bytes = read(src);
+      if (!bytes) return problems.push(`${src} is missing`);
+      if (!alt?.trim() || alt === 'DESCRIBE THE PHOTO') problems.push(`${src} needs a description (alt)`);
+      if (hasNotes(bytes)) problems.push(`${src} may say where it was taken: run it through "npm run photo"`);
+      const size = sizeOf(bytes);
+      if (Number(width) !== size.width || Number(height) !== size.height) problems.push(`${src} needs width="${size.width}" height="${size.height}"`);
+    },
+  });
+  if (/>CAPTION</.test(html)) problems.push('a photo still has the placeholder CAPTION');
+  return problems;
 }
 
 /** Where the list that starts at `start` ends, counting lists inside it. */

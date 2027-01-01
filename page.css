@@ -1,7 +1,7 @@
 @font-face{font-family:Manrope;src:url(/fonts/Manrope-latin.woff2) format("woff2");font-weight:200 800;font-display:swap}
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#111315);--ink:light-dark(#121417,#eeeef0);--mute:light-dark(#5a6068,#a6abb2);
---red:light-dark(#e0362c,#ff5a4f);--soft:light-dark(#f4f3f1,#1a1c1f);--line:light-dark(#e3e3e6,#2a2d31)}
+--red:light-dark(#d7322a,#ff5a4f);--redt:light-dark(#c42a20,#ff5a4f);--onred:light-dark(#ffffff,#111315);--soft:light-dark(#f4f3f1,#1a1c1f);--line:light-dark(#e3e3e6,#2a2d31)}
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;display:flex;flex-direction:column}
@@ -12,7 +12,7 @@ header nav{max-width:1180px;margin:0 auto;padding:14px max(5vw,16px)}
 .doc h1{font-size:clamp(32px,5vw,46px);line-height:1.1;font-weight:800;letter-spacing:-.02em;margin:0 0 10px}
 .doc h1+p{color:var(--mute);font-size:15px;margin-top:0}
 .doc h2{font-size:22px;font-weight:800;letter-spacing:-.01em;margin:36px 0 8px}
-.doc a{color:var(--red)}
+.doc a{color:var(--redt)}
 .doc li{margin:6px 0}
 footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute);text-align:center;padding:22px 16px}
 .foot{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px;margin-bottom:8px}

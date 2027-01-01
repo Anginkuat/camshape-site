@@ -55,7 +55,7 @@
   "url": "https://camshape.app/"
  },
  "datePublished": "2026-12-22T21:55:07-07:00",
- "dateModified": "2026-12-24T00:30:00-07:00",
+ "dateModified": "2026-12-27T12:00:00-07:00",
  "inLanguage": "en"
 }
 </script>
@@ -97,10 +97,10 @@
 header nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .navl{display:flex;gap:18px;align-items:center;margin-left:auto;flex-wrap:wrap}
 .navl a{white-space:nowrap;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:8px 0}
-.navl a:hover{color:var(--red)}
-.navl .go{background:var(--red);color:#fff;border-radius:999px;padding:8px 18px}
+.navl a:hover{color:var(--redt)}
+.navl .go{background:var(--red);color:var(--onred);border-radius:999px;padding:8px 18px}
 .vsdoc{max-width:960px}
-.kicker{display:inline-block;background:var(--soft);color:var(--red);font-weight:700;font-size:14px;border-radius:999px;padding:6px 14px;margin-bottom:14px}
+.kicker{display:inline-block;background:var(--soft);color:var(--redt);font-weight:700;font-size:14px;border-radius:999px;padding:6px 14px;margin-bottom:14px}
 .doc h1+p.lead{font-size:19px;max-width:62ch;color:var(--ink);margin-top:6px}
 .checked{font-size:14px;color:var(--mute)}
 .rows{display:grid;gap:14px;margin-top:18px}
@@ -110,17 +110,17 @@ header nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .side{border-radius:12px;padding:12px 14px;background:var(--soft)}
 .side.us{background:color-mix(in srgb,var(--red) 9%,var(--bg));box-shadow:inset 3px 0 0 var(--red)}
 .who{display:block;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
-.us .who{color:var(--red)}
+.us .who{color:var(--redt)}
 .side b{display:block;font-size:19px;line-height:1.25;letter-spacing:-.01em;margin-bottom:6px}
 .side p{margin:0;font-size:15px;line-height:1.5;color:var(--mute)}
 .picks{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
 .pick{border-radius:18px;padding:20px;background:var(--soft)}
-.pick.us{background:var(--red);color:#fff}
+.pick.us{background:var(--red);color:var(--onred)}
 .pick h3{margin:0 0 6px;font-size:18px;font-weight:800}
 .pick p{margin:0;font-size:16px}
 .steps{list-style:none;padding:0;margin:16px 0 0;counter-reset:s;display:grid;gap:12px}
 .steps li{counter-increment:s;position:relative;padding:2px 0 0 46px;margin:0}
-.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--red);color:var(--onred);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
 .steps b{display:block}
 .steps span{color:var(--mute);font-size:16px}
 details{border-bottom:1px solid var(--line);padding:14px 0}
@@ -129,7 +129,7 @@ details p{margin:8px 0 0}
 .cta{margin-top:40px;border-radius:22px;padding:28px;background:#121417;color:#eeeef0;text-align:center}
 .cta h2{margin:0 0 6px;color:#fff}
 .cta p{margin:0 auto 16px;color:#a6abb2}
-.dl{display:inline-flex;align-items:center;min-height:48px;padding:12px 26px;border-radius:999px;background:var(--red);color:#fff!important;font-weight:700;text-decoration:none}
+.dl{display:inline-flex;align-items:center;min-height:48px;padding:12px 26px;border-radius:999px;background:var(--red);color:var(--onred)!important;font-weight:700;text-decoration:none}
 .fine{margin-top:28px;font-size:14px;color:var(--mute)}
 @media(max-width:620px){
  .navl a:not(.go){display:none}
@@ -183,7 +183,7 @@ analytics.init({
 <div class="row">
 <h3>Design tools</h3>
 <div class="pair">
-<div class="side us"><span class="who">camshape</span><b>Bring your CAD file</b><p>None of its own. Open an Onshape link, or a STEP, STL, DXF or SVG file.</p></div>
+<div class="side us"><span class="who">camshape</span><b>Bring your CAD file</b><p>None of its own. Open an Onshape link, or a STEP, STL, 3MF, DXF or SVG file.</p></div>
 <div class="side them"><span class="who">Fusion</span><b>Full 3D CAD</b><p>Full 3D CAD built in.</p></div>
 </div>
 </div>
@@ -227,9 +227,9 @@ analytics.init({
 <h2>What can't camshape do yet?</h2>
 <p>camshape is new, and it doesn't do everything yet:</p>
 <ul>
-<li>It has no drawing tools of its own. You draw the part in a CAD program and open it as an Onshape link or a STEP, STL, DXF or SVG file. 3MF files don't open yet.</li>
+<li>It has no drawing tools of its own. You draw the part in a CAD program and open it as an Onshape link or a STEP, STL, 3MF, DXF or SVG file.</li>
 <li>It's for 3-axis CNC routers and lasers. Metal-cutting milling machines and 4- and 5-axis machines aren't supported yet.</li>
-<li>Its output has run on real grblHAL and grbl 1.1 routers, the Laguna SmartShop BR-ATC and a diode laser on grblHAL. The outputs for FluidNC, Carbide Motion, Mach3 and Mach4, LinuxCNC, Masso and other controllers follow each maker's documentation but haven't run on a real machine yet.</li>
+<li>Its output has run on real grblHAL and grbl 1.1 routers, the Laguna SmartShop BR-ATC and a diode laser on grblHAL. The outputs for FluidNC, Carbide Motion, Mach3 and Mach4, LinuxCNC, Masso and other controllers, and for lasers on grbl 1.1, follow each maker's documentation but haven't run on a real machine yet.</li>
 <li>Chamfers, facing, V-carves, inlays and form carving aren't checked against the part.</li>
 <li>Its automatic speeds and feeds are starting points, and run times are estimates.</li>
 <li>Tool libraries from other programs don't import yet.</li>
