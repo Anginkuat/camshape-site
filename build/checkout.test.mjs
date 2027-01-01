@@ -93,7 +93,7 @@ function buyPage(search = '') {
   const plan = { value: 'yearly', addEventListener() {} };
   const paddle = { opened: [], closed: 0 };
   const page = {
-    URLSearchParams, location: { hostname: 'camshape.app', search, assign(to) { paddle.wentTo = to; } }, sessionStorage: { setItem() {} },
+    URLSearchParams, location: { hostname: 'camshape.app', search, assign(to) { paddle.wentTo = to; } }, sessionStorage: { setItem(name, value) { paddle.kept = [name, value]; } },
     document: {
       getElementById: part, querySelectorAll: () => [plan], createElement: () => (page.script = {}), head: { appendChild() {} },
       querySelector: (q) => { const m = q.match(/value="(\w+)"/); if (m) plan.value = m[1]; return plan; },
@@ -180,4 +180,33 @@ test('the button says what is charged, how to cancel and what pressing it agrees
   assert.equal(part('cancel').hidden, true);
   assert.equal(part('charges').hidden, true);
   assert.equal(part('press').textContent, 'Buy lifetime');
+});
+
+test('the purchase number and email go to the thank-you page, which asks for the key with both', () => {
+  const txn = 'txn_01maaccfz3hdbaydy0dyevj2jz', email = 'buyer@example.com';
+  const { paddle } = buyPage();
+  paddle.event({ name: 'checkout.completed', data: { transaction_id: txn, customer: { email } } });
+  assert.equal(paddle.wentTo, '/thanks/'); // Neither is in the address.
+
+  /** Opens the thank-you page with what the buy page left in the tab, and returns what it asked the server. */
+  const thanks = (left) => {
+    const asked = [], tab = { ...left };
+    const part = { hidden: true, addEventListener() {} };
+    const page = {
+      location: { hostname: 'camshape.app', pathname: '/thanks/' }, document: { getElementById: () => part }, setTimeout() {},
+      sessionStorage: { getItem: (k) => tab[k] ?? null, removeItem: (k) => { delete tab[k]; } },
+      history: { state: null, replaceState(state) { this.state = state; } },
+      fetch: (url, options) => { asked.push([url, JSON.parse(options.body)]); return new Promise(() => {}); },
+    };
+    page.window = page;
+    vm.createContext(page);
+    for (const [, src, code] of file('thanks/index.html').matchAll(/<script(?: src="\/([^"]+)")?>([^]*?)<\/script>/g)) vm.runInContext(src ? file(src) : code, page);
+    return { asked, tab };
+  };
+  const { asked, tab } = thanks({ [paddle.kept[0]]: paddle.kept[1] });
+  assert.deepEqual(asked, [['https://api.camshape.app/v1/claim', { transaction: txn, email }]]);
+  assert.deepEqual(tab, {}, 'nothing is left where other pages could read it');
+  for (const left of [{}, { 'camshape-order': 'not json' }, { 'camshape-order': JSON.stringify({ txn }) }, { 'camshape-order': JSON.stringify({ txn: 'txn_x', email }) }]) {
+    assert.deepEqual(thanks(left).asked, []);
+  }
 });

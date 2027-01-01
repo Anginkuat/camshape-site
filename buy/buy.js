@@ -53,7 +53,7 @@
     problem.hidden = false;
   }
 
-  function completed(transaction) {
+  function completed(order) {
     if (fromPaddle) { // A new card or a first payment: we can't tell which, so the text covers both.
       window.Paddle.Checkout.close();
       pageBehind(false);
@@ -61,8 +61,9 @@
       $('done').hidden = false;
       return;
     }
-    // Handed over inside this tab, so the purchase number is never in an address.
-    try { sessionStorage.setItem('camshape-txn', transaction); } catch (e) {}
+    // Handed over inside this tab, so neither is ever in an address. The license server shows the key only for both together.
+    var paidBy = { txn: order.transaction_id, email: order.customer && order.customer.email };
+    try { sessionStorage.setItem('camshape-order', JSON.stringify(paidBy)); } catch (e) {}
     location.assign('/thanks/');
   }
 
@@ -95,7 +96,7 @@
         checkCountry(e);
         if (e.name === 'checkout.loaded') pageBehind(true);
         if (e.name === 'checkout.closed') { pageBehind(false); if (!fromPaddle) (button.disabled ? country : button).focus(); }
-        if (e.name === 'checkout.completed') completed(e.data.transaction_id);
+        if (e.name === 'checkout.completed') completed(e.data);
       }
     });
     ready = true;

@@ -26,12 +26,12 @@
 .btn.primary{background:var(--red);border-color:var(--red);color:#fff!important}
 </style>
 <script>
-// The buy page leaves the purchase number (txn_...) in this tab. Move it to this page's own history entry:
-// a refresh still finds it, and the site's other pages, which run a visit counter, can't look it up.
+// The buy page leaves the purchase number (txn_...) and the buyer's email in this tab. Move them to this page's own history entry:
+// a refresh still finds them, and the site's other pages, which run a visit counter, can't look them up.
 (function () {
-  var txn = null;
-  try { txn = sessionStorage.getItem('camshape-txn'); sessionStorage.removeItem('camshape-txn'); } catch (e) {}
-  if (txn && /^txn_[a-z0-9]{26}$/.test(txn)) history.replaceState({ txn: txn }, '', location.pathname);
+  var order = null;
+  try { order = JSON.parse(sessionStorage.getItem('camshape-order')); sessionStorage.removeItem('camshape-order'); } catch (e) {}
+  if (order && /^txn_[a-z0-9]{26}$/.test(order.txn) && order.email) history.replaceState({ txn: order.txn, email: order.email }, '', location.pathname);
 })();
 </script>
 </head>
@@ -77,11 +77,11 @@
 <script src="/buy/config.js"></script>
 <script>
 // Ask the license server for the key of this purchase (POST /v1/claim). It answers for a purchase
-// made in the last day; Paddle's sale can take a few seconds to reach it, so try a few times.
+// made in the last hour, if the email is the one it was paid with; Paddle's sale can take a few seconds to reach it, so try a few times.
 // With no purchase number, or if the server can't be reached, the page says the key is on its way by email.
 (function () {
-  var txn = history.state && history.state.txn;
-  if (!txn || !window.fetch || !window.camshapeShop) return;
+  var order = history.state;
+  if (!order || !order.txn || !order.email || !window.fetch || !window.camshapeShop) return;
   var $ = function (id) { return document.getElementById(id); };
   var show = function (which) {
     $('key-wait').hidden = which !== 'wait';
@@ -95,7 +95,7 @@
     fetch(window.camshapeShop.server + '/v1/claim', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ transaction: txn })
+      body: JSON.stringify({ transaction: order.txn, email: order.email })
     }).then(function (r) { return r.ok ? r.json() : null; }).then(function (a) {
       if (a && a.ready && a.key) {
         $('key').textContent = a.key;
