@@ -108,7 +108,7 @@ function buyPage(search = '') {
   vm.runInNewContext(file('buy/buy.js'), page);
   page.script.onload();
   const choose = (country) => { part('country').value = country; part('country').listeners.change(); };
-  const address = (name, country_code) => paddle.event({ name, data: { customer: { address: { country_code } } } });
+  const address = (name, country_code, more) => paddle.event({ name, data: { customer: { address: { country_code, ...more } } } });
   return { part, paddle, choose, address };
 }
 
@@ -143,6 +143,18 @@ test('an address elsewhere closes the payment window', () => {
   }
 });
 
+test('a Quebec address closes the payment window, and the rest of Canada does not', () => {
+  for (const place of [{ postal_code: 'H2X 1Y4' }, { postal_code: 'g1r 4p5' }, { postal_code: ' J8X 1A1' }, { region: 'QC' }, { region: 'Québec' }]) {
+    const { address, paddle } = buyPage();
+    address('checkout.customer.created', 'CA', place);
+    assert.equal(paddle.closed, 1, JSON.stringify(place));
+  }
+  const { address, paddle } = buyPage();
+  for (const postal_code of ['M5V 2T6', 'K1A 0B1', 'V6B 1A1', 'E1C 1A1', null]) address('checkout.customer.created', 'CA', { postal_code, region: null });
+  address('checkout.customer.created', 'US', { postal_code: '84101' });
+  assert.equal(paddle.closed, 0);
+});
+
 test('someone changing the card on a plan they have is never stopped', () => {
   for (const search of ['?_ptxn=txn_01maaccfz3hdbaydy0dyevj2jz', '?_pdlt=preview']) {
     const { address, paddle } = buyPage(search);
@@ -153,7 +165,7 @@ test('someone changing the card on a plan they have is never stopped', () => {
 
 test('the site says where Pro is sold', () => {
   assert.deepEqual(plain(shopAt('camshape.app').camshapeSoldIn), ['US', 'PR', 'GU', 'VI', 'AS', 'MP', 'CA']);
-  for (const page of ['index.html', 'terms/index.html', 'buy/index.html', 'llms.txt']) assert.match(file(page), /only (?:to people who live )?in the United States (?:and|or) Canada/, page);
+  for (const page of ['index.html', 'terms/index.html', 'buy/index.html', 'llms.txt']) assert.match(file(page), /only (?:to people who live )?in the United States (?:and|or) Canada, except Quebec/, page);
 });
 
 test('the button says what is charged, how to cancel and what pressing it agrees to', () => {

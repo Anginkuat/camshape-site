@@ -29,6 +29,12 @@
   // The countries Pro is sold in, as Paddle writes them. The terms of sale and the home page say the same.
   // The US territories have codes of their own: Puerto Rico, Guam, US Virgin Islands, American Samoa, Northern Marianas.
   window.camshapeSoldIn = ['US', 'PR', 'GU', 'VI', 'AS', 'MP', 'CA'];
+  // Quebec is left out for now: free trials and contracts have rules of their own there. Its postal codes start with G, H or J.
+  window.camshapeSoldAt = function (address) {
+    if (window.camshapeSoldIn.indexOf(address.country_code) === -1) return false;
+    return address.country_code !== 'CA' ||
+      !(/^\s*[GHJ]/i.test(address.postal_code || '') || /^\s*(QC|Qu[eé]bec)\s*$/i.test(address.region || ''));
+  };
   // Lifetime is $199 until the end of April 12, 2027 in Utah. Paddle ends the discount at the same moment.
   window.camshapeEarlyAdopterEnds = Date.parse('2027-04-13T06:00:00Z');
 })();

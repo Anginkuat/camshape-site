@@ -5,7 +5,7 @@
 ## Pricing
 - camshape (free forever): Onshape parts and your own files, profile, pocket, drill and facing cuts, basic V-carving, Shape it, safety checks, simulation, G-code for every supported router and laser (lasers need a grblHAL or grbl 1.1 controller), machine calibration, feeds that learn from your cuts.
 - camshape Pro adds adaptive clearing, 3D carving, V-carving with an end mill clearing the floor, inlays and form carving, nesting, two-sided jobs and automatic tool changes (jobs with 2 or more bits). Free during early access. On sale from January 12, 2027: $14.99 a month or $129 a year after a one-month free trial, or $399 once for life. Early adopters pay $199 for lifetime from January 12 to April 12, 2027.
-- 14-day refund on the first paid charge, a yearly renewal or a lifetime purchase. Orders are processed by Paddle. For now, Pro is sold only in the United States and Canada; the free version is available everywhere.
+- 14-day refund on the first paid charge, a yearly renewal or a lifetime purchase. Orders are processed by Paddle. For now, Pro is sold only in the United States and Canada, except Quebec; the free version is available everywhere.
 
 ## Pages
 - [Home, features, machines, pricing and FAQ](https://camshape.app/)

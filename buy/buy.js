@@ -66,14 +66,14 @@
     location.assign('/thanks/');
   }
 
-  // Paddle has no setting for which countries to sell in. When the buyer gives an address in Paddle's window,
-  // Paddle tells us its country before the payment step: close the window if we don't sell there. Only those two
+  // Paddle has no setting for where to sell. When the buyer gives an address in Paddle's window,
+  // Paddle tells us its country and postal code before the payment step: close the window if we don't sell there. Only those two
   // events count, because the country the window opens with is Paddle's guess. People sent by Paddle's emails
   // may be changing the card on a plan they already have, so they are never stopped.
   function checkCountry(e) {
     if (fromPaddle || (e.name !== 'checkout.customer.created' && e.name !== 'checkout.customer.updated')) return;
     var address = e.data && e.data.customer && e.data.customer.address;
-    if (!address || !address.country_code || window.camshapeSoldIn.indexOf(address.country_code) !== -1) return;
+    if (!address || !address.country_code || window.camshapeSoldAt(address)) return;
     window.Paddle.Checkout.close();
     pageBehind(false);
     country.value = 'other';
