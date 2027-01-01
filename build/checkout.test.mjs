@@ -85,3 +85,72 @@ test('each plan has a buy button, hidden to start with', () => {
   assert.deepEqual(links.map((m) => m[1]), ['monthly', 'yearly', 'lifetime']);
   for (const [tag] of links) assert.match(tag, /data-from-sale hidden/);
 });
+
+/** Runs the buy page with a pretend page and a pretend Paddle. */
+function buyPage(search = '') {
+  const parts = {};
+  const part = (id) => (parts[id] ??= { hidden: true, value: '', listeners: {}, focus() {}, addEventListener(name, f) { this.listeners[name] = f; } });
+  const plan = { value: 'yearly', addEventListener() {} };
+  const paddle = { opened: [], closed: 0 };
+  const page = {
+    URLSearchParams, location: { hostname: 'camshape.app', search, assign(to) { paddle.wentTo = to; } }, sessionStorage: { setItem() {} },
+    document: {
+      getElementById: part, querySelectorAll: () => [plan], createElement: () => (page.script = {}), head: { appendChild() {} },
+      querySelector: (q) => { const m = q.match(/value="(\w+)"/); if (m) plan.value = m[1]; return plan; },
+    },
+    Paddle: {
+      Initialize(options) { paddle.event = options.eventCallback; },
+      Checkout: { open: (order) => paddle.opened.push(plain(order)), close: () => { paddle.closed += 1; } },
+    },
+  };
+  page.window = page;
+  vm.runInNewContext(file('buy/config.js'), page);
+  vm.runInNewContext(file('buy/buy.js'), page);
+  page.script.onload();
+  const choose = (country) => { part('country').value = country; part('country').listeners.change(); };
+  const address = (name, country_code) => paddle.event({ name, data: { customer: { address: { country_code } } } });
+  return { part, paddle, choose, address };
+}
+
+test('only the USA and Canada can go on to payment', () => {
+  const { part, choose, paddle } = buyPage('?plan=monthly');
+  assert.equal(part('pay').disabled, true, 'no country chosen');
+  assert.equal(part('elsewhere').hidden, true);
+  for (const country of ['US', 'CA']) {
+    choose(country);
+    assert.equal(part('pay').disabled, false, country);
+    assert.equal(part('elsewhere').hidden, true);
+  }
+  part('pay').listeners.click();
+  assert.deepEqual(paddle.opened, [{ items: [{ priceId: LIVE.prices.monthly, quantity: 1 }] }]);
+  choose('other');
+  assert.equal(part('pay').disabled, true);
+  assert.equal(part('elsewhere').hidden, false);
+});
+
+test('an address elsewhere closes the payment window', () => {
+  for (const name of ['checkout.customer.created', 'checkout.customer.updated']) {
+    const { part, choose, address, paddle } = buyPage();
+    choose('US');
+    address('checkout.loaded', 'DE'); // Only Paddle's guess.
+    address(name, 'CA');
+    assert.equal(paddle.closed, 0);
+    address(name, 'DE');
+    assert.equal(paddle.closed, 1);
+    assert.equal(part('pay').disabled, true);
+    assert.equal(part('elsewhere').hidden, false);
+  }
+});
+
+test('someone changing the card on a plan they have is never stopped', () => {
+  for (const search of ['?_ptxn=txn_01maaccfz3hdbaydy0dyevj2jz', '?_pdlt=preview']) {
+    const { address, paddle } = buyPage(search);
+    address('checkout.customer.updated', 'DE');
+    assert.equal(paddle.closed, 0);
+  }
+});
+
+test('the site says where Pro is sold', () => {
+  assert.deepEqual(plain(shopAt('camshape.app').camshapeSoldIn), ['US', 'CA']);
+  for (const page of ['index.html', 'terms/index.html', 'buy/index.html', 'llms.txt']) assert.match(file(page), /only (?:to people who live )?in the United States (?:and|or) Canada/, page);
+});

@@ -11,6 +11,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var button = $('pay'), problem = $('problem');
   var ready = false;
+  var country = $('country');
   var early; // Whether the page is showing the early adopter price.
 
   var TERMS = {
@@ -34,8 +35,10 @@
     var t = TERMS[plan()];
     $('today').textContent = t.today;
     $('terms').textContent = t.text;
-    button.textContent = ready ? t.button : 'Loading…';
-    button.disabled = !ready;
+    var sold = window.camshapeSoldIn.indexOf(country.value) !== -1;
+    $('elsewhere').hidden = !country.value || sold;
+    button.textContent = !ready ? 'Loading…' : country.value ? t.button : 'Choose your country first';
+    button.disabled = !ready || !sold;
   }
 
   function fail(text) {
@@ -59,6 +62,21 @@
     location.assign('/thanks/');
   }
 
+  // Paddle has no setting for which countries to sell in. When the buyer gives an address in Paddle's window,
+  // Paddle tells us its country before the payment step: close the window if we don't sell there. Only those two
+  // events count, because the country the window opens with is Paddle's guess. People sent by Paddle's emails
+  // may be changing the card on a plan they already have, so they are never stopped.
+  function checkCountry(e) {
+    if (fromPaddle || (e.name !== 'checkout.customer.created' && e.name !== 'checkout.customer.updated')) return;
+    var address = e.data && e.data.customer && e.data.customer.address;
+    if (!address || !address.country_code || window.camshapeSoldIn.indexOf(address.country_code) !== -1) return;
+    window.Paddle.Checkout.close();
+    pageBehind(false);
+    country.value = 'other';
+    show();
+    country.focus();
+  }
+
   // While Paddle's window is open, the keyboard and screen readers skip the page behind it.
   function pageBehind(off) {
     document.querySelectorAll('body > header, body > main, body > footer').forEach(function (part) { part.inert = off; });
@@ -70,8 +88,9 @@
       token: shop.token,
       checkout: { settings: { displayMode: 'overlay', locale: 'en', showAddDiscounts: false, allowDiscountRemoval: false } },
       eventCallback: function (e) {
+        checkCountry(e);
         if (e.name === 'checkout.loaded') pageBehind(true);
-        if (e.name === 'checkout.closed') { pageBehind(false); if (!fromPaddle) button.focus(); }
+        if (e.name === 'checkout.closed') { pageBehind(false); if (!fromPaddle) (button.disabled ? country : button).focus(); }
         if (e.name === 'checkout.completed') completed(e.data.transaction_id);
       }
     });
@@ -96,6 +115,7 @@
   var wanted = TERMS.hasOwnProperty(params.get('plan')) ? params.get('plan') : 'yearly';
   document.querySelector('input[name="plan"][value="' + wanted + '"]').checked = true;
   document.querySelectorAll('input[name="plan"]').forEach(function (input) { input.addEventListener('change', show); });
+  country.addEventListener('change', show);
   button.addEventListener('click', open);
   $(fromPaddle ? 'from-paddle' : 'order').hidden = false;
   show();

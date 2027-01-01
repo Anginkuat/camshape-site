@@ -25,6 +25,10 @@ legend{font-size:22px;font-weight:800;letter-spacing:-.01em;padding:0;margin-bot
 .sum{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:24px 0}
 .sum p{margin:6px 0}
 .sum .today{display:flex;justify-content:space-between;font-size:20px;font-weight:800}
+.where{margin:28px 0 0}
+.where label{display:block;font-size:22px;font-weight:800;letter-spacing:-.01em;margin-bottom:12px}
+.where select{font:600 17px Manrope,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:14px;min-height:52px;padding:10px 14px;width:100%}
+.where select:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .muted{color:var(--mute);font-size:15px}
 .pay{font:700 17px Manrope,sans-serif;background:var(--red);color:light-dark(#fff,#111315);border:0;border-radius:999px;min-height:52px;padding:12px 30px;cursor:pointer}
 .pay:disabled{opacity:.6;cursor:default}
@@ -47,6 +51,17 @@ legend{font-size:22px;font-weight:800;letter-spacing:-.01em;padding:0;margin-bot
 <label class="pick"><input type="radio" name="plan" value="yearly"><span><b>Yearly</b>One month free, then billed every year</span><span class="cost">$129 a year</span></label>
 <label class="pick"><input type="radio" name="plan" value="lifetime"><span><b>Lifetime</b>Pay once, no renewals</span><span class="cost" id="lifetime-price"><s>$399</s> $199 once</span></label>
 </fieldset>
+
+<div class="where">
+<label for="country">Where do you live?</label>
+<select id="country" autocomplete="off">
+<option value="">Choose a country</option>
+<option value="US">United States</option>
+<option value="CA">Canada</option>
+<option value="other">Another country</option>
+</select>
+</div>
+<p class="note" id="elsewhere" role="status" hidden>Sorry, camshape Pro is sold only in the United States and Canada for now. You haven't been charged. <a href="/#download">The free version</a> works everywhere.</p>
 
 <div class="sum" aria-live="polite">
 <p class="today"><span>To pay today, before tax</span><span id="today"></span></p>
