@@ -1,6 +1,6 @@
 # Facts about camshape for checking articles
 
-For **camshape 0.4.5**, the released version. Update this at each release. The website's own pages say the
+For **camshape 0.4.6**, the released version. Update this at each release. The website's own pages say the
 rest: what's free and what's in Pro, the machine table, the guide and the known issues. This file is
 public: put only released, public facts in it.
 
