@@ -30,6 +30,8 @@ legend{font-size:22px;font-weight:800;letter-spacing:-.01em;padding:0;margin-bot
 .pay{font:700 17px Manrope,sans-serif;background:var(--red);color:light-dark(#fff,#111315);border:0;border-radius:999px;min-height:52px;padding:12px 30px;cursor:pointer}
 .pay:disabled{opacity:.6;cursor:default}
 .pay:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.license{margin:24px 0}
+.license p{margin:6px 0}
 .note{border:2px solid var(--red);border-radius:14px;padding:14px 18px}
 </style>
 </head>
@@ -38,6 +40,7 @@ legend{font-size:22px;font-weight:800;letter-spacing:-.01em;padding:0;margin-bot
 <main class="doc">
 <h1>Get camshape Pro</h1>
 <p>One license covers one person on up to 3 computers. For now, we sell Pro only to buyers in the United States and Canada, except Quebec.</p>
+<p class="note" data-until-sale>Pro features are free for everyone until January 12, 2027, so you don't need to buy yet.</p>
 <p class="note" id="sandbox" hidden>This is a test page. No real money is taken: use Paddle's test card, 4242 4242 4242 4242.</p>
 <noscript><p class="note">Buying needs JavaScript. Turn it on for camshape.app, or write to support@camshape.app.</p></noscript>
 
@@ -55,8 +58,12 @@ legend{font-size:22px;font-weight:800;letter-spacing:-.01em;padding:0;margin-bot
 <p class="muted">Prices are in US dollars. Tax depends on where you live. You see the full price before you pay.</p>
 </div>
 
-<p class="muted">By going on, you agree to the <a href="/terms/">terms of sale</a>. You must be an adult where you live. You can cancel at any time, and there is a <a href="/refunds/">14-day refund policy</a>. Paddle takes the payment and never shows us your card number: see the <a href="/privacy/">privacy policy</a>.</p>
-<p class="muted">You're buying a license to use camshape Pro, not ownership of the software. See the <a href="https://github.com/Anginkuat/camshape-releases/blob/main/EULA.md">license agreement</a>.<span id="lifetime-means" hidden> Lifetime means for as long as we offer camshape Pro. Pro needs the internet now and then to check your license.</span></p>
+<p class="muted">There is a 14-day refund on your first payment, a yearly renewal or a lifetime purchase: see the <a href="/refunds/">refund policy</a>. Paddle takes the payment and never shows us your card number: see the <a href="/privacy/">privacy policy</a>.</p>
+<div class="note license">
+<p><strong>You're buying a license to use camshape Pro, not ownership of the software.</strong><span id="lifetime-means" hidden> Lifetime means for as long as we offer camshape Pro. If camshape ever stops, we'll release a final version that works without a license.</span></p>
+<p>The license covers one person on up to 3 computers. Pro needs the internet to turn on, and then at least every 30 days to check your license (every 90 days for lifetime, after the first 30 days). Read the full <a href="https://github.com/Anginkuat/camshape-releases/blob/main/EULA.md">license agreement</a>.</p>
+</div>
+<p>By pressing the button below, you agree to the <a href="/terms/">terms of sale</a> and confirm that you're an adult where you live.</p>
 <p><strong id="agree" hidden></strong></p>
 <button class="pay" id="pay" type="button" disabled>Loading…</button>
 </div>
@@ -75,6 +82,7 @@ legend{font-size:22px;font-weight:800;letter-spacing:-.01em;padding:0;margin-bot
 </main>
 <footer><nav class="foot" aria-label="Site"><a href="/#pricing">Pricing</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a><a href="/privacy/">Privacy</a><a href="mailto:support@camshape.app">support@camshape.app</a></nav>&copy; 2026 CAMSHAPE LLC</footer>
 <script src="/buy/config.js"></script>
+<script src="/buy/buttons.js"></script>
 <script src="/buy/buy.js"></script>
 </body>
 </html>

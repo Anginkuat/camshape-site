@@ -10,19 +10,19 @@
 
   var $ = function (id) { return document.getElementById(id); };
   var button = $('pay'), problem = $('problem');
-  var ready = false;
+  var ready = false, paying = false;
   var early; // Whether the page is showing the early adopter price.
 
   // Sits right above the button: renewal rules want a clear yes to these terms before a card is charged.
   function renews(price, period) {
-    return 'By pressing Start free trial, you agree that your plan renews by itself: ' + price + ' (plus any tax) when your free month ends, then every ' + period + ' until you cancel. Cancel any time at paddle.net, or in camshape under Settings, License.';
+    return 'By pressing Start free trial, you agree that your plan renews by itself: you pay ' + price + ' (plus any tax) when your free month ends, then every ' + period + ' until you cancel. Cancel before your free month ends and you pay nothing. You can cancel at paddle.net, from the link in Paddle’s emails, or in camshape, while Pro is on, under Settings, License.';
   }
 
   var TERMS = {
     monthly: { today: '$0', button: 'Start free trial', agree: renews('$14.99', 'month'),
-      text: "Your first month is free. Then you're charged $14.99 (plus any tax) every month until you cancel. Cancel before the free month ends and you pay nothing. If the price changes, we'll email you between 14 and 30 days before it applies to you, so you can cancel first. The free trial is meant to be used once per person." },
+      text: "Your first month is free. Then you're charged $14.99 (plus any tax) every month until you cancel. If the price changes, we'll email you between 14 and 30 days before it applies to you, so you can cancel first. The free trial is meant to be used once per person." },
     yearly: { today: '$0', button: 'Start free trial', agree: renews('$129', 'year'),
-      text: "Your first month is free. Then you're charged $129 (plus any tax) every year until you cancel. Cancel before the free month ends and you pay nothing. If the price changes, we'll email you between 14 and 30 days before it applies to you, so you can cancel first. The free trial is meant to be used once per person." }
+      text: "Your first month is free. Then you're charged $129 (plus any tax) every year until you cancel. If the price changes, we'll email you between 14 and 30 days before it applies to you, so you can cancel first. The free trial is meant to be used once per person." }
   };
 
   function setLifetimePrice() {
@@ -93,7 +93,9 @@
         if (e.name === 'checkout.loaded') pageBehind(true);
         if (e.name === 'checkout.closed') { pageBehind(false); if (!fromPaddle) button.focus(); }
         if (e.name === 'checkout.completed') completed(e.data.transaction_id);
-        else if (e.name !== 'checkout.closed') checkPlace(e.data);
+        else if (e.name === 'checkout.payment.initiated') paying = true; // too late to say nothing was charged
+        else if (/^checkout\.(payment\.failed|payment\.error|error)$/.test(e.name)) paying = false;
+        else if (e.name !== 'checkout.closed' && !paying) checkPlace(e.data);
       }
     });
     ready = true;
@@ -109,6 +111,7 @@
       return; // Let them see the new price before they press again.
     }
     problem.hidden = true;
+    paying = false;
     var order = { items: [{ priceId: shop.prices[picked], quantity: 1 }] };
     if (picked === 'lifetime' && early) order.discountId = shop.earlyAdopter;
     window.Paddle.Checkout.open(order);
