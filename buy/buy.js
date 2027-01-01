@@ -13,18 +13,23 @@
   var ready = false;
   var early; // Whether the page is showing the early adopter price.
 
+  // Sits right above the button: renewal rules want a clear yes to these terms before a card is charged.
+  function renews(price, period) {
+    return 'By pressing Start free trial, you agree that your plan renews by itself: ' + price + ' (plus any tax) when your free month ends, then every ' + period + ' until you cancel. Cancel any time at paddle.net, or in camshape under Settings, License.';
+  }
+
   var TERMS = {
-    monthly: { today: '$0', button: 'Start free trial',
-      text: "Your first month is free. Then you're charged $14.99 (plus any tax) every month until you cancel. Cancel before the free month ends and you pay nothing. If the price changes, we'll email you at least 30 days before. The free trial is meant to be used once per person." },
-    yearly: { today: '$0', button: 'Start free trial',
-      text: "Your first month is free. Then you're charged $129 (plus any tax) every year until you cancel. Cancel before the free month ends and you pay nothing. If the price changes, we'll email you at least 30 days before. The free trial is meant to be used once per person." }
+    monthly: { today: '$0', button: 'Start free trial', agree: renews('$14.99', 'month'),
+      text: "Your first month is free. Then you're charged $14.99 (plus any tax) every month until you cancel. Cancel before the free month ends and you pay nothing. If the price changes, we'll email you between 14 and 30 days before it applies to you, so you can cancel first. The free trial is meant to be used once per person." },
+    yearly: { today: '$0', button: 'Start free trial', agree: renews('$129', 'year'),
+      text: "Your first month is free. Then you're charged $129 (plus any tax) every year until you cancel. Cancel before the free month ends and you pay nothing. If the price changes, we'll email you between 14 and 30 days before it applies to you, so you can cancel first. The free trial is meant to be used once per person." }
   };
 
   function setLifetimePrice() {
     early = Date.now() < window.camshapeEarlyAdopterEnds;
     TERMS.lifetime = early
-      ? { today: '$199', button: 'Buy lifetime', text: 'You pay once. It never renews. This is the early adopter price, $200 off, until April 12, 2027.' }
-      : { today: '$399', button: 'Buy lifetime', text: 'You pay once. It never renews.' };
+      ? { today: '$199', button: 'Buy lifetime', agree: '', text: 'You pay once. It never renews. $199 is the early adopter price until April 12, 2027, then it’s $399.' }
+      : { today: '$399', button: 'Buy lifetime', agree: '', text: 'You pay once. It never renews.' };
     if (!early) $('lifetime-price').textContent = '$399 once';
   }
 
@@ -34,6 +39,9 @@
     var t = TERMS[plan()];
     $('today').textContent = t.today;
     $('terms').textContent = t.text;
+    $('agree').textContent = t.agree;
+    $('agree').hidden = !t.agree;
+    $('lifetime-means').hidden = plan() !== 'lifetime';
     button.textContent = ready ? t.button : 'Loading…';
     button.disabled = !ready;
   }

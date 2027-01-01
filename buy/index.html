@@ -22,6 +22,7 @@ legend{font-size:22px;font-weight:800;letter-spacing:-.01em;padding:0;margin-bot
 .pick span{color:var(--mute);font-size:15px}
 .pick b{display:block;color:var(--ink);font-size:18px}
 .pick .cost{margin-left:auto;text-align:right;color:var(--ink);font-weight:700;font-size:17px}
+.pick .cost span{display:block;font-weight:400;font-size:14px}
 .sum{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:24px 0}
 .sum p{margin:6px 0}
 .sum .today{display:flex;justify-content:space-between;font-size:20px;font-weight:800}
@@ -45,7 +46,7 @@ legend{font-size:22px;font-weight:800;letter-spacing:-.01em;padding:0;margin-bot
 <legend>Choose a plan</legend>
 <label class="pick"><input type="radio" name="plan" value="monthly"><span><b>Monthly</b>One month free, then billed every month</span><span class="cost">$14.99 a month</span></label>
 <label class="pick"><input type="radio" name="plan" value="yearly"><span><b>Yearly</b>One month free, then billed every year</span><span class="cost">$129 a year</span></label>
-<label class="pick"><input type="radio" name="plan" value="lifetime"><span><b>Lifetime</b>Pay once, no renewals</span><span class="cost" id="lifetime-price"><s>$399</s> $199 once</span></label>
+<label class="pick"><input type="radio" name="plan" value="lifetime"><span><b>Lifetime</b>Pay once, no renewals</span><span class="cost" id="lifetime-price">$199 once<span>until April 12, 2027, then $399</span></span></label>
 </fieldset>
 
 <div class="sum" aria-live="polite">
@@ -55,6 +56,8 @@ legend{font-size:22px;font-weight:800;letter-spacing:-.01em;padding:0;margin-bot
 </div>
 
 <p class="muted">By going on, you agree to the <a href="/terms/">terms of sale</a>. You must be an adult where you live. You can cancel at any time, and there is a <a href="/refunds/">14-day refund policy</a>. Paddle takes the payment and never shows us your card number: see the <a href="/privacy/">privacy policy</a>.</p>
+<p class="muted">You're buying a license to use camshape Pro, not ownership of the software. See the <a href="https://github.com/Anginkuat/camshape-releases/blob/main/EULA.md">license agreement</a>.<span id="lifetime-means" hidden> Lifetime means for as long as we offer camshape Pro. Pro needs the internet now and then to check your license.</span></p>
+<p><strong id="agree" hidden></strong></p>
 <button class="pay" id="pay" type="button" disabled>Loading…</button>
 </div>
 
