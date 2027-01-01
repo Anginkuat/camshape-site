@@ -191,6 +191,7 @@ nav{display:flex;align-items:center;gap:20px;max-width:1180px;margin:0 auto;padd
 .links a{color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;padding:10px 0}
 .links a:hover{color:var(--redt)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 26px;border-radius:999px;font:700 16px Manrope,sans-serif;text-decoration:none;border:2px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer}
+[hidden]{display:none!important}
 .btn.main{background:var(--red);border-color:var(--red);color:#fff}
 .links .btn{min-height:42px;padding:8px 20px;color:#fff}
 .btn:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
@@ -271,7 +272,6 @@ footer h3{color:#fff;font-size:16px}
 .plan .terms .save{display:block;margin-bottom:4px}
 .plan li.lead-in{padding-left:0;font-weight:700}.plan li.lead-in::before{content:none}
 .plan>.btn{margin-top:auto}
-[hidden]{display:none!important}
 .billing{border:0;padding:4px;margin:10px 0 4px;display:inline-flex;align-self:flex-start;gap:2px;background:var(--soft);border-radius:999px;position:relative}
 .billing input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
 .billing label{min-height:40px;display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:999px;font-weight:700;font-size:15px;white-space:nowrap;cursor:pointer;color:var(--mute)}
@@ -588,8 +588,8 @@ Then add this section here, between #machines and #pricing:
 </fieldset>
 <div class="price bill-m">$14.99 <span>/ month</span></div>
 <div class="price bill-y">$129 <span>/ year</span></div>
-<p class="terms bill-m">One-month free trial, card needed. Then billed monthly until you cancel. Cancel any time.</p>
-<p class="terms bill-y"><b class="save">Save $50.88 a year versus monthly (about 28%).</b> One-month free trial, card needed. Then billed yearly until you cancel. Cancel any time.</p>
+<p class="terms bill-m">One-month free trial, card or PayPal needed. Then billed monthly until you cancel. Cancel any time.</p>
+<p class="terms bill-y"><b class="save">Save $50.88 a year versus monthly (about 28%).</b> One-month free trial, card or PayPal needed. Then billed yearly until you cancel. Cancel any time.</p>
 <ul><li class="lead-in">Everything in the free version, plus:</li><li>Adaptive clearing</li><li>3D carving</li><li>V-carving with an end mill clearing the floor</li><li>Inlays and form carving</li><li>Nesting parts on a sheet</li><li>Two-sided jobs</li><li>Automatic tool changes (jobs with 2 or more bits)</li></ul>
 <a class="btn bill-m" data-from-sale hidden href="/buy/?plan=monthly">Start free trial</a><a class="btn bill-y" data-from-sale hidden href="/buy/?plan=yearly">Start free trial</a><a class="btn" data-until-sale href="#download">Try Pro free now</a></div>
 <div class="plan pro featured" id="plan-lifetime"><span class="badge">Best value for most shops</span><div class="when" data-early>Early adopter price, January 12 to April 12, 2027</div><h3>Pro lifetime</h3><div class="price"><span data-early class="now">$199</span><span data-full hidden class="now">$399</span> <span>once</span></div><p class="terms" data-early>$399 once from April 13, 2027.</p><ul><li class="lead-in">Everything in Pro, plus:</li><li>Paid once, no renewals</li><li>Includes future Pro updates</li></ul><a class="btn main" data-from-sale hidden href="/buy/?plan=lifetime">Buy lifetime</a><p class="soon" data-until-sale>On sale January 12</p></div>
@@ -764,6 +764,7 @@ if(navigator.share)document.querySelectorAll('.share').forEach(function(s){
 });
 })();
 </script>
+<script src="/buy/buttons.js"></script>
 <!-- Counts visits (Cloudflare Web Analytics, no cookies). Described in the privacy policy. -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c7e4d7d91fe446618e3648fef7d11298"}'></script>
 </body>
