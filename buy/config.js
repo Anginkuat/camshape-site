@@ -27,7 +27,8 @@
   // Any other address (a preview copy, say) gets neither, so it can't sell anything.
   window.camshapeShop = { 'camshape.app': live, 'www.camshape.app': live, localhost: test }[location.hostname] || null;
   // The countries Pro is sold in, as Paddle writes them. The terms of sale and the home page say the same.
-  window.camshapeSoldIn = ['US', 'CA'];
+  // The US territories have codes of their own: Puerto Rico, Guam, US Virgin Islands, American Samoa, Northern Marianas.
+  window.camshapeSoldIn = ['US', 'PR', 'GU', 'VI', 'AS', 'MP', 'CA'];
   // Lifetime is $199 until the end of April 12, 2027 in Utah. Paddle ends the discount at the same moment.
   window.camshapeEarlyAdopterEnds = Date.parse('2027-04-13T06:00:00Z');
 })();

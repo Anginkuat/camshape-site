@@ -24,6 +24,7 @@ legend{font-size:22px;font-weight:800;letter-spacing:-.01em;padding:0;margin-bot
 .pick .cost{margin-left:auto;text-align:right;color:var(--ink);font-weight:700;font-size:17px}
 .sum{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:24px 0}
 .sum p{margin:6px 0}
+.charge{font-weight:700}
 .sum .today{display:flex;justify-content:space-between;font-size:20px;font-weight:800}
 .where{margin:28px 0 0}
 .where label{display:block;font-size:22px;font-weight:800;letter-spacing:-.01em;margin-bottom:12px}
@@ -40,7 +41,7 @@ legend{font-size:22px;font-weight:800;letter-spacing:-.01em;padding:0;margin-bot
 <header><nav><a class="logo" href="/"><img src="/img/camshape-mark.svg" width="30" height="30" alt="">camshape</a></nav></header>
 <main class="doc">
 <h1>Get camshape Pro</h1>
-<p>One license covers one person on up to 3 computers.</p>
+<p>You're buying a license to use camshape Pro, not ownership of the software. It covers one person on up to 3 computers, and needs the internet now and then to check it.</p>
 <p class="note" id="sandbox" hidden>This is a test page. No real money is taken: use Paddle's test card, 4242 4242 4242 4242.</p>
 <noscript><p class="note">Buying needs JavaScript. Turn it on for camshape.app, or write to support@camshape.app.</p></noscript>
 
@@ -61,16 +62,20 @@ legend{font-size:22px;font-weight:800;letter-spacing:-.01em;padding:0;margin-bot
 <option value="other">Another country</option>
 </select>
 </div>
-<p class="note" id="elsewhere" role="status" hidden>Sorry, camshape Pro is sold only in the United States and Canada for now. You haven't been charged. <a href="/#download">The free version</a> works everywhere.</p>
+<p class="note" id="elsewhere" role="status" hidden>Sorry, camshape Pro is sold only in the United States and Canada for now. If you were charged, we'll refund you in full. <a href="/#download">The free version</a> works everywhere.</p>
+
+<p class="muted">You must be an adult where you live. You can cancel at any time, and there is a <a href="/refunds/">14-day refund policy</a>. Paddle takes the payment and never shows us your card number: see the <a href="/privacy/">privacy policy</a>.</p>
 
 <div class="sum" aria-live="polite">
 <p class="today"><span>To pay today, before tax</span><span id="today"></span></p>
-<p id="terms"></p>
+<p class="charge" id="terms"></p>
+<p class="charge" id="cancel">Cancel online at <a href="https://paddle.net">paddle.net</a>, or write to <a href="mailto:support@camshape.app">support@camshape.app</a>.</p>
+<p id="extra"></p>
 <p class="muted">Prices are in US dollars. Tax depends on where you live. You see the full price before you pay.</p>
 </div>
 
-<p class="muted">By going on, you agree to the <a href="/terms/">terms of sale</a>. You must be an adult where you live. You can cancel at any time, and there is a <a href="/refunds/">14-day refund policy</a>. Paddle takes the payment and never shows us your card number: see the <a href="/privacy/">privacy policy</a>.</p>
 <button class="pay" id="pay" type="button" disabled>Loading…</button>
+<p>By pressing <span id="press"></span>, you agree to <span id="charges">these automatic charges and to </span>the <a href="/terms/">terms of sale</a>.</p>
 </div>
 
 <p class="note" id="problem" role="alert" hidden></p>

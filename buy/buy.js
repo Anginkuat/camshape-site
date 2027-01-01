@@ -14,12 +14,13 @@
   var country = $('country');
   var early; // Whether the page is showing the early adopter price.
 
-  var TERMS = {
-    monthly: { today: '$0', button: 'Start free trial',
-      text: "Your first month is free. Then you're charged $14.99 (plus any tax) every month until you cancel. Cancel before the free month ends and you pay nothing. If the price changes, we'll email you at least 30 days before. The free trial is meant to be used once per person." },
-    yearly: { today: '$0', button: 'Start free trial',
-      text: "Your first month is free. Then you're charged $129 (plus any tax) every year until you cancel. Cancel before the free month ends and you pay nothing. If the price changes, we'll email you at least 30 days before. The free trial is meant to be used once per person." }
-  };
+  // What is charged and when sits right above the button, and pressing it agrees to that.
+  var TRIAL = "If the price changes, we'll email you at least 30 days before. The free trial is meant to be used once per person.";
+  function trial(price, period) {
+    return { today: '$0', button: 'Start free trial', renews: true, extra: TRIAL,
+      text: 'Your first month is free. Then ' + price + ' plus any tax is charged automatically every ' + period + ' until you cancel. To pay nothing, cancel before the free month ends.' };
+  }
+  var TERMS = { monthly: trial('$14.99', 'month'), yearly: trial('$129', 'year') };
 
   function setLifetimePrice() {
     early = Date.now() < window.camshapeEarlyAdopterEnds;
@@ -35,6 +36,9 @@
     var t = TERMS[plan()];
     $('today').textContent = t.today;
     $('terms').textContent = t.text;
+    $('cancel').hidden = $('charges').hidden = !t.renews;
+    $('extra').textContent = t.extra || '';
+    $('press').textContent = t.button;
     var sold = window.camshapeSoldIn.indexOf(country.value) !== -1;
     $('elsewhere').hidden = !country.value || sold;
     button.textContent = !ready ? 'Loading…' : country.value ? t.button : 'Choose your country first';

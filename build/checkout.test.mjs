@@ -134,6 +134,7 @@ test('an address elsewhere closes the payment window', () => {
     choose('US');
     address('checkout.loaded', 'DE'); // Only Paddle's guess.
     address(name, 'CA');
+    address(name, 'PR'); // Puerto Rico is in the United States, with a code of its own.
     assert.equal(paddle.closed, 0);
     address(name, 'DE');
     assert.equal(paddle.closed, 1);
@@ -151,6 +152,20 @@ test('someone changing the card on a plan they have is never stopped', () => {
 });
 
 test('the site says where Pro is sold', () => {
-  assert.deepEqual(plain(shopAt('camshape.app').camshapeSoldIn), ['US', 'CA']);
+  assert.deepEqual(plain(shopAt('camshape.app').camshapeSoldIn), ['US', 'PR', 'GU', 'VI', 'AS', 'MP', 'CA']);
   for (const page of ['index.html', 'terms/index.html', 'buy/index.html', 'llms.txt']) assert.match(file(page), /only (?:to people who live )?in the United States (?:and|or) Canada/, page);
+});
+
+test('the button says what is charged, how to cancel and what pressing it agrees to', () => {
+  for (const [plan, price, period] of [['monthly', '$14.99', 'month'], ['yearly', '$129', 'year']]) {
+    const { part } = buyPage('?plan=' + plan);
+    assert.ok(part('terms').textContent.includes(price + ' plus any tax is charged automatically every ' + period + ' until you cancel'));
+    assert.equal(part('cancel').hidden, false);
+    assert.equal(part('charges').hidden, false);
+  }
+  const { part } = buyPage('?plan=lifetime');
+  assert.match(part('terms').textContent, /never renews/);
+  assert.equal(part('cancel').hidden, true);
+  assert.equal(part('charges').hidden, true);
+  assert.equal(part('press').textContent, 'Buy lifetime');
 });
