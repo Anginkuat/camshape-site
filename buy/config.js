@@ -26,11 +26,12 @@
   };
   // Any other address (a preview copy, say) gets neither, so it can't sell anything.
   window.camshapeShop = { 'camshape.app': live, 'www.camshape.app': live, localhost: test }[location.hostname] || null;
-  // Where we sell Pro: the United States and Canada, except Quebec (Canadian postal codes starting G, H or J).
+  // Where we sell Pro: the United States with its territories, which have country codes of their own (Puerto Rico,
+  // Guam, the US Virgin Islands, American Samoa and the Northern Mariana Islands), and Canada, except Quebec (Canadian postal codes starting G, H or J).
   // An address Paddle hasn't given us yet is fine. Paddle has no setting for this, so the buy page checks.
   window.camshapeSellsTo = function (address) {
     if (!address || !address.country_code) return true;
-    if (address.country_code === 'US') return true;
+    if (['US', 'PR', 'GU', 'VI', 'AS', 'MP'].indexOf(address.country_code) >= 0) return true;
     return address.country_code === 'CA' && !/^\s*[GHJ]/i.test(address.postal_code || '');
   };
   // Lifetime is $199 until the end of April 12, 2027 in Utah. Paddle ends the discount at the same moment.
