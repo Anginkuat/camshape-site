@@ -92,9 +92,9 @@
       eventCallback: function (e) {
         if (e.name === 'checkout.loaded') pageBehind(true);
         if (e.name === 'checkout.closed') { pageBehind(false); if (!fromPaddle) button.focus(); }
-        if (e.name === 'checkout.completed') completed(e.data.transaction_id);
+        if (e.name === 'checkout.completed') { paying = true; completed(e.data.transaction_id); }
         else if (e.name === 'checkout.payment.initiated') paying = true; // too late to say nothing was charged
-        else if (/^checkout\.(payment\.failed|payment\.error|error)$/.test(e.name)) paying = false;
+        else if (/^checkout\.payment\.(failed|error)$/.test(e.name)) paying = false;
         else if (e.name !== 'checkout.closed' && !paying) checkPlace(e.data);
       }
     });
