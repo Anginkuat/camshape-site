@@ -13,9 +13,9 @@
   var ready = false, paying = false;
   var early; // Whether the page is showing the early adopter price.
 
-  // Sits right above the button: renewal rules want a clear yes to these terms before a card is charged.
+  // Ticked by the buyer before a plan that renews: renewal rules want a clear yes to these terms before a card is charged.
   function renews(price, period) {
-    return 'By pressing Start free trial, you agree that your plan renews by itself: you pay ' + price + ' (plus any tax) when your free month ends, then every ' + period + ' until you cancel. Cancel before your free month ends and you pay nothing. You can cancel at paddle.net, from the link in Paddle’s emails, or in camshape, while Pro is on, under Settings, License.';
+    return 'I agree that my plan renews by itself: I pay ' + price + ' (plus any tax) when my free month ends, then every ' + period + ' until I cancel.';
   }
 
   var TERMS = {
@@ -40,10 +40,17 @@
     $('today').textContent = t.today;
     $('terms').textContent = t.text;
     $('agree').textContent = t.agree;
-    $('agree').hidden = !t.agree;
+    $('renewal').hidden = !t.agree;
     $('lifetime-means').hidden = plan() !== 'lifetime';
     button.textContent = ready ? t.button : 'Loading…';
     button.disabled = !ready;
+  }
+
+  // Each plan has its own price and period, so a yes to one isn't a yes to another.
+  function changePlan() {
+    $('agreed').checked = false;
+    problem.hidden = true;
+    show();
   }
 
   function fail(text) {
@@ -110,9 +117,17 @@
       show();
       return; // Let them see the new price before they press again.
     }
+    if (TERMS[picked].agree && !$('agreed').checked) {
+      problem.textContent = 'Please tick the box above the button first, to agree that your plan renews by itself.';
+      problem.hidden = false;
+      $('agreed').focus();
+      return;
+    }
     problem.hidden = true;
     paying = false;
     var order = { items: [{ priceId: shop.prices[picked], quantity: 1 }] };
+    // Paddle keeps this with the sale, as our record of when they agreed and to what.
+    if (TERMS[picked].agree) order.customData = { renewal_agreed_at: new Date().toISOString(), renewal_agreed_to: TERMS[picked].agree };
     if (picked === 'lifetime' && early) order.discountId = shop.earlyAdopter;
     window.Paddle.Checkout.open(order);
   }
@@ -120,7 +135,9 @@
   setLifetimePrice();
   var wanted = TERMS.hasOwnProperty(params.get('plan')) ? params.get('plan') : 'yearly';
   document.querySelector('input[name="plan"][value="' + wanted + '"]').checked = true;
-  document.querySelectorAll('input[name="plan"]').forEach(function (input) { input.addEventListener('change', show); });
+  document.querySelectorAll('input[name="plan"]').forEach(function (input) { input.addEventListener('change', changePlan); });
+  $('agreed').checked = false; // Some browsers remember ticks when a page is reloaded.
+  $('agreed').addEventListener('change', function () { problem.hidden = true; });
   button.addEventListener('click', open);
   $(fromPaddle ? 'from-paddle' : 'order').hidden = false;
   show();

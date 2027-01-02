@@ -75,8 +75,9 @@ test('the prices shown match the terms of sale', () => {
 test('the buy page says what the legal review asked for', () => {
   const buy = file('buy/index.html'), script = file('buy/buy.js');
   assert.match(buy, /a license to use camshape Pro, not ownership of the software/);
-  assert.ok(buy.indexOf('id="agree"') > 0 && buy.indexOf('id="agree"') < buy.indexOf('id="pay"')); // right above the button
-  assert.match(script, /you agree that your plan renews by itself/);
+  assert.ok(buy.indexOf('id="agreed"') > 0 && buy.indexOf('id="agreed"') < buy.indexOf('id="pay"')); // right above the button
+  assert.doesNotMatch(buy.match(/<input[^>]*id="agreed"[^>]*>/)[0], /checked/); // the buyer has to tick it
+  assert.match(script, /I agree that my plan renews by itself/);
   for (const text of [script, file('terms/index.html')]) {
     assert.match(text, /between 14 and 30 days before/);
     assert.doesNotMatch(text, /at least 30 days before/);

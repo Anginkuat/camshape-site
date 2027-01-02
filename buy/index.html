@@ -30,6 +30,9 @@ legend{font-size:22px;font-weight:800;letter-spacing:-.01em;padding:0;margin-bot
 .pay{font:700 17px Manrope,sans-serif;background:var(--red);color:light-dark(#fff,#111315);border:0;border-radius:999px;min-height:52px;padding:12px 30px;cursor:pointer}
 .pay:disabled{opacity:.6;cursor:default}
 .pay:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.agree{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.agree input{flex:none;width:20px;height:20px;margin:3px 0 0;accent-color:var(--red)}
+.agree input:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .license{margin:24px 0}
 .license p{margin:6px 0}
 .note{border:2px solid var(--red);border-radius:14px;padding:14px 18px}
@@ -64,7 +67,10 @@ legend{font-size:22px;font-weight:800;letter-spacing:-.01em;padding:0;margin-bot
 <p>The license covers one person on up to 3 computers. Pro needs the internet to turn on, and then at least every 30 days to check your license (every 90 days for lifetime, after the first 30 days). Read the full <a href="https://github.com/Anginkuat/camshape-releases/blob/main/EULA.md">license agreement</a>.</p>
 </div>
 <p>By pressing the button below, you agree to the <a href="/terms/">terms of sale</a> and confirm that you're an adult where you live.</p>
-<p><strong id="agree" hidden></strong></p>
+<div id="renewal" hidden>
+<label class="agree"><input type="checkbox" id="agreed"><strong id="agree"></strong></label>
+<p>Cancel before your free month ends and you pay nothing. You can cancel at <a href="https://paddle.net">paddle.net</a>, from the link in Paddle's emails, or in camshape, while Pro is on, under Settings, License.</p>
+</div>
 <button class="pay" id="pay" type="button" disabled>Loading…</button>
 </div>
 
